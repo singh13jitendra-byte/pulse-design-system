@@ -54,7 +54,7 @@ export default function InputPage() {
       <PageHeader
         eyebrow="Components"
         title="Input"
-        description="A labeled text field: label, input, and helper/error text as one unit. Focus uses the global :focus-visible ring — no separate focus styling to maintain."
+        description="A labelled text field: label, input, and helper/error text as one unit. Focus uses the global :focus-visible ring — no separate focus styling to maintain."
       />
 
       <Playground

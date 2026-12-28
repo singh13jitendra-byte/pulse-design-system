@@ -12,7 +12,7 @@ export function CodeBlock({ code }: { code: string }) {
         tabIndex={0}
         role="region"
         aria-label="Code example"
-        className="overflow-x-auto rounded-md border p-4 pr-20 font-mono text-code"
+        className="overflow-x-auto rounded-md border p-4 pt-12 font-mono text-code sm:pr-20 sm:pt-4"
         style={{
           backgroundColor: "var(--color-code-block-bg)",
           borderColor: "var(--color-border-subtle)",
