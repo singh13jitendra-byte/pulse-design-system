@@ -10,7 +10,7 @@ import { SegmentedControl } from "@/components/SegmentedControl";
 
 const props = [
   { name: "message", type: "string", default: "—", desc: "The alert notification message to show in the toast banner." },
-  { name: "variant", type: `"success" | "error" | "warning" | "info"`, default: `"success"`, desc: "Applies the status background, border, text colors and custom icons." },
+  { name: "variant", type: `"success" | "danger" | "warning" | "info"`, default: `"success"`, desc: "Applies the status background, border, text colours and custom icons." },
   { name: "duration", type: "number", default: "4000", desc: "Auto-dismiss time duration in milliseconds. Set to 0 to disable auto-dismiss." },
   { name: "onClose", type: "() => void", default: "—", desc: "Callback fired when closing/dismissing the toast manually or automatically." },
   { name: "action", type: "{ label: string; onClick: () => void }", default: "—", desc: "Optional inline action button (e.g. Undo, Retry) rendered before the close button." },
@@ -34,7 +34,7 @@ export default function ToastPage() {
   };
 
   return (
-    <div className="px-8 py-12 md:px-16">
+    <div className="px-5 py-12 sm:px-8 md:px-16">
       <PageHeader
         eyebrow="Components"
         title="Toast"
@@ -47,7 +47,7 @@ export default function ToastPage() {
           hand-built equivalent: a real trigger, a real variant control,
           and real generated code. */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Playground
         </h2>
         <div
@@ -59,16 +59,17 @@ export default function ToastPage() {
           </Button>
         </div>
         <div
-          className="flex flex-wrap items-center gap-8 rounded-b-lg border px-6 py-4"
+          className="flex flex-wrap items-center gap-x-8 gap-y-4 rounded-b-lg border px-4 py-4 sm:px-6"
           style={{ borderColor: "var(--color-border-default)" }}
         >
-          <div className="flex items-center gap-3">
-            <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-text-muted)" }}>Variant</p>
+          <div className="flex max-w-full flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="text-label uppercase" style={{ color: "var(--color-text-muted)" }}>Variant</p>
             <SegmentedControl
+              aria-label="Variant"
               size="sm"
               value={playgroundVariant}
               onChange={(v) => setPlaygroundVariant(v as ToastVariant)}
-              options={[{ label: "success", value: "success" }, { label: "error", value: "error" }, { label: "warning", value: "warning" }, { label: "info", value: "info" }]}
+              options={[{ label: "success", value: "success" }, { label: "danger", value: "danger" }, { label: "warning", value: "warning" }, { label: "info", value: "info" }]}
             />
           </div>
         </div>
@@ -81,7 +82,7 @@ export default function ToastPage() {
 
       {/* Interactive Trigger Demo */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Interactive Toast Spawner
         </h2>
         <div className="rounded-lg border p-6 flex flex-wrap gap-4" style={{ borderColor: "var(--color-border-default)" }}>
@@ -89,8 +90,8 @@ export default function ToastPage() {
             Trigger Success Toast
           </Button>
 
-          <Button variant="secondary" onClick={() => addToast("Database connection timeout occurred.", "error")}>
-            Trigger Error Toast
+          <Button variant="secondary" onClick={() => addToast("Database connection timeout occurred.", "danger")}>
+            Trigger Danger Toast
           </Button>
 
           <Button variant="ghost" onClick={() => addToast("System maintenance starting in 15 minutes.", "warning")}>
@@ -113,18 +114,18 @@ export default function ToastPage() {
             Trigger Toast with Action
           </Button>
         </div>
-        <p className="mt-3 text-xs" style={{ color: "var(--color-text-muted)" }}>
+        <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
           Click triggers to stack toasts on the bottom-right corner of the window viewport. The last one demonstrates the optional <code className="font-mono">action</code> button (e.g. Undo).
         </p>
       </section>
 
       {/* Props Table */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div className="overflow-hidden rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-sm">
+        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
+          <table className="w-full text-body">
             <thead>
               <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
                 <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
@@ -136,10 +137,10 @@ export default function ToastPage() {
             <tbody>
               {props.map((p) => (
                 <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
+                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
                 </tr>
               ))}
             </tbody>
@@ -159,7 +160,7 @@ export default function ToastPage() {
 
       {/* Usage */}
       <section>
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Usage
         </h2>
         <CodeBlock

@@ -43,10 +43,10 @@ export default function BreadcrumbsPage() {
   }, []);
 
   return (
-    <div className="px-8 py-12 md:px-16">
+    <div className="px-5 py-12 sm:px-8 md:px-16">
       <PageHeader
         eyebrow="Components"
-        title="Breadcrumb"
+        title="Breadcrumbs"
         description="Hierarchical navigation helper path to track current user location within routing trees."
       />
 
@@ -58,7 +58,7 @@ export default function BreadcrumbsPage() {
 
       {/* Basic Breadcrumbs */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Basic Breadcrumb
         </h2>
         <div className="rounded-lg border p-6 flex flex-col gap-6" style={{ borderColor: "var(--color-border-default)" }}>
@@ -68,7 +68,7 @@ export default function BreadcrumbsPage() {
 
       {/* Custom Separator */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Custom Separator
         </h2>
         <div className="rounded-lg border p-6 flex flex-col gap-6" style={{ borderColor: "var(--color-border-default)" }}>
@@ -78,24 +78,24 @@ export default function BreadcrumbsPage() {
 
       {/* Collapsed via maxItems */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Collapsed (maxItems)
         </h2>
         <div className="rounded-lg border p-6 flex flex-col gap-6" style={{ borderColor: "var(--color-border-default)" }}>
           <Breadcrumbs items={deepItems} maxItems={4} />
         </div>
-        <p className="mt-3 text-xs" style={{ color: "var(--color-text-muted)" }}>
+        <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
           A 6-item trail collapsed to <code className="font-mono">maxItems=4</code>: first item, an ellipsis, then the last three — keeps the trail scannable without wrapping onto a second line.
         </p>
       </section>
 
       {/* Props Table */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div className="overflow-hidden rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-sm">
+        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
+          <table className="w-full text-body">
             <thead>
               <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
                 <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
@@ -107,10 +107,10 @@ export default function BreadcrumbsPage() {
             <tbody>
               {props.map((p) => (
                 <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
+                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
                 </tr>
               ))}
             </tbody>
@@ -130,7 +130,7 @@ export default function BreadcrumbsPage() {
 
       {/* Usage */}
       <section>
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Usage
         </h2>
         <CodeBlock

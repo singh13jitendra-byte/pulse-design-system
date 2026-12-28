@@ -51,18 +51,18 @@ export function Card({
         <div className="mb-4">
           {eyebrow && <div className="mb-2">{eyebrow}</div>}
           {title && (
-            <h4 className="font-display text-base font-bold" style={{ color: "var(--color-text-primary)" }}>
+            <h3 className="font-display text-body-lg font-bold" style={{ color: "var(--color-text-primary)" }}>
               {title}
-            </h4>
+            </h3>
           )}
           {description && (
-            <p className="mt-1 text-xs" style={{ color: "var(--color-text-muted)" }}>
+            <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
               {description}
             </p>
           )}
         </div>
       )}
-      <div className="text-xs leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
+      <div className="text-body-sm leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
         {children}
       </div>
       {footer && (

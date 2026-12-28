@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { useCopy } from "@/lib/useCopy";
 
 export function CopyValue({
   value,
@@ -17,30 +18,21 @@ export function CopyValue({
   dense?: boolean;
   children: ReactNode;
 }) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1200);
-    } catch {
-      // Clipboard API unavailable (e.g. insecure context) — silently no-op.
-    }
-  };
+  const { copied, copy } = useCopy();
 
   return (
     <button
       type="button"
-      onClick={handleCopy}
-      aria-label={copied ? `Copied ${value}` : `Copy ${label ?? value}`}
+      onClick={() => copy(value)}
       className={`group relative text-left rounded ${className ?? ""}`}
       style={{ boxShadow: dense && copied ? "0 0 0 2px var(--color-border-focus)" : "0 0 0 2px transparent" }}
     >
+      <span className="sr-only" aria-live="polite">{copied ? "Copied" : "Copy"} {label ?? value}</span>
       {children}
       {!dense && (
         <span
-          className="pointer-events-none absolute -top-7 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded px-2 py-1 text-xs font-medium opacity-0 transition-opacity group-hover:opacity-100"
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-7 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded px-2 py-1 text-body-sm font-medium opacity-0 transition-opacity group-hover:opacity-100"
           style={{
             backgroundColor: "var(--color-bg-inverse)",
             color: "var(--color-text-inverse)",

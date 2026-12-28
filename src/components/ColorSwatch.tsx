@@ -1,54 +1,33 @@
 import { CopyValue } from "@/components/CopyValue";
 
-export function ColorSwatch({
-  hex,
-  label,
-  sublabel,
-}: {
-  hex: string;
-  label: string;
-  sublabel?: string;
-}) {
+export function ColorSwatch({ label, cssVar, value }: { label: string; cssVar: string; value: string }) {
   return (
-    <CopyValue value={hex} label={`${label} (${hex})`} className="flex flex-col gap-2 w-full">
+    <CopyValue value={`var(${cssVar})`} label={cssVar} className="flex flex-col gap-2 w-full min-w-0">
       <div
         className="h-16 w-full rounded-lg border"
-        style={{ backgroundColor: hex, borderColor: "var(--color-border-subtle)" }}
+        style={{ backgroundColor: `var(${cssVar})`, borderColor: "var(--color-border-subtle)" }}
       />
       <div>
-        <p className="text-xs font-semibold" style={{ color: "var(--color-text-primary)" }}>
+        <p className="text-body-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>
           {label}
         </p>
-        <p className="font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>
-          {sublabel ?? hex}
+        <p className="min-h-4.5 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>
+          {value}
         </p>
       </div>
     </CopyValue>
   );
 }
 
-export function ColorRamp({
-  name,
-  desc,
-  steps,
-}: {
-  name: string;
-  desc?: string;
-  steps: { step: string; hex: string }[];
-}) {
+export function ColorRamp({ name, steps }: { name: string; steps: { step: string; cssVar: string; value: string }[] }) {
   return (
     <div>
-      <p className="mb-1 text-sm font-semibold capitalize" style={{ color: "var(--color-text-primary)" }}>
+      <p className="mb-1 text-body font-semibold capitalize" style={{ color: "var(--color-text-primary)" }}>
         {name}
       </p>
-      {desc && (
-        <p className="mb-3 text-xs" style={{ color: "var(--color-text-muted)" }}>
-          {desc}
-        </p>
-      )}
-      <div className="grid grid-cols-5 gap-3 sm:grid-cols-10">
+      <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 xl:grid-cols-10">
         {steps.map((s) => (
-          <ColorSwatch key={s.step} hex={s.hex} label={s.step} />
+          <ColorSwatch key={s.step} label={s.step} cssVar={s.cssVar} value={s.value} />
         ))}
       </div>
     </div>

@@ -33,7 +33,7 @@ export default function SelectPage() {
   }, []);
 
   return (
-    <div className="px-8 py-12 md:px-16">
+    <div className="px-5 py-12 sm:px-8 md:px-16">
       <PageHeader
         eyebrow="Components"
         title="Select"
@@ -65,7 +65,7 @@ export default function SelectPage() {
       />
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           States
         </h2>
         <div className="flex flex-col gap-8 max-w-sm">
@@ -85,7 +85,7 @@ export default function SelectPage() {
       </section>
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Sizes
         </h2>
         <div className="flex items-start gap-6 max-w-sm">
@@ -99,7 +99,7 @@ export default function SelectPage() {
       </section>
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Icons
         </h2>
         <div className="max-w-sm">
@@ -112,11 +112,11 @@ export default function SelectPage() {
       </section>
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div className="overflow-hidden rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-sm">
+        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
+          <table className="w-full text-body">
             <thead>
               <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
                 <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
@@ -128,10 +128,10 @@ export default function SelectPage() {
             <tbody>
               {props.map((p) => (
                 <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
+                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
                 </tr>
               ))}
             </tbody>
@@ -150,7 +150,7 @@ export default function SelectPage() {
       />
 
       <section>
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Usage
         </h2>
         <CodeBlock

@@ -15,7 +15,7 @@ const variants = [
 ];
 
 const props = [
-  { name: "variant", type: `"success" | "warning" | "danger" | "neutral"`, default: `"neutral"`, desc: "Which feedback color pairing to use." },
+  { name: "variant", type: `"success" | "warning" | "danger" | "neutral"`, default: `"neutral"`, desc: "Which feedback colour pairing to use." },
   { name: "dot", type: "boolean", default: "false", desc: "Renders a small colored dot instead of a full pill — for compact status in dense contexts like table rows." },
   { name: "children", type: "ReactNode", default: "—", desc: "Badge label." },
   { name: "...rest", type: "HTMLAttributes<HTMLSpanElement>", default: "—", desc: "className, aria-*, and any other native span prop." },
@@ -27,11 +27,11 @@ export default function BadgePage() {
   }, []);
 
   return (
-    <div className="px-8 py-12 md:px-16">
+    <div className="px-5 py-12 sm:px-8 md:px-16">
       <PageHeader
         eyebrow="Components"
         title="Badge"
-        description="A small status pill built entirely from existing feedback tokens — no new colors. Static, not interactive."
+        description="A small status pill built entirely from existing feedback tokens — no new colours. Static, not interactive."
       />
 
       <Playground
@@ -44,15 +44,15 @@ export default function BadgePage() {
       />
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Variants
         </h2>
         <div className="flex flex-col gap-8">
           {variants.map((v) => (
             <div key={v.name} className="flex items-center gap-8 border-b py-6" style={{ borderColor: "var(--color-border-subtle)" }}>
               <div className="w-48 shrink-0">
-                <p className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>{v.name}</p>
-                <p className="mt-1 text-xs" style={{ color: "var(--color-text-muted)" }}>{v.desc}</p>
+                <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>{v.name}</p>
+                <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>{v.desc}</p>
               </div>
               <Badge variant={v.variant}>{v.name}</Badge>
             </div>
@@ -61,7 +61,7 @@ export default function BadgePage() {
       </section>
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Dot Mode
         </h2>
         <div className="flex flex-col gap-3">
@@ -69,17 +69,17 @@ export default function BadgePage() {
             <Badge key={v.name} variant={v.variant} dot>{v.name}</Badge>
           ))}
         </div>
-        <p className="mt-3 text-xs" style={{ color: "var(--color-text-muted)" }}>
-          A smaller footprint than the full pill — reads well inline in a table row or a dense list where the pill's padding would crowd adjacent columns.
+        <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
+          A smaller footprint than the full pill — reads well inline in a table row or a dense list where the pill&apos;s padding would crowd adjacent columns.
         </p>
       </section>
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div className="overflow-hidden rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-sm">
+        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
+          <table className="w-full text-body">
             <thead>
               <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
                 <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
@@ -91,10 +91,10 @@ export default function BadgePage() {
             <tbody>
               {props.map((p) => (
                 <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
+                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
                 </tr>
               ))}
             </tbody>
@@ -113,7 +113,7 @@ export default function BadgePage() {
       />
 
       <section>
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Usage
         </h2>
         <CodeBlock

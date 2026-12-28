@@ -118,11 +118,11 @@ export function Alert({
       
       <div className="flex-1 min-w-0">
         {title && (
-          <h4 className="font-semibold text-sm mb-1" style={{ color: "var(--color-text-primary)" }}>
+          <p className="font-semibold text-body mb-1" style={{ color: "var(--color-text-primary)" }}>
             {title}
-          </h4>
+          </p>
         )}
-        <div className="text-xs leading-relaxed" style={{ color: styles.text }}>
+        <div className="text-body-sm leading-relaxed" style={{ color: styles.text }}>
           {children}
         </div>
       </div>
@@ -132,7 +132,7 @@ export function Alert({
           type="button"
           onClick={onClose}
           aria-label="Dismiss alert"
-          className="shrink-0 p-1 -m-1 rounded-md hover:bg-black/5 transition-colors focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--color-border-focus)]"
+          className="flex h-6 w-6 shrink-0 items-center justify-center -m-1 rounded-md hover:bg-current/10 transition-colors focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--color-border-focus)]"
           style={{ color: styles.text }}
         >
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

@@ -23,7 +23,7 @@ export default function TooltipPage() {
   }, []);
 
   return (
-    <div className="px-8 py-12 md:px-16">
+    <div className="px-5 py-12 sm:px-8 md:px-16">
       <PageHeader
         eyebrow="Components"
         title="Tooltip"
@@ -42,7 +42,7 @@ export default function TooltipPage() {
 
       {/* Placements */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Placements
         </h2>
         <div className="rounded-lg border p-12 flex flex-wrap justify-center gap-12" style={{ borderColor: "var(--color-border-default)" }}>
@@ -62,14 +62,14 @@ export default function TooltipPage() {
             <Button variant="secondary">Right Tooltip</Button>
           </Tooltip>
         </div>
-        <p className="mt-3 text-xs" style={{ color: "var(--color-text-muted)" }}>
+        <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
           Hover or focus via keyboard tab traversal to preview placements.
         </p>
       </section>
 
       {/* Delay */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Delay
         </h2>
         <div className="rounded-lg border p-12 flex flex-wrap justify-center gap-12" style={{ borderColor: "var(--color-border-default)" }}>
@@ -80,14 +80,14 @@ export default function TooltipPage() {
             <Button variant="secondary">500ms delay</Button>
           </Tooltip>
         </div>
-        <p className="mt-3 text-xs" style={{ color: "var(--color-text-muted)" }}>
+        <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
           Hiding is always immediate — <code className="font-mono">delay</code> only holds off the initial show, so quick mouse passes over dense UI (toolbars, table rows) don&apos;t flicker tooltips.
         </p>
       </section>
 
       {/* Controlled */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Controlled
         </h2>
         <div className="rounded-lg border p-12 flex flex-wrap justify-center gap-12" style={{ borderColor: "var(--color-border-default)" }}>
@@ -95,21 +95,21 @@ export default function TooltipPage() {
             <Button variant="secondary">Always open</Button>
           </Tooltip>
         </div>
-        <p className="mt-3 text-xs" style={{ color: "var(--color-text-muted)" }}>
+        <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
           Passing <code className="font-mono">open</code> takes the tooltip out of hover/focus-driven display entirely — useful for a scripted product tour that needs to point at a specific control regardless of the cursor.
         </p>
       </section>
 
       {/* Inline text link example */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Inline Text Trigger
         </h2>
         <div className="rounded-lg border p-6" style={{ borderColor: "var(--color-border-default)" }}>
-          <p className="text-sm leading-relaxed" style={{ color: "var(--color-text-primary)" }}>
+          <p className="text-body leading-relaxed" style={{ color: "var(--color-text-primary)" }}>
             Our pricing is based on a transparent{" "}
             <Tooltip content="Pay only for the exact computing time used." placement="top">
-              <span className="underline decoration-dotted cursor-help font-semibold" style={{ color: "var(--color-action-primary)" }}>
+              <span tabIndex={0} className="rounded underline decoration-dotted cursor-help font-semibold" style={{ color: "var(--color-text-accent)" }}>
                 pay-as-you-go model
               </span>
             </Tooltip>{" "}
@@ -120,11 +120,11 @@ export default function TooltipPage() {
 
       {/* Props Table */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div className="overflow-hidden rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-sm">
+        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
+          <table className="w-full text-body">
             <thead>
               <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
                 <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
@@ -136,10 +136,10 @@ export default function TooltipPage() {
             <tbody>
               {props.map((p) => (
                 <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
+                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
                 </tr>
               ))}
             </tbody>
@@ -159,7 +159,7 @@ export default function TooltipPage() {
 
       {/* Usage */}
       <section>
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Usage
         </h2>
         <CodeBlock

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { cloneElement, isValidElement, useEffect, useId, useRef, useState, type ReactElement, type ReactNode } from "react";
 
 type TooltipPlacement = "top" | "bottom" | "left" | "right";
 
@@ -58,7 +58,12 @@ export function Tooltip({
     setUncontrolledVisible(false);
   };
 
-  const id = `tooltip-${content.toLowerCase().replace(/[^a-z0-9]/g, "-")}`;
+  const id = useId();
+  // The description has to sit on the focusable trigger itself: on a wrapper,
+  // screen readers never announce it.
+  const trigger = isValidElement(children)
+    ? cloneElement(children as ReactElement<{ "aria-describedby"?: string }>, { "aria-describedby": visible ? id : undefined })
+    : children;
 
   return (
     <span
@@ -67,15 +72,16 @@ export function Tooltip({
       onMouseLeave={hideTooltip}
       onFocus={showTooltip}
       onBlur={hideTooltip}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") hideTooltip();
+      }}
     >
-      <span aria-describedby={visible ? id : undefined} className="inline-block">
-        {children}
-      </span>
+      <span className="inline-block">{trigger}</span>
       {visible && (
         <span
           id={id}
           role="tooltip"
-          className={`absolute z-50 block px-2.5 py-1.5 text-xs font-semibold rounded-md whitespace-nowrap transition-opacity pointer-events-none ${placementClasses[placement]}`}
+          className={`absolute z-50 block px-2.5 py-1.5 text-body-sm font-semibold rounded-md whitespace-nowrap transition-opacity pointer-events-none ${placementClasses[placement]}`}
           style={{
             backgroundColor: "var(--color-bg-inverse)",
             color: "var(--color-text-inverse)",

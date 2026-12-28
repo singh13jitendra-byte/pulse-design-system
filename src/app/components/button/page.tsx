@@ -58,7 +58,7 @@ export default function ButtonPage() {
   }, []);
 
   return (
-    <div className="px-8 py-12 md:px-16">
+    <div className="px-5 py-12 sm:px-8 md:px-16">
       <PageHeader
         eyebrow="Components"
         title="Button"
@@ -90,15 +90,15 @@ export default function ButtonPage() {
       />
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Variants
         </h2>
         <div className="flex flex-col gap-10">
           {variants.map((v) => (
             <div key={v.name} className="flex items-center gap-8 border-b py-8" style={{ borderColor: "var(--color-border-subtle)" }}>
               <div className="w-48 shrink-0">
-                <p className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>{v.name}</p>
-                <p className="mt-1 text-xs" style={{ color: "var(--color-text-muted)" }}>{v.desc}</p>
+                <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>{v.name}</p>
+                <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>{v.desc}</p>
               </div>
               <Button variant={v.variant}>{v.name === "Danger" ? "Delete project" : "Save changes"}</Button>
             </div>
@@ -107,49 +107,49 @@ export default function ButtonPage() {
       </section>
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Sizes
         </h2>
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center gap-6">
           <Button variant="primary" size="md">Medium</Button>
           <Button variant="primary" size="sm">Small</Button>
         </div>
       </section>
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Icons
         </h2>
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center gap-6">
           <Button variant="primary" leadingIcon={<PlusIcon />}>New service</Button>
           <Button variant="secondary" trailingIcon={<ArrowRightIcon />}>Continue</Button>
           <Button variant="danger" leadingIcon={<TrashIcon />}>Delete</Button>
         </div>
-        <p className="mt-3 text-xs" style={{ color: "var(--color-text-muted)" }}>
+        <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
           Icons are hidden automatically while loading — the spinner takes the leading slot instead.
         </p>
       </section>
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           States
         </h2>
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center gap-6">
           <Button variant="primary">Default</Button>
           <Button variant="primary" disabled>Disabled</Button>
           <Button variant="primary" loading leadingIcon={<PlusIcon />}>Saving…</Button>
         </div>
-        <p className="mt-3 text-xs" style={{ color: "var(--color-text-muted)" }}>
+        <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
           Hover and keyboard-focus any button above to see those states live.
         </p>
       </section>
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div className="overflow-hidden rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-sm">
+        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
+          <table className="w-full text-body">
             <thead>
               <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
                 <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
@@ -161,10 +161,10 @@ export default function ButtonPage() {
             <tbody>
               {props.map((p) => (
                 <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
+                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
                 </tr>
               ))}
             </tbody>
@@ -176,19 +176,19 @@ export default function ButtonPage() {
         dos={[
           "Use Primary for the single most important action on a screen — the one thing you want a user to do.",
           "Use Ghost for low-emphasis actions inside toolbars or tight, repeated UI where a bordered button would add visual noise.",
-          "Use Danger only for destructive, hard-to-undo actions (delete, remove, revoke) — pair with a confirmation step, don't rely on color alone.",
+          "Use Danger only for destructive, hard-to-undo actions (delete, remove, revoke) — pair with a confirmation step, don't rely on colour alone.",
           "Use loading to disable interaction and show progress during an async action rather than letting a user click twice.",
         ]}
         donts={[
           "Don't use two Primary buttons on the same surface — it defeats the point of having one clear action.",
           "Don't use a Button to navigate to another page or route — use a real link so it behaves correctly (right-click, open in new tab, browser back/forward).",
-          "Don't rely on color alone to signal Secondary vs Ghost — the border does that; don't remove it in custom styling.",
+          "Don't rely on colour alone to signal Secondary vs Ghost — the border does that; don't remove it in custom styling.",
           "Don't use Danger for merely negative-sounding actions (\"Cancel\", \"Decline\") that aren't actually destructive — reserve it for things that delete or revoke.",
         ]}
       />
 
       <section>
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Usage
         </h2>
         <CodeBlock

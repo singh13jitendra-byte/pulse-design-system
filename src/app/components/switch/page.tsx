@@ -37,7 +37,7 @@ export default function SwitchPage() {
   }, []);
 
   return (
-    <div className="px-8 py-12 md:px-16">
+    <div className="px-5 py-12 sm:px-8 md:px-16">
       <PageHeader
         eyebrow="Components"
         title="Switch"
@@ -63,30 +63,30 @@ export default function SwitchPage() {
 
       {/* Interactive / Basic */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Basic Switch
         </h2>
         <div className="rounded-lg border p-6 flex flex-col gap-6" style={{ borderColor: "var(--color-border-default)" }}>
-          <div className="flex items-center gap-10">
+          <div className="flex flex-wrap items-center gap-10">
             <div className="w-48 shrink-0">
-              <p className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Simple Toggle</p>
-              <p className="mt-1 text-xs" style={{ color: "var(--color-text-muted)" }}>Interactive toggle without an inline label.</p>
+              <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Simple Toggle</p>
+              <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>Interactive toggle without an inline label.</p>
             </div>
-            <Switch checked={basicChecked} onChange={setBasicChecked} />
+            <Switch aria-label="Simple toggle" checked={basicChecked} onChange={setBasicChecked} />
           </div>
         </div>
       </section>
 
       {/* Labelled Switch */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           With Label
         </h2>
         <div className="rounded-lg border p-6 flex flex-col gap-6" style={{ borderColor: "var(--color-border-default)" }}>
-          <div className="flex items-center gap-10">
+          <div className="flex flex-wrap items-center gap-10">
             <div className="w-48 shrink-0">
-              <p className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Inline Label</p>
-              <p className="mt-1 text-xs" style={{ color: "var(--color-text-muted)" }}>Implicit wrapping for simple mouse clicking target enhancement.</p>
+              <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Inline Label</p>
+              <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>Implicit wrapping for simple mouse clicking target enhancement.</p>
             </div>
             <Switch checked={labelledChecked} onChange={setLabelledChecked} label="Enable notifications" />
           </div>
@@ -95,11 +95,11 @@ export default function SwitchPage() {
 
       {/* Sizes */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Sizes
         </h2>
         <div className="rounded-lg border p-6 flex flex-col gap-6" style={{ borderColor: "var(--color-border-default)" }}>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6">
             <Switch checked={sizeChecked} onChange={setSizeChecked} size="md" label="Medium (Default)" />
             <div className="w-[1px] h-6 bg-[var(--color-border-default)]" />
             <Switch checked={sizeChecked} onChange={setSizeChecked} size="sm" label="Small" />
@@ -109,7 +109,7 @@ export default function SwitchPage() {
 
       {/* States */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           States
         </h2>
         <div className="rounded-lg border p-6 flex flex-col gap-6" style={{ borderColor: "var(--color-border-default)" }}>
@@ -122,14 +122,14 @@ export default function SwitchPage() {
 
       {/* Loading */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Loading
         </h2>
         <div className="rounded-lg border p-6 flex flex-col gap-6" style={{ borderColor: "var(--color-border-default)" }}>
-          <div className="flex items-center gap-10">
+          <div className="flex flex-wrap items-center gap-10">
             <div className="w-48 shrink-0">
-              <p className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Async Setting</p>
-              <p className="mt-1 text-xs" style={{ color: "var(--color-text-muted)" }}>Simulates a 1.2s save round-trip before the toggle settles.</p>
+              <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Async Setting</p>
+              <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>Simulates a 1.2s save round-trip before the toggle settles.</p>
             </div>
             <Switch checked={asyncChecked} loading={asyncLoading} onChange={toggleAsync} label="Two-factor auth" />
           </div>
@@ -138,11 +138,11 @@ export default function SwitchPage() {
 
       {/* Props Table */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div className="overflow-hidden rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-sm">
+        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
+          <table className="w-full text-body">
             <thead>
               <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
                 <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
@@ -154,10 +154,10 @@ export default function SwitchPage() {
             <tbody>
               {props.map((p) => (
                 <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
+                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
                 </tr>
               ))}
             </tbody>
@@ -177,7 +177,7 @@ export default function SwitchPage() {
 
       {/* Usage */}
       <section>
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Usage
         </h2>
         <CodeBlock

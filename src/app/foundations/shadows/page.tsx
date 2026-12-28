@@ -10,7 +10,7 @@ export default function ShadowsPage() {
   }, []);
 
   return (
-    <div className="px-8 py-12 md:px-16">
+    <div className="px-5 py-12 sm:px-8 md:px-16">
       <PageHeader
         eyebrow="Foundations"
         title="Shadows"

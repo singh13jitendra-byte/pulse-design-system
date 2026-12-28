@@ -34,7 +34,7 @@ export function Breadcrumbs({
 
   return (
     <nav aria-label="Breadcrumb" className={`flex ${className}`}>
-      <ol className="flex items-center flex-wrap gap-2 text-xs font-semibold uppercase tracking-wide">
+      <ol className="flex items-center flex-wrap gap-2 text-label uppercase">
         {displayItems.map((item, idx) => {
           const isLast = idx === displayItems.length - 1;
 
@@ -47,7 +47,7 @@ export function Breadcrumbs({
               ) : item.href && !isLast ? (
                 <Link
                   href={item.href}
-                  className="transition-colors hover:text-[var(--color-text-primary)]"
+                  className="py-1 transition-colors hover:text-[var(--color-text-primary)]"
                   style={{ color: "var(--color-text-secondary)" }}
                 >
                   {item.label}

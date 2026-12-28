@@ -31,7 +31,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    // The font variables must sit on <html>: globals.css defines --font-sans on
+    // :root from --font-inter, and a variable set lower down (on <body>) is
+    // invisible there, which silently fell back to the system font.
+    <html lang="en" className={`${inter.variable} ${spaceMono.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -39,7 +42,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.variable} ${spaceMono.variable} antialiased`}>
+      <body className="antialiased">
         <CursorFollower />
         {/*
           Normal window-level scroll (no h-screen/overflow-hidden app-shell

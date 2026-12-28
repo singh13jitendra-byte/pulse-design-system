@@ -17,17 +17,17 @@ function CrossIcon() {
 export function UsageGuidelines({ dos, donts }: { dos: string[]; donts: string[] }) {
   return (
     <section className="mb-14">
-      <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+      <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
         Usage Guidelines
       </h2>
       <div className="grid gap-8 sm:grid-cols-2">
         <div>
-          <p className="mb-3 text-sm font-semibold" style={{ color: "var(--color-feedback-success)" }}>
+          <p className="mb-3 text-body font-semibold" style={{ color: "var(--color-text-success)" }}>
             When to use
           </p>
           <ul className="flex flex-col gap-3">
             {dos.map((d, i) => (
-              <li key={i} className="flex gap-2 text-sm leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
+              <li key={i} className="flex gap-2 text-body leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
                 <CheckIcon />
                 <span>{d}</span>
               </li>
@@ -35,12 +35,12 @@ export function UsageGuidelines({ dos, donts }: { dos: string[]; donts: string[]
           </ul>
         </div>
         <div>
-          <p className="mb-3 text-sm font-semibold" style={{ color: "var(--color-feedback-danger)" }}>
+          <p className="mb-3 text-body font-semibold" style={{ color: "var(--color-text-danger)" }}>
             When not to use
           </p>
           <ul className="flex flex-col gap-3">
             {donts.map((d, i) => (
-              <li key={i} className="flex gap-2 text-sm leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
+              <li key={i} className="flex gap-2 text-body leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
                 <CrossIcon />
                 <span>{d}</span>
               </li>

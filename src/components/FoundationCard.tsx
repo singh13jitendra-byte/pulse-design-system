@@ -98,10 +98,10 @@ export function FoundationCard({
         <FoundationIcon variant={variant} />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-6">
-        <p className="font-display text-lg font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <p className="font-display text-h4" style={{ color: "var(--color-text-primary)" }}>
           {title}
         </p>
-        <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>
+        <p className="text-body" style={{ color: "var(--color-text-secondary)" }}>
           {desc}
         </p>
       </div>

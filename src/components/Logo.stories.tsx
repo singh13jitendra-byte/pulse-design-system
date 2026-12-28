@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Logo } from "@/components/Logo";
 import { Logomark } from "@/components/Logomark";
 
@@ -48,7 +48,7 @@ export const IconOnly: Story = {
 export const AllSizes = () => (
   <div className="flex flex-col gap-8 p-6">
     <div>
-      <p className="text-xs uppercase tracking-wider font-semibold mb-4 text-[var(--color-text-muted)]">
+      <p className="text-body-sm uppercase tracking-wider font-semibold mb-4 text-[var(--color-text-muted)]">
         Horizontal Variant
       </p>
       <div className="flex flex-wrap items-center gap-8">
@@ -60,7 +60,7 @@ export const AllSizes = () => (
     </div>
 
     <div>
-      <p className="text-xs uppercase tracking-wider font-semibold mb-4 text-[var(--color-text-muted)]">
+      <p className="text-body-sm uppercase tracking-wider font-semibold mb-4 text-[var(--color-text-muted)]">
         Stacked Variant (with Subtitle)
       </p>
       <div className="flex flex-wrap items-center gap-8">
@@ -72,7 +72,7 @@ export const AllSizes = () => (
     </div>
 
     <div>
-      <p className="text-xs uppercase tracking-wider font-semibold mb-4 text-[var(--color-text-muted)]">
+      <p className="text-body-sm uppercase tracking-wider font-semibold mb-4 text-[var(--color-text-muted)]">
         Standalone Mark / Favicon
       </p>
       <div className="flex flex-wrap items-center gap-8">

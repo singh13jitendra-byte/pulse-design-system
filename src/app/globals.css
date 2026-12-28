@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
-@theme {
+/* `static` keeps every token in the built CSS. Without it Tailwind drops any
+   token no utility happens to use, so the docs could not read them live. */
+@theme static {
   /* ---- Fonts ----
      --font-display and --font-sans are both Inter, the only sans typeface
      loaded (see layout.tsx). --font-display exists as a role alias for
@@ -57,6 +59,7 @@
   --color-warning-dark: #895506;
   --color-danger-light: #f9e7e7;
   --color-danger-base: #c52026;
+  --color-danger-deep: #a11a1f;
   --color-danger-dark: #7b1417;
 
   /* ---- Semantic tier (Tier 2) ---- */
@@ -66,21 +69,24 @@
   --color-bg-inverse: var(--color-neutral-900);
 
   --color-text-primary: var(--color-neutral-900);
-  --color-text-secondary: var(--color-neutral-600);
-  /* neutral-400 (#8f95a3) measures 3.0:1 on white, failing WCAG AA (4.5:1)
-     for the body-sized captions this token backs. neutral-500 only reaches
-     4.29:1 (still short), so this uses neutral-600 (5.68:1, verified AA)
-     even though it now matches text-secondary's value — correctness over
-     a color distinction the ramp can't otherwise deliver at this size. */
+  --color-text-secondary: var(--color-neutral-700);
+  /* neutral-600 is the lightest step that passes WCAG AA (4.5:1) on white at
+     caption size, so muted sits there and text-secondary is one step darker. */
   --color-text-muted: var(--color-neutral-600);
   --color-text-inverse: var(--color-neutral-white);
   --color-text-danger: var(--color-danger-dark);
   --color-text-success: var(--color-success-dark);
   --color-text-warning: var(--color-warning-dark);
+  /* Brand-coloured text (eyebrows, inline links). Separate from action-primary,
+     which is a fill: in dark mode the fill only reaches 4.0:1 as text. */
+  --color-text-accent: var(--color-primary-500);
 
   --color-border-default: var(--color-neutral-200);
   --color-border-subtle: var(--color-neutral-100);
   --color-border-focus: var(--color-primary-500);
+  /* Edge of a form control. Needs 3:1 against the page (WCAG 1.4.11), which
+     border-default, a decorative divider, does not reach. */
+  --color-border-control: var(--color-neutral-500);
 
   --color-action-primary: var(--color-primary-500);
   --color-action-primary-hover: var(--color-primary-600);
@@ -93,7 +99,7 @@
      on a tinted background) but that's too light for white text on a solid
      button fill, the same contrast failure text-on-primary just fixed. */
   --color-action-danger: var(--color-danger-base);
-  --color-action-danger-hover: var(--color-danger-dark);
+  --color-action-danger-hover: var(--color-danger-deep);
   /* Dedicated token for content sitting on an action-primary fill (Button's
      Primary variant). Distinct from text-inverse: text-inverse is paired
      with background-inverse elsewhere (CodeBlock, Tooltip) and correctly
@@ -105,6 +111,9 @@
      4.5:1 — found via Storybook's a11y addon, confirmed on production. */
   --color-text-on-primary: #ffffff;
 
+  /* Scrim behind Modal and the mobile navigation drawer. */
+  --color-overlay: rgba(0, 0, 0, 0.4);
+
   --color-feedback-success: var(--color-success-base);
   --color-feedback-success-bg: var(--color-success-light);
   --color-feedback-warning: var(--color-warning-base);
@@ -113,18 +122,63 @@
   --color-feedback-danger-bg: var(--color-danger-light);
 
   /* ---- Spacing (Tier 1 primitives) ----
+     Every step is a multiple of `--spacing`, the base unit behind Tailwind's
+     p-4, gap-6 and so on, so the documented scale and the utilities the
+     components use move together.
      Named `--space-*`, not `--spacing-*`: Tailwind v4 reserves the
-     `--spacing-<N>` namespace to generate numeric utilities (w-64, p-8,
-     gap-4, ...). Declaring these documentation values under that reserved
-     prefix silently overrode Tailwind's real scale sitewide. */
-  --space-4: 0.25rem;
-  --space-8: 0.5rem;
-  --space-12: 0.75rem;
-  --space-16: 1rem;
-  --space-24: 1.5rem;
-  --space-32: 2rem;
-  --space-48: 3rem;
-  --space-64: 4rem;
+     `--spacing-<N>` namespace, and using it overrode the real scale sitewide. */
+  --spacing: 0.25rem;
+  --space-4: calc(var(--spacing) * 1);
+  --space-8: calc(var(--spacing) * 2);
+  --space-12: calc(var(--spacing) * 3);
+  --space-16: calc(var(--spacing) * 4);
+  --space-24: calc(var(--spacing) * 6);
+  --space-32: calc(var(--spacing) * 8);
+  --space-48: calc(var(--spacing) * 12);
+  --space-64: calc(var(--spacing) * 16);
+
+  /* ---- Spacing (Tier 2 semantic) ---- */
+  --space-xs: var(--space-4);
+  --space-sm: var(--space-8);
+  --space-md: var(--space-16);
+  --space-lg: var(--space-24);
+  --space-xl: var(--space-32);
+  --space-2xl: var(--space-48);
+
+  /* ---- Typography ----
+     Each role becomes one utility (`text-h2`) that sets size, line height,
+     weight and tracking together. */
+  --text-display: 3rem;
+  --text-display--line-height: 3.5rem;
+  --text-display--font-weight: 700;
+  --text-h1: 2.25rem;
+  --text-h1--line-height: 2.75rem;
+  --text-h1--font-weight: 700;
+  --text-h2: 1.75rem;
+  --text-h2--line-height: 2.25rem;
+  --text-h2--font-weight: 700;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.875rem;
+  --text-h3--font-weight: 600;
+  --text-h4: 1.125rem;
+  --text-h4--line-height: 1.625rem;
+  --text-h4--font-weight: 600;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body-lg--font-weight: 400;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.25rem;
+  --text-body--font-weight: 400;
+  --text-body-sm: 0.75rem;
+  --text-body-sm--line-height: 1.125rem;
+  --text-body-sm--font-weight: 400;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--font-weight: 600;
+  --text-label--letter-spacing: 0.025em;
+  --text-code: 0.8125rem;
+  --text-code--line-height: 1.25rem;
+  --text-code--font-weight: 400;
 
   /* ---- Radius ---- */
   --radius-none: 0px;
@@ -152,6 +206,9 @@
   --color-nav-link-active-text: var(--color-text-primary);
   --color-nav-link-default-text: var(--color-text-secondary);
   --radius-nav-link: var(--radius-md);
+
+  --color-code-block-bg: var(--color-bg-inverse);
+  --color-code-block-text: var(--color-text-inverse);
 }
 
 body {
@@ -284,21 +341,25 @@ body {
   --color-bg-primary: #0a0b0d;
   --color-bg-secondary: #14161a;
   --color-bg-tertiary: #1f2229;
-  --color-bg-inverse: #ffffff;
-  --color-text-primary: #f4f4f6;
-  --color-text-secondary: #aeb2bc;
-  --color-text-muted: #8f95a3;
+  --color-bg-inverse: var(--color-neutral-white);
+  --color-text-primary: var(--color-neutral-50);
+  --color-text-secondary: var(--color-neutral-300);
+  --color-text-muted: var(--color-neutral-400);
   --color-text-inverse: #0a0b0d;
   /* Deliberately unchanged from light mode — text-on-primary always needs
      to stay white against action-primary, which only lightens (never
      inverts to a light surface) in dark mode. Not an omission. */
-  --color-text-on-primary: #ffffff;
-  --color-border-default: #292c32;
+  --color-text-on-primary: var(--color-neutral-white);
+  --color-border-default: var(--color-neutral-900);
   --color-border-subtle: #1f2229;
-  --color-border-focus: #7b8fef;
-  --color-action-primary: #4964e9;
-  --color-action-primary-hover: #7b8fef;
-  --color-action-secondary: #f3ab3f;
+  --color-border-focus: var(--color-primary-300);
+  --color-action-primary: var(--color-primary-400);
+  /* Hover goes darker, not lighter: white text on primary-300 is only 3.0:1. */
+  --color-action-primary-hover: var(--color-primary-500);
+  --color-action-primary-active: var(--color-primary-600);
+  --color-text-accent: var(--color-primary-300);
+  --color-overlay: rgba(0, 0, 0, 0.6);
+  --color-action-secondary: var(--color-secondary-400);
   /* Was a raw --color-secondary-50 primitive referenced directly in
      Button.tsx's secondary-hover state — primitives are never overridden
      for dark mode (Primitive Silence Rule), so that hover stayed a light
@@ -308,14 +369,10 @@ body {
      dark-mode value (same dark amber tint as feedback-warning-bg, since
      action-secondary is the same amber hue). */
   --color-action-secondary-hover-bg: #2a2008;
-  /* Swapped, not lightened: dark mode's resting state uses the darker
-     primitive (#7b1417) so it stays a bold, clearly-red solid fill against
-     a near-black page (not washed out), and hover brightens to the lighter
-     primitive (#c52026) — same "hover gets lighter in dark mode" direction
-     as action-primary-hover above, just reusing existing danger primitives
-     instead of inventing new hex values. */
-  --color-action-danger: #7b1417;
-  --color-action-danger-hover: #c52026;
+  /* Rests on danger-base, the same red as light mode: danger-dark was only
+     1.8:1 against the page, so the button all but vanished. */
+  --color-action-danger: var(--color-danger-base);
+  --color-action-danger-hover: var(--color-danger-deep);
 
   /* Feedback tier overrides — the light-mode -bg tokens (success/warning/
      danger-light) are near-white and unreadable as a card fill on a
@@ -336,6 +393,9 @@ body {
   /* Component Tier Overrides */
   --color-card-tile-bg: var(--color-bg-secondary);
   --color-card-tile-hover-bg: var(--color-bg-tertiary);
+  /* A raised dark surface. bg-inverse would make every snippet bright white. */
+  --color-code-block-bg: var(--color-bg-secondary);
+  --color-code-block-text: var(--color-text-primary);
 
   /* Grid & Glow Overrides */
   --color-grid-opacity: rgba(255, 255, 255, 0.03);
@@ -384,5 +444,16 @@ body {
   html.custom-cursor,
   html.custom-cursor * {
     cursor: none !important;
+  }
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const cards = [
-  { href: "/foundations/colours", title: "Colours", desc: "Primitive ramps, semantic tokens, feedback colors.", icon: "colours" as const },
+  { href: "/foundations/colours", title: "Colours", desc: "Primitive ramps, semantic tokens, feedback colours.", icon: "colours" as const },
   { href: "/foundations/typography", title: "Typography", desc: "Display, headings, body, label, and code styles.", icon: "typography" as const },
   { href: "/foundations/spacing", title: "Spacing", desc: "The 8px-based scale used across the system.", icon: "spacing" as const },
   { href: "/foundations/radius", title: "Corner Radius", desc: "None, Small, Medium, Large, Full.", icon: "radius" as const },
@@ -17,7 +17,7 @@ const cards = [
 
 export default function FoundationsIndex() {
   return (
-    <div className="px-8 py-12 md:px-16">
+    <div className="px-5 py-12 sm:px-8 md:px-16">
       <PageHeader
         eyebrow="Foundations"
         title="Foundations"

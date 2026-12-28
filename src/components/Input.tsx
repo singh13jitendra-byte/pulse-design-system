@@ -3,8 +3,8 @@ import { useId, type InputHTMLAttributes, type ReactNode } from "react";
 type InputSize = "sm" | "md";
 
 const sizeClasses: Record<InputSize, string> = {
-  sm: "px-2.5 py-1.5 text-xs",
-  md: "px-3 py-2 text-sm",
+  sm: "px-2.5 py-1.5 text-body-sm",
+  md: "px-3 py-2 text-body",
 };
 
 // Padding to reserve on the side an icon occupies, and the icon's own inset
@@ -45,7 +45,7 @@ export function Input({
       {label && (
         <label
           htmlFor={inputId}
-          className="text-xs font-semibold uppercase tracking-wide"
+          className="text-label uppercase"
           style={{ color: "var(--color-text-primary)" }}
         >
           {label}
@@ -67,7 +67,7 @@ export function Input({
           aria-describedby={error || helperText ? `${inputId}-hint` : undefined}
           className={`rounded-md border bg-transparent transition-colors placeholder:[color:var(--color-text-muted)] disabled:opacity-50 disabled:pointer-events-none disabled:bg-[var(--color-bg-tertiary)] ${sizeClasses[size]} ${className ?? ""}`}
           style={{
-            borderColor: hasError ? "var(--color-feedback-danger)" : "var(--color-border-default)",
+            borderColor: hasError ? "var(--color-feedback-danger)" : "var(--color-border-control)",
             color: "var(--color-text-primary)",
             paddingLeft: leadingIcon ? layout.reserve : undefined,
             paddingRight: trailingIcon ? layout.reserve : undefined,
@@ -87,7 +87,7 @@ export function Input({
       {(error || helperText) && (
         <p
           id={`${inputId}-hint`}
-          className="text-xs"
+          className="text-body-sm"
           style={{ color: hasError ? "var(--color-text-danger)" : "var(--color-text-muted)" }}
         >
           {error || helperText}

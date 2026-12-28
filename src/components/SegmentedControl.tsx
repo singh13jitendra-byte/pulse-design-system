@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 type SegmentedControlSize = "sm" | "md";
 
@@ -11,8 +11,8 @@ type Option = {
 };
 
 const sizeClasses: Record<SegmentedControlSize, string> = {
-  sm: "text-xs py-1",
-  md: "text-sm py-1.5",
+  sm: "text-body-sm py-1",
+  md: "text-body py-1.5",
 };
 
 export function SegmentedControl({
@@ -21,6 +21,7 @@ export function SegmentedControl({
   onChange,
   size = "md",
   className,
+  "aria-label": ariaLabel,
 }: {
   /** 2–4 segments. */
   options: Option[];
@@ -28,10 +29,32 @@ export function SegmentedControl({
   onChange: (value: string) => void;
   size?: SegmentedControlSize;
   className?: string;
+  /** Names the group for screen readers. Set it whenever there is no visible heading tied to the control. */
+  "aria-label"?: string;
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const activeIndex = Math.max(0, options.findIndex((o) => o.value === value));
+  const thumbRef = useRef<HTMLDivElement>(null);
   const count = options.length;
+
+  // Segments are as wide as their labels, so long labels never overlap. The
+  // thumb is measured from the active segment and re-measured on resize
+  // (which also covers the web font arriving late).
+  useEffect(() => {
+    const root = rootRef.current;
+    const thumb = thumbRef.current;
+    if (!root || !thumb) return;
+    const place = () => {
+      const active = root.querySelectorAll<HTMLElement>("[role='radio']")[activeIndex];
+      if (!active) return;
+      thumb.style.left = `${active.offsetLeft}px`;
+      thumb.style.width = `${active.offsetWidth}px`;
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    root.querySelectorAll("[role='radio']").forEach((segment) => observer.observe(segment));
+    return () => observer.disconnect();
+  }, [activeIndex, options, size]);
 
   const focusAndSelect = (index: number, step: 1 | -1 = 1) => {
     let clamped = (index + count) % count;
@@ -59,16 +82,16 @@ export function SegmentedControl({
     <div
       ref={rootRef}
       role="radiogroup"
+      aria-label={ariaLabel}
       onKeyDown={onKeyDown}
-      className={`relative inline-grid rounded-full p-1 ${className ?? ""}`}
-      style={{ backgroundColor: "var(--color-bg-tertiary)", gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
+      className={`relative inline-flex max-w-full overflow-x-auto rounded-full p-1 ${className ?? ""}`}
+      style={{ backgroundColor: "var(--color-bg-tertiary)" }}
     >
       <div
+        ref={thumbRef}
         aria-hidden="true"
-        className="absolute top-1 bottom-1 rounded-full transition-[left] duration-200 ease-out"
+        className="absolute top-1 bottom-1 rounded-full transition-[left,width] duration-200 ease-out"
         style={{
-          left: `calc(${activeIndex} * (100% - 0.5rem) / ${count} + 0.25rem)`,
-          width: `calc((100% - 0.5rem) / ${count})`,
           backgroundColor: "var(--color-bg-primary)",
           boxShadow: "var(--shadow-elevation-low)",
         }}
@@ -82,7 +105,7 @@ export function SegmentedControl({
           disabled={opt.disabled}
           tabIndex={opt.value === value ? 0 : -1}
           onClick={() => onChange(opt.value)}
-          className={`relative z-10 whitespace-nowrap rounded-full px-3 font-semibold transition-colors disabled:opacity-40 disabled:pointer-events-none ${sizeClasses[size]}`}
+          className={`relative z-10 shrink-0 grow whitespace-nowrap rounded-full px-3 font-semibold transition-colors disabled:opacity-40 disabled:pointer-events-none ${sizeClasses[size]}`}
           style={{ color: i === activeIndex ? "var(--color-text-primary)" : "var(--color-text-secondary)" }}
         >
           {opt.label}

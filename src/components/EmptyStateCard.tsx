@@ -49,11 +49,11 @@ export function EmptyStateCard({
         {icon ?? <DefaultIcon />}
       </div>
       <div className="max-w-sm">
-        <p className="font-display text-base font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <p className="font-display text-body-lg font-bold" style={{ color: "var(--color-text-primary)" }}>
           {title}
         </p>
         {description && (
-          <p className="mt-2 text-sm" style={{ color: "var(--color-text-secondary)" }}>
+          <p className="mt-2 text-body" style={{ color: "var(--color-text-secondary)" }}>
             {description}
           </p>
         )}

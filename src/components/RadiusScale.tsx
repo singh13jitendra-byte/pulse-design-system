@@ -1,35 +1,31 @@
-import { CopyValue } from "@/components/CopyValue";
+"use client";
 
-const radii = [
-  { name: "none", px: 0 },
-  { name: "sm", px: 4 },
-  { name: "md", px: 8 },
-  { name: "lg", px: 16 },
-  { name: "xl", px: 20 },
-  { name: "2xl", px: 24 },
-  { name: "3xl", px: 32 },
-  { name: "4xl", px: 40 },
-  { name: "full", px: 9999 },
-];
+import { CopyValue } from "@/components/CopyValue";
+import { useTokens } from "@/lib/useTokens";
+
+const radii = ["none", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "full"];
+const names = radii.map((name) => `--radius-${name}`);
 
 export function RadiusScale() {
+  const token = useTokens(names);
+
   return (
     <div className="flex flex-wrap gap-8">
-      {radii.map((r) => {
-        const value = r.px === 9999 ? "9999px" : `${r.px}px`;
+      {radii.map((name) => {
+        const cssVar = `--radius-${name}`;
         return (
-          <CopyValue key={r.name} value={value} label={`radius/${r.name}`} className="flex flex-col items-center gap-3">
+          <CopyValue key={name} value={`var(${cssVar})`} label={cssVar} className="flex flex-col items-center gap-3">
             <div
               className="h-28 w-28 border"
               style={{
-                borderRadius: r.px,
+                borderRadius: `var(${cssVar})`,
                 backgroundColor: "var(--color-bg-tertiary)",
                 borderColor: "var(--color-border-default)",
               }}
             />
             <div className="text-center">
-              <p className="text-xs font-semibold" style={{ color: "var(--color-text-primary)" }}>radius/{r.name}</p>
-              <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>{value}</p>
+              <p className="text-body-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>radius/{name}</p>
+              <p className="min-h-4.5 text-body-sm" style={{ color: "var(--color-text-muted)" }}>{token(cssVar).value}</p>
             </div>
           </CopyValue>
         );

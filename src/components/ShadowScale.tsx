@@ -34,10 +34,10 @@ export function ShadowScale() {
             style={{ boxShadow: l.shadow, backgroundColor: "var(--color-bg-primary)" }}
           />
           <div className="text-center">
-            <p className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>{l.name}</p>
-            <p className="mt-1 text-xs" style={{ color: "var(--color-text-secondary)" }}>{l.desc}</p>
-            <p className="mt-1 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{l.token}</p>
-            <p className="mt-1 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{computed[l.token] || l.shadow}</p>
+            <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>{l.name}</p>
+            <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{l.desc}</p>
+            <p className="mt-1 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{l.token}</p>
+            <p className="mt-1 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{computed[l.token] || l.shadow}</p>
           </div>
         </CopyValue>
       ))}

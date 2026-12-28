@@ -27,7 +27,7 @@ const meta = {
   },
   argTypes: {
     message: { control: "text" },
-    variant: { control: "select", options: ["success", "error", "warning", "info"] },
+    variant: { control: "select", options: ["success", "danger", "warning", "info"] },
     duration: { control: false },
     onClose: { control: false },
     action: { control: "select", options: actionOptions, mapping: actionMapping },

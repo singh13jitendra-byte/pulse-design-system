@@ -56,11 +56,11 @@ function ModalPreview() {
         className="relative w-40 rounded-lg p-3"
         style={{ backgroundColor: "var(--color-bg-primary)", boxShadow: "var(--shadow-elevation-high)" }}
       >
-        <p className="text-xs font-semibold" style={{ color: "var(--color-text-primary)" }}>Rename service</p>
+        <p className="text-body-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Rename service</p>
         <div className="mt-2 h-6 rounded border" style={{ borderColor: "var(--color-border-default)" }} />
         <div className="mt-2 flex justify-end gap-1.5">
-          <div data-piece className="rounded px-2 py-1 text-xs font-semibold" style={{ color: "var(--color-text-secondary)" }}>Cancel</div>
-          <div data-piece className="rounded px-2 py-1 text-xs font-semibold" style={{ backgroundColor: "var(--color-action-primary)", color: "var(--color-text-on-primary)" }}>Save</div>
+          <div data-piece className="rounded px-2 py-1 text-body-sm font-semibold" style={{ color: "var(--color-text-secondary)" }}>Cancel</div>
+          <div data-piece className="rounded px-2 py-1 text-body-sm font-semibold" style={{ backgroundColor: "var(--color-action-primary)", color: "var(--color-text-on-primary)" }}>Save</div>
         </div>
       </div>
     </div>
@@ -72,7 +72,7 @@ function TooltipPreview() {
     <div className="relative">
       <div
         data-piece
-        className="rounded-md px-2.5 py-1.5 text-xs font-semibold"
+        className="rounded-md px-2.5 py-1.5 text-body-sm font-semibold"
         style={{ backgroundColor: "var(--color-bg-inverse)", color: "var(--color-text-inverse)", boxShadow: "var(--shadow-elevation-medium)" }}
       >
         Copied to clipboard
@@ -132,7 +132,7 @@ export function ComponentPreview({ variant }: { variant: ComponentPreviewVariant
       return (
         <div className="flex items-center gap-2">
           <span data-piece className="inline-flex"><Button size="sm" variant="primary">Primary</Button></span>
-          <span data-piece className="inline-flex"><Button size="sm" variant="secondary">Outline</Button></span>
+          <span data-piece className="inline-flex"><Button size="sm" variant="secondary">Secondary</Button></span>
         </div>
       );
     case "card":

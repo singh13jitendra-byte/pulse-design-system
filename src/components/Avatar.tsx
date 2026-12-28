@@ -6,10 +6,10 @@ type AvatarSize = "sm" | "md" | "lg" | "xl";
 type AvatarStatus = "online" | "busy" | "away" | "offline";
 
 const sizeConfig: Record<AvatarSize, { box: string; text: string; dot: string; icon: number }> = {
-  sm: { box: "h-6 w-6", text: "text-xs", dot: "h-1.5 w-1.5", icon: 12 },
-  md: { box: "h-8 w-8", text: "text-xs", dot: "h-2 w-2", icon: 16 },
-  lg: { box: "h-10 w-10", text: "text-sm", dot: "h-2.5 w-2.5", icon: 20 },
-  xl: { box: "h-14 w-14", text: "text-base", dot: "h-3.5 w-3.5", icon: 28 },
+  sm: { box: "h-6 w-6", text: "text-body-sm", dot: "h-1.5 w-1.5", icon: 12 },
+  md: { box: "h-8 w-8", text: "text-body-sm", dot: "h-2 w-2", icon: 16 },
+  lg: { box: "h-10 w-10", text: "text-body", dot: "h-2.5 w-2.5", icon: 20 },
+  xl: { box: "h-14 w-14", text: "text-body-lg", dot: "h-3.5 w-3.5", icon: 28 },
 };
 
 const statusColor: Record<AvatarStatus, string> = {
@@ -79,6 +79,7 @@ export function Avatar({
             backgroundColor: statusColor[status],
             boxShadow: "0 0 0 2px var(--color-bg-primary)",
           }}
+          role="img"
           aria-label={`Status: ${status}`}
         />
       )}

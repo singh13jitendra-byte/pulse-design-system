@@ -14,6 +14,8 @@ const props = [
   { name: "variant", type: `"line" | "pill"`, default: `"line"`, desc: "Visual style of the tab headers." },
   { name: "size", type: `"sm" | "md"`, default: `"md"`, desc: "Sizing variant controlling paddings and margins." },
   { name: "orientation", type: `"horizontal" | "vertical"`, default: `"horizontal"`, desc: "Vertical stacks the tab list in a rail and switches Arrow key navigation to Up/Down — for settings-style layouts." },
+  { name: "idBase", type: "string", default: "—", desc: "Links Tabs to its TabPanels for screen readers. Pass the same unique value to both; leave out when there are no TabPanels." },
+  { name: "aria-label", type: "string", default: `"Tabs"`, desc: "Names the tab list for screen readers." },
 ];
 
 const basicTabs: TabItem[] = [
@@ -65,7 +67,7 @@ export default function TabsPage() {
   }, []);
 
   return (
-    <div className="px-8 py-12 md:px-16">
+    <div className="px-5 py-12 sm:px-8 md:px-16">
       <PageHeader
         eyebrow="Components"
         title="Tabs"
@@ -91,23 +93,23 @@ export default function TabsPage() {
 
       {/* Line Variant */}
       <section className="mb-14">
-        <h2 className="mb-4 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-4 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Line Variant (Default)
         </h2>
         <div className="rounded-lg border p-6 flex flex-col gap-6" style={{ borderColor: "var(--color-border-default)" }}>
-          <Tabs tabs={basicTabs} activeTab={activeBasic} onChange={setActiveBasic} variant="line" />
+          <Tabs tabs={basicTabs} activeTab={activeBasic} idBase="line-demo" onChange={setActiveBasic} variant="line" />
           <div className="py-4">
-            <TabPanel id="account" activeTab={activeBasic}>
-              <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Account Details</h3>
-              <p className="mt-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>Manage profile information, username, and general account preferences here.</p>
+            <TabPanel id="account" activeTab={activeBasic} idBase="line-demo">
+              <h3 className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Account Details</h3>
+              <p className="mt-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>Manage profile information, username, and general account preferences here.</p>
             </TabPanel>
-            <TabPanel id="security" activeTab={activeBasic}>
-              <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Security Settings</h3>
-              <p className="mt-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>Update password, manage two-factor authentication (2FA), and configure sessions.</p>
+            <TabPanel id="security" activeTab={activeBasic} idBase="line-demo">
+              <h3 className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Security Settings</h3>
+              <p className="mt-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>Update password, manage two-factor authentication (2FA), and configure sessions.</p>
             </TabPanel>
-            <TabPanel id="notifications" activeTab={activeBasic}>
-              <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Notification Preferences</h3>
-              <p className="mt-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>Select when and how you wish to be notified (email, push alerts, digest reports).</p>
+            <TabPanel id="notifications" activeTab={activeBasic} idBase="line-demo">
+              <h3 className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Notification Preferences</h3>
+              <p className="mt-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>Select when and how you wish to be notified (email, push alerts, digest reports).</p>
             </TabPanel>
           </div>
         </div>
@@ -115,22 +117,22 @@ export default function TabsPage() {
 
       {/* Pill Variant */}
       <section className="mb-14">
-        <h2 className="mb-4 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-4 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Pill Variant
         </h2>
         <div className="rounded-lg border p-6 flex flex-col gap-6" style={{ borderColor: "var(--color-border-default)" }}>
           <div className="max-w-xs">
-            <Tabs tabs={basicTabs} activeTab={activePill} onChange={setActivePill} variant="pill" />
+            <Tabs tabs={basicTabs} activeTab={activePill} idBase="pill-demo" onChange={setActivePill} variant="pill" />
           </div>
           <div className="py-4">
-            <TabPanel id="account" activeTab={activePill}>
-              <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>Account section active (Pill layout).</p>
+            <TabPanel id="account" activeTab={activePill} idBase="pill-demo">
+              <p className="text-body-sm" style={{ color: "var(--color-text-secondary)" }}>Account section active (Pill layout).</p>
             </TabPanel>
-            <TabPanel id="security" activeTab={activePill}>
-              <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>Security section active (Pill layout).</p>
+            <TabPanel id="security" activeTab={activePill} idBase="pill-demo">
+              <p className="text-body-sm" style={{ color: "var(--color-text-secondary)" }}>Security section active (Pill layout).</p>
             </TabPanel>
-            <TabPanel id="notifications" activeTab={activePill}>
-              <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>Notifications section active (Pill layout).</p>
+            <TabPanel id="notifications" activeTab={activePill} idBase="pill-demo">
+              <p className="text-body-sm" style={{ color: "var(--color-text-secondary)" }}>Notifications section active (Pill layout).</p>
             </TabPanel>
           </div>
         </div>
@@ -138,16 +140,16 @@ export default function TabsPage() {
 
       {/* Sizes */}
       <section className="mb-14">
-        <h2 className="mb-4 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-4 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Sizes
         </h2>
         <div className="rounded-lg border p-6 flex flex-col gap-8" style={{ borderColor: "var(--color-border-default)" }}>
           <div>
-            <p className="text-xs font-semibold mb-2" style={{ color: "var(--color-text-muted)" }}>Medium (Default)</p>
+            <p className="text-body-sm font-semibold mb-2" style={{ color: "var(--color-text-muted)" }}>Medium (Default)</p>
             <Tabs tabs={basicTabs} activeTab={sizeTab} onChange={setSizeTab} size="md" />
           </div>
           <div>
-            <p className="text-xs font-semibold mb-2" style={{ color: "var(--color-text-muted)" }}>Small</p>
+            <p className="text-body-sm font-semibold mb-2" style={{ color: "var(--color-text-muted)" }}>Small</p>
             <Tabs tabs={basicTabs} activeTab={sizeTab} onChange={setSizeTab} size="sm" />
           </div>
         </div>
@@ -155,27 +157,27 @@ export default function TabsPage() {
 
       {/* Vertical Orientation */}
       <section className="mb-14">
-        <h2 className="mb-4 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-4 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Vertical Orientation
         </h2>
         <div className="rounded-lg border p-6 flex gap-8" style={{ borderColor: "var(--color-border-default)" }}>
-          <Tabs tabs={basicTabs} activeTab={activeVertical} onChange={setActiveVertical} orientation="vertical" />
+          <Tabs tabs={basicTabs} activeTab={activeVertical} idBase="vertical-demo" onChange={setActiveVertical} orientation="vertical" />
           <div className="flex-1">
-            <TabPanel id="account" activeTab={activeVertical}>
-              <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Account Details</h3>
-              <p className="mt-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>Manage profile information, username, and general account preferences here.</p>
+            <TabPanel id="account" activeTab={activeVertical} idBase="vertical-demo">
+              <h3 className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Account Details</h3>
+              <p className="mt-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>Manage profile information, username, and general account preferences here.</p>
             </TabPanel>
-            <TabPanel id="security" activeTab={activeVertical}>
-              <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Security Settings</h3>
-              <p className="mt-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>Update password, manage two-factor authentication (2FA), and configure sessions.</p>
+            <TabPanel id="security" activeTab={activeVertical} idBase="vertical-demo">
+              <h3 className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Security Settings</h3>
+              <p className="mt-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>Update password, manage two-factor authentication (2FA), and configure sessions.</p>
             </TabPanel>
-            <TabPanel id="notifications" activeTab={activeVertical}>
-              <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Notification Preferences</h3>
-              <p className="mt-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>Select when and how you wish to be notified (email, push alerts, digest reports).</p>
+            <TabPanel id="notifications" activeTab={activeVertical} idBase="vertical-demo">
+              <h3 className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Notification Preferences</h3>
+              <p className="mt-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>Select when and how you wish to be notified (email, push alerts, digest reports).</p>
             </TabPanel>
           </div>
         </div>
-        <p className="mt-3 text-xs" style={{ color: "var(--color-text-muted)" }}>
+        <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
           Arrow Up/Down move focus and selection instead of Left/Right — same single-select roving-tabindex pattern, just re-oriented.
         </p>
       </section>
@@ -183,7 +185,7 @@ export default function TabsPage() {
       {/* With Icons & Disabled Tabs */}
       <section className="mb-14 grid gap-6 md:grid-cols-2">
         <div>
-          <h2 className="mb-4 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+          <h2 className="mb-4 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
             With Icons
           </h2>
           <div className="rounded-lg border p-6" style={{ borderColor: "var(--color-border-default)" }}>
@@ -192,7 +194,7 @@ export default function TabsPage() {
         </div>
 
         <div>
-          <h2 className="mb-4 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+          <h2 className="mb-4 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
             Disabled Tabs
           </h2>
           <div className="rounded-lg border p-6" style={{ borderColor: "var(--color-border-default)" }}>
@@ -203,11 +205,11 @@ export default function TabsPage() {
 
       {/* Props */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div className="overflow-hidden rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-sm">
+        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
+          <table className="w-full text-body">
             <thead>
               <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
                 <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
@@ -219,10 +221,10 @@ export default function TabsPage() {
             <tbody>
               {props.map((p) => (
                 <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
+                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
                 </tr>
               ))}
             </tbody>
@@ -242,7 +244,7 @@ export default function TabsPage() {
 
       {/* Usage */}
       <section>
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Usage
         </h2>
         <CodeBlock
@@ -260,13 +262,13 @@ export function TabsDemo() {
 
   return (
     <div>
-      <Tabs tabs={tabs} activeTab={active} onChange={setActive} variant="line" size="md" orientation="horizontal" />
+      <Tabs tabs={tabs} activeTab={active} idBase="settings" onChange={setActive} variant="line" size="md" orientation="horizontal" />
       
       <div className="py-4">
-        <TabPanel id="overview" activeTab={active}>
+        <TabPanel id="overview" activeTab={active} idBase="settings">
           <p>Overview Content</p>
         </TabPanel>
-        <TabPanel id="details" activeTab={active}>
+        <TabPanel id="details" activeTab={active} idBase="settings">
           <p>Detailed Specifications</p>
         </TabPanel>
       </div>

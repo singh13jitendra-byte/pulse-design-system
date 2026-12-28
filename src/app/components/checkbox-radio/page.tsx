@@ -27,7 +27,7 @@ export default function CheckboxRadioPage() {
   }, []);
 
   return (
-    <div className="px-8 py-12 md:px-16">
+    <div className="px-5 py-12 sm:px-8 md:px-16">
       <PageHeader
         eyebrow="Components"
         title="Checkbox & Radio"
@@ -49,7 +49,7 @@ export default function CheckboxRadioPage() {
       />
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Checkbox
         </h2>
         <div className="flex flex-col gap-4">
@@ -61,7 +61,7 @@ export default function CheckboxRadioPage() {
       </section>
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Indeterminate
         </h2>
         <div className="rounded-lg border p-6" style={{ borderColor: "var(--color-border-default)" }}>
@@ -85,13 +85,13 @@ export default function CheckboxRadioPage() {
             </div>
           </div>
         </div>
-        <p className="mt-3 text-xs" style={{ color: "var(--color-text-muted)" }}>
-          "Select all" shows indeterminate (a dash) when some but not all items are checked — check/uncheck items above to see it update live.
+        <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
+          &ldquo;Select all&rdquo; shows indeterminate (a dash) when some but not all items are checked — check/uncheck items above to see it update live.
         </p>
       </section>
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Radio
         </h2>
         <div className="flex flex-col gap-4">
@@ -100,17 +100,17 @@ export default function CheckboxRadioPage() {
           <Radio label="Closed" name="status-demo" />
           <Radio label="Disabled" name="status-demo-disabled" disabled />
         </div>
-        <p className="mt-4 text-xs" style={{ color: "var(--color-text-muted)" }}>
+        <p className="mt-4 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
           Tab to any control above and use arrow keys (radio) or space (checkbox) to see native keyboard behavior.
         </p>
       </section>
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div className="overflow-hidden rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-sm">
+        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
+          <table className="w-full text-body">
             <thead>
               <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
                 <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
@@ -122,10 +122,10 @@ export default function CheckboxRadioPage() {
             <tbody>
               {props.map((p) => (
                 <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
+                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
                 </tr>
               ))}
             </tbody>
@@ -145,7 +145,7 @@ export default function CheckboxRadioPage() {
       />
 
       <section>
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Usage
         </h2>
         <CodeBlock

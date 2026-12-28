@@ -18,12 +18,20 @@ function SortIcon({ direction }: { direction: "asc" | "desc" | null }) {
   return (
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
       <path
-        d="M7 10l5-5 5 5M7 14l5 5 5-5"
+        d="M7 10l5-5 5 5"
         stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        opacity={direction ? 1 : 0.35}
+        opacity={direction === "asc" ? 1 : 0.35}
+      />
+      <path
+        d="M7 14l5 5 5-5"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity={direction === "desc" ? 1 : 0.35}
       />
     </svg>
   );
@@ -97,7 +105,8 @@ export function Table<Row extends Record<string, ReactNode>>({
 
   return (
     <div className="overflow-hidden rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-      <table className="w-full text-sm">
+      <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto">
+      <table className="w-full text-body">
         <thead>
           <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
             {selectable && (
@@ -113,6 +122,9 @@ export function Table<Row extends Record<string, ReactNode>>({
             {columns.map((col) => (
               <th
                 key={col.key}
+                aria-sort={
+                  !col.sortable ? undefined : sort?.key !== col.key ? "none" : sort.direction === "asc" ? "ascending" : "descending"
+                }
                 className="px-4 py-2 text-left font-semibold"
                 style={{ color: "var(--color-text-primary)" }}
               >
@@ -120,7 +132,7 @@ export function Table<Row extends Record<string, ReactNode>>({
                   <button
                     type="button"
                     onClick={() => toggleSort(col.key)}
-                    className="inline-flex items-center gap-1 transition-colors hover:text-[var(--color-action-primary)]"
+                    className="inline-flex min-h-6 items-center gap-1 transition-colors hover:text-[var(--color-text-accent)]"
                   >
                     {col.label}
                     <SortIcon direction={sort?.key === col.key ? sort.direction : null} />
@@ -165,12 +177,13 @@ export function Table<Row extends Record<string, ReactNode>>({
           })}
         </tbody>
       </table>
+      </div>
       {pageSize && (
         <div
           className="flex items-center justify-between border-t px-4 py-2.5"
           style={{ borderColor: "var(--color-border-subtle)" }}
         >
-          <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
+          <p className="text-body-sm" style={{ color: "var(--color-text-muted)" }}>
             {sortedRows.length === 0
               ? "0 of 0"
               : `${(currentPage - 1) * pageSize + 1}–${Math.min(currentPage * pageSize, sortedRows.length)} of ${sortedRows.length}`}

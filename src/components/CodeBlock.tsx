@@ -1,14 +1,35 @@
-import { CopyValue } from "@/components/CopyValue";
+"use client";
+
+import { useCopy } from "@/lib/useCopy";
 
 export function CodeBlock({ code }: { code: string }) {
+  const { copied, copy } = useCopy();
+
   return (
-    <CopyValue value={code} label="code snippet" className="block w-full">
+    <div className="relative">
+      {/* Focusable so long lines can be scrolled with the arrow keys. */}
       <pre
-        className="overflow-x-auto rounded-md p-4 font-mono text-xs leading-relaxed"
-        style={{ backgroundColor: "var(--color-bg-inverse)", color: "var(--color-text-inverse)" }}
+        tabIndex={0}
+        role="region"
+        aria-label="Code example"
+        className="overflow-x-auto rounded-md border p-4 pr-20 font-mono text-code"
+        style={{
+          backgroundColor: "var(--color-code-block-bg)",
+          borderColor: "var(--color-border-subtle)",
+          color: "var(--color-code-block-text)",
+        }}
       >
         <code>{code}</code>
       </pre>
-    </CopyValue>
+      <button
+        type="button"
+        onClick={() => copy(code)}
+        className="absolute right-2 top-2 rounded-sm px-2 py-1 font-sans text-body-sm font-semibold transition-colors"
+        style={{ backgroundColor: "var(--color-code-block-text)", color: "var(--color-code-block-bg)" }}
+      >
+        <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+        <span className="sr-only"> code</span>
+      </button>
+    </div>
   );
 }

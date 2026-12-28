@@ -24,7 +24,7 @@ export function Checkbox({
   return (
     <label
       htmlFor={checkboxId}
-      className={`inline-flex items-center gap-2 text-sm ${props.disabled ? "opacity-50" : "cursor-pointer"} ${className ?? ""}`}
+      className={`inline-flex min-h-6 min-w-6 items-center gap-2 text-body ${props.disabled ? "opacity-50" : "cursor-pointer"} ${className ?? ""}`}
       style={{ color: "var(--color-text-primary)" }}
     >
       <input

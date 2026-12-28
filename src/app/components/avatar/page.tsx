@@ -32,7 +32,7 @@ export default function AvatarPage() {
   }, []);
 
   return (
-    <div className="px-8 py-12 md:px-16">
+    <div className="px-5 py-12 sm:px-8 md:px-16">
       <PageHeader
         eyebrow="Components"
         title="Avatar"
@@ -55,35 +55,35 @@ export default function AvatarPage() {
       />
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Modes
         </h2>
         <div className="flex flex-col gap-8">
           <div className="flex items-center gap-8 border-b py-6" style={{ borderColor: "var(--color-border-subtle)" }}>
             <div className="w-48 shrink-0">
-              <p className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Image</p>
-              <p className="mt-1 text-xs" style={{ color: "var(--color-text-muted)" }}>Renders when `src` is provided.</p>
+              <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Image</p>
+              <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>Renders when `src` is provided.</p>
             </div>
             <Avatar src={demoImageSrc} name="Jitendra Singh" size="lg" />
           </div>
           <div className="flex items-center gap-8 border-b py-6" style={{ borderColor: "var(--color-border-subtle)" }}>
             <div className="w-48 shrink-0">
-              <p className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Initials</p>
-              <p className="mt-1 text-xs" style={{ color: "var(--color-text-muted)" }}>Fallback when `name` is set but `src` isn't — first + last initials.</p>
+              <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Initials</p>
+              <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>Fallback when `name` is set but `src` isn&apos;t — first + last initials.</p>
             </div>
             <Avatar name="Jitendra Singh" size="lg" />
           </div>
           <div className="flex items-center gap-8 border-b py-6" style={{ borderColor: "var(--color-border-subtle)" }}>
             <div className="w-48 shrink-0">
-              <p className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Icon</p>
-              <p className="mt-1 text-xs" style={{ color: "var(--color-text-muted)" }}>Fallback when neither `src` nor `name` is set.</p>
+              <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Icon</p>
+              <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>Fallback when neither `src` nor `name` is set.</p>
             </div>
             <Avatar size="lg" />
           </div>
           <div className="flex items-center gap-8 py-6">
             <div className="w-48 shrink-0">
-              <p className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Broken image</p>
-              <p className="mt-1 text-xs" style={{ color: "var(--color-text-muted)" }}>An unreachable `src` falls back to initials (or the icon) instead of a broken-image glyph.</p>
+              <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Broken image</p>
+              <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>An unreachable `src` falls back to initials (or the icon) instead of a broken-image glyph.</p>
             </div>
             <Avatar src="https://example.invalid/does-not-exist.png" name="Jitendra Singh" size="lg" />
           </div>
@@ -91,7 +91,7 @@ export default function AvatarPage() {
       </section>
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Sizes
         </h2>
         <div className="rounded-lg border p-6" style={{ borderColor: "var(--color-border-default)" }}>
@@ -99,7 +99,7 @@ export default function AvatarPage() {
             {sizes.map((s) => (
               <div key={s} className="flex flex-col items-center gap-2">
                 <Avatar name="Jitendra Singh" size={s} />
-                <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>{s}</p>
+                <p className="text-body-sm" style={{ color: "var(--color-text-muted)" }}>{s}</p>
               </div>
             ))}
           </div>
@@ -107,7 +107,7 @@ export default function AvatarPage() {
       </section>
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Status
         </h2>
         <div className="rounded-lg border p-6" style={{ borderColor: "var(--color-border-default)" }}>
@@ -115,7 +115,7 @@ export default function AvatarPage() {
             {statuses.map((s) => (
               <div key={s} className="flex flex-col items-center gap-2">
                 <Avatar name="Jitendra Singh" size="lg" status={s} />
-                <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>{s}</p>
+                <p className="text-body-sm" style={{ color: "var(--color-text-muted)" }}>{s}</p>
               </div>
             ))}
           </div>
@@ -123,11 +123,11 @@ export default function AvatarPage() {
       </section>
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div className="overflow-hidden rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-sm">
+        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
+          <table className="w-full text-body">
             <thead>
               <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
                 <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
@@ -139,10 +139,10 @@ export default function AvatarPage() {
             <tbody>
               {props.map((p) => (
                 <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
+                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
                 </tr>
               ))}
             </tbody>
@@ -162,7 +162,7 @@ export default function AvatarPage() {
       />
 
       <section>
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Usage
         </h2>
         <CodeBlock

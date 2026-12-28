@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 
 export type AccordionItem = {
   id: string;
@@ -21,6 +21,8 @@ export function Accordion({
   defaultOpenIds?: string[];
   className?: string;
 }) {
+  // Two accordions on one page can share item ids, so prefix them per instance.
+  const baseId = useId();
   const [openIds, setOpenIds] = useState<string[]>(defaultOpenIds);
 
   const toggleItem = (id: string) => {
@@ -49,11 +51,11 @@ export function Accordion({
               <button
                 type="button"
                 aria-expanded={isOpen}
-                aria-controls={`accordion-panel-${item.id}`}
-                id={`accordion-trigger-${item.id}`}
+                aria-controls={isOpen ? `${baseId}-panel-${item.id}` : undefined}
+                id={`${baseId}-trigger-${item.id}`}
                 disabled={item.disabled}
                 onClick={() => toggleItem(item.id)}
-                className="w-full flex items-center justify-between px-5 py-4 text-left font-semibold text-sm transition-colors hover:bg-[var(--color-bg-secondary)] disabled:opacity-40 disabled:pointer-events-none focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--color-border-focus)]"
+                className="w-full flex items-center justify-between px-5 py-4 text-left font-semibold text-body transition-colors hover:bg-[var(--color-bg-secondary)] disabled:opacity-40 disabled:pointer-events-none focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--color-border-focus)]"
                 style={{ color: "var(--color-text-primary)" }}
               >
                 <span>{item.title}</span>
@@ -70,10 +72,10 @@ export function Accordion({
 
             {isOpen && (
               <div
-                id={`accordion-panel-${item.id}`}
+                id={`${baseId}-panel-${item.id}`}
                 role="region"
-                aria-labelledby={`accordion-trigger-${item.id}`}
-                className="px-5 py-4 text-xs leading-relaxed"
+                aria-labelledby={`${baseId}-trigger-${item.id}`}
+                className="px-5 py-4 text-body-sm leading-relaxed"
                 style={{
                   backgroundColor: "var(--color-bg-primary)",
                   color: "var(--color-text-secondary)",

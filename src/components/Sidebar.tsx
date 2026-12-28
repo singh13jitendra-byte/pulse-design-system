@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { StorybookLink } from "@/components/StorybookLink";
+import { components } from "@/lib/components";
 
 const foundationsLinks = [
   { href: "/foundations", label: "Overview" },
@@ -18,24 +19,7 @@ const foundationsLinks = [
 
 const componentLinks = [
   { href: "/components", label: "Overview" },
-  { href: "/components/accordion", label: "Accordion" },
-  { href: "/components/alert", label: "Alert" },
-  { href: "/components/avatar", label: "Avatar" },
-  { href: "/components/badge", label: "Badge" },
-  { href: "/components/breadcrumbs", label: "Breadcrumb" },
-  { href: "/components/button", label: "Button" },
-  { href: "/components/card", label: "Card" },
-  { href: "/components/checkbox-radio", label: "Checkbox & Radio" },
-  { href: "/components/empty-state", label: "Empty State Card" },
-  { href: "/components/input", label: "Input" },
-  { href: "/components/modal", label: "Modal" },
-  { href: "/components/segmented-control", label: "Segmented Control" },
-  { href: "/components/select", label: "Select" },
-  { href: "/components/switch", label: "Switch" },
-  { href: "/components/table", label: "Table" },
-  { href: "/components/tabs", label: "Tabs" },
-  { href: "/components/toast", label: "Toast" },
-  { href: "/components/tooltip", label: "Tooltip" },
+  ...components.map((c) => ({ href: c.href, label: c.title })),
 ];
 
 function NavLink({ href, label, onNavigate }: { href: string; label: string; onNavigate?: () => void }) {
@@ -45,7 +29,8 @@ function NavLink({ href, label, onNavigate }: { href: string; label: string; onN
     <Link
       href={href}
       onClick={onNavigate}
-      className={`block px-3 py-1.5 text-sm transition-colors ${
+      aria-current={active ? "page" : undefined}
+      className={`block px-3 py-1.5 text-body transition-colors ${
         active ? "font-semibold" : "hover:bg-[var(--color-bg-secondary)]"
       }`}
       style={{
@@ -63,7 +48,7 @@ function NavGroups({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex flex-col gap-6">
       <nav aria-label="Foundations Navigation">
-        <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-text-muted)" }}>
+        <p className="px-3 pb-2 text-label uppercase" style={{ color: "var(--color-text-muted)" }}>
           Foundations
         </p>
         <div className="flex flex-col gap-0.5">
@@ -76,7 +61,7 @@ function NavGroups({ onNavigate }: { onNavigate?: () => void }) {
       <div className="h-px border-t mx-3" style={{ borderColor: "var(--color-border-subtle)" }} />
 
       <nav aria-label="Components Navigation">
-        <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-text-muted)" }}>
+        <p className="px-3 pb-2 text-label uppercase" style={{ color: "var(--color-text-muted)" }}>
           Components
         </p>
         <div className="flex flex-col gap-0.5">
@@ -147,7 +132,7 @@ export default function Sidebar() {
           <button
             type="button"
             aria-label="Close navigation menu"
-            className="absolute inset-0 bg-black/40"
+            className="absolute inset-0 bg-[var(--color-overlay)]"
             onClick={() => setOpen(false)}
           />
           <div

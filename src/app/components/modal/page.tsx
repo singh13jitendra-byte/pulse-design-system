@@ -28,7 +28,7 @@ export default function ModalPage() {
   }, []);
 
   return (
-    <div className="px-8 py-12 md:px-16">
+    <div className="px-5 py-12 sm:px-8 md:px-16">
       <PageHeader
         eyebrow="Components"
         title="Modal"
@@ -40,7 +40,7 @@ export default function ModalPage() {
           components do — this is a hand-built equivalent: a real trigger,
           real controls (title on/off, size), and real generated code. */}
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Playground
         </h2>
         <div
@@ -50,16 +50,17 @@ export default function ModalPage() {
           <Button variant="primary" onClick={() => setOpen(true)}>Open modal</Button>
         </div>
         <div
-          className="flex flex-wrap items-center gap-8 rounded-b-lg border px-6 py-4"
+          className="flex flex-wrap items-center gap-x-8 gap-y-4 rounded-b-lg border px-4 py-4 sm:px-6"
           style={{ borderColor: "var(--color-border-default)" }}
         >
-          <div className="flex items-center gap-3">
-            <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-text-muted)" }}>Title</p>
-            <Switch size="sm" checked={showTitle} onChange={setShowTitle} />
+          <div className="flex max-w-full flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="text-label uppercase" style={{ color: "var(--color-text-muted)" }}>Title</p>
+            <Switch size="sm" aria-label="Title" checked={showTitle} onChange={setShowTitle} />
           </div>
-          <div className="flex items-center gap-3">
-            <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-text-muted)" }}>Size</p>
+          <div className="flex max-w-full flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="text-label uppercase" style={{ color: "var(--color-text-muted)" }}>Size</p>
             <SegmentedControl
+              aria-label="Size"
               size="sm"
               value={size}
               onChange={setSize}
@@ -81,17 +82,17 @@ export default function ModalPage() {
             </div>
           </div>
         </Modal>
-        <p className="mt-3 text-xs" style={{ color: "var(--color-text-muted)" }}>
-          Tab cycles within the dialog while it's open (focus never escapes to the page behind it), and returns to whatever triggered the modal once it closes.
+        <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
+          Tab cycles within the dialog while it&apos;s open (focus never escapes to the page behind it), and returns to whatever triggered the modal once it closes.
         </p>
       </section>
 
       <section className="mb-14">
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div className="overflow-hidden rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-sm">
+        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
+          <table className="w-full text-body">
             <thead>
               <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
                 <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
@@ -103,10 +104,10 @@ export default function ModalPage() {
             <tbody>
               {props.map((p) => (
                 <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-xs" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
+                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
+                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
                 </tr>
               ))}
             </tbody>
@@ -126,7 +127,7 @@ export default function ModalPage() {
       />
 
       <section>
-        <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Usage
         </h2>
         <CodeBlock

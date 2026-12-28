@@ -33,34 +33,35 @@ export function Playground({
 
   return (
     <section className="mb-14">
-      <h2 className="mb-6 font-display text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+      <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
         Playground
       </h2>
       <div
-        className={`flex min-h-[140px] items-center justify-center border p-8 ${controls.length > 0 ? "rounded-t-lg border-b-0" : "rounded-lg"}`}
+        className={`flex min-h-[140px] items-center justify-center border p-4 sm:p-8 ${controls.length > 0 ? "rounded-t-lg border-b-0" : "rounded-lg"}`}
         style={{ borderColor: "var(--color-border-default)", backgroundColor: "var(--color-bg-secondary)" }}
       >
         {render(state)}
       </div>
       {controls.length > 0 && (
         <div
-          className="flex flex-wrap items-center gap-8 rounded-b-lg border px-6 py-4"
+          className="flex flex-wrap items-center gap-x-8 gap-y-4 rounded-b-lg border px-4 py-4 sm:px-6"
           style={{ borderColor: "var(--color-border-default)" }}
         >
           {controls.map((c) => (
-            <div key={c.prop} className="flex items-center gap-3">
-              <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-text-muted)" }}>
+            <div key={c.prop} className="flex max-w-full flex-wrap items-center gap-x-3 gap-y-2">
+              <p className="text-label uppercase" style={{ color: "var(--color-text-muted)" }}>
                 {c.label}
               </p>
               {c.type === "select" ? (
                 <SegmentedControl
+                  aria-label={c.label}
                   size="sm"
                   value={state[c.prop] as string}
                   onChange={(v) => setProp(c.prop, v)}
                   options={c.options.map((o) => ({ label: o, value: o }))}
                 />
               ) : (
-                <Switch size="sm" checked={state[c.prop] as boolean} onChange={(v) => setProp(c.prop, v)} />
+                <Switch size="sm" aria-label={c.label} checked={state[c.prop] as boolean} onChange={(v) => setProp(c.prop, v)} />
               )}
             </div>
           ))}

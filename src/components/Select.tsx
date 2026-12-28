@@ -3,8 +3,8 @@ import { useId, type ReactNode, type SelectHTMLAttributes } from "react";
 type SelectSize = "sm" | "md";
 
 const sizeClasses: Record<SelectSize, string> = {
-  sm: "py-1.5 pl-2.5 pr-8 text-xs",
-  md: "py-2 pl-3 pr-9 text-sm",
+  sm: "py-1.5 pl-2.5 pr-8 text-body-sm",
+  md: "py-2 pl-3 pr-9 text-body",
 };
 
 // Same icon-slot treatment as Input — reserve width when leadingIcon is
@@ -59,7 +59,7 @@ export function Select({
       {label && (
         <label
           htmlFor={selectId}
-          className="text-xs font-semibold uppercase tracking-wide"
+          className="text-label uppercase"
           style={{ color: "var(--color-text-primary)" }}
         >
           {label}
@@ -81,7 +81,7 @@ export function Select({
           aria-describedby={error || helperText ? `${selectId}-hint` : undefined}
           className={`w-full appearance-none rounded-md border bg-transparent transition-colors disabled:opacity-50 disabled:pointer-events-none disabled:bg-[var(--color-bg-tertiary)] ${sizeClasses[size]} ${className ?? ""}`}
           style={{
-            borderColor: hasError ? "var(--color-feedback-danger)" : "var(--color-border-default)",
+            borderColor: hasError ? "var(--color-feedback-danger)" : "var(--color-border-control)",
             color: "var(--color-text-primary)",
             paddingLeft: leadingIcon ? layout.reserve : undefined,
           }}
@@ -94,7 +94,7 @@ export function Select({
       {(error || helperText) && (
         <p
           id={`${selectId}-hint`}
-          className="text-xs"
+          className="text-body-sm"
           style={{ color: hasError ? "var(--color-text-danger)" : "var(--color-text-muted)" }}
         >
           {error || helperText}

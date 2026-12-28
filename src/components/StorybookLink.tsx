@@ -32,7 +32,7 @@ export function StorybookLink({
       <span className="relative flex h-4 w-4 shrink-0 items-center justify-center">
         <BookIcon />
       </span>
-      {showLabel && <span className="relative text-sm font-semibold whitespace-nowrap">View Storybook</span>}
+      {showLabel && <span className="relative text-body font-semibold whitespace-nowrap">View Storybook</span>}
     </a>
   );
 }

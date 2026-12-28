@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pulse Design System
 
-## Getting Started
+A three-tier token design system (Primitive → Semantic → Component) with live docs and Storybook. Next.js, React, TypeScript and Tailwind CSS v4.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # docs at http://localhost:3000
+npm run storybook  # Storybook at http://localhost:6006
+npm run build      # Storybook, then the production site
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What it holds |
+|---|---|
+| `src/app/globals.css` | Every token, for light and dark. The single source of truth. |
+| `src/components/` | Components and their Storybook stories |
+| `src/lib/useTokens.ts` | Reads live token values for the docs |
+| `src/lib/components.ts` | The component list used by the sidebar, overview and homepage |
+| `DESIGN.md` | Design rules and the reasons behind them |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Rules
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Components use semantic or component tokens, never primitives.
+2. Docs never hard-code a token value. Use `useTokens`.
+3. Use the type utilities (`text-h2`, `text-body`), not raw font sizes.

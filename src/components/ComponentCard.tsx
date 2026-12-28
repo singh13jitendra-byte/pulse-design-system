@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { gsap } from "gsap";
 import { ComponentPreview, type ComponentPreviewVariant } from "@/components/ComponentPreview";
 
@@ -48,7 +48,6 @@ export function ComponentCard({
   desc: string;
   variant: ComponentPreviewVariant;
 }) {
-  const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
 
   const canAnimate = () =>
@@ -56,18 +55,10 @@ export function ComponentCard({
     window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Previews render real, live Pulse components (a real Button, a real
-  // Table, a real Breadcrumbs with its own <Link>s) rather than custom SVG
-  // shapes. That real markup includes <a>/<button>/<select>/<input>
-  // elements — nesting those inside another <a> is invalid HTML and causes
-  // hydration mismatches (verified: Breadcrumbs' nested <Link> broke
-  // hydration when the card root was itself a <Link>). So the card root is
-  // a plain, keyboard-accessible div with programmatic navigation instead
-  // of <Link>, and the preview is pointer-events-none + aria-hidden so its
-  // real interactive elements are visible but inert — clicks and focus
-  // always land on the card itself, never on a nested control.
-  const navigate = () => router.push(href);
-
+  // Previews render real, live Pulse components, which contain their own
+  // links and buttons. Those can't be nested inside an <a>, so the link wraps
+  // only the title and stretches over the card with ::after. The preview is
+  // `inert`: visible, but never focusable, clickable or announced.
   const onEnter = () => {
     if (!canAnimate() || !containerRef.current) return;
     gsap.to(containerRef.current, { y: -4, scale: 1.03, duration: 0.3, ease: "back.out(1.6)" });
@@ -95,34 +86,26 @@ export function ComponentCard({
 
   return (
     <div
-      role="link"
-      tabIndex={0}
-      aria-label={title}
-      onClick={navigate}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          navigate();
-        }
-      }}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
-      className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border transition-shadow duration-200 ease-out hover:shadow-[var(--shadow-elevation-low)]"
+      className="group relative flex flex-col overflow-hidden rounded-xl border transition-shadow duration-200 ease-out hover:shadow-[var(--shadow-elevation-low)]"
       style={{ borderColor: "var(--color-border-default)" }}
     >
       <div
         className="flex h-[140px] items-center justify-center overflow-hidden"
         style={{ backgroundColor: "var(--color-bg-secondary)" }}
       >
-        <div ref={containerRef} className="pointer-events-none" aria-hidden="true" style={{ transformOrigin: "center" }}>
+        <div ref={containerRef} inert style={{ transformOrigin: "center" }}>
           <ComponentPreview variant={variant} />
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-6">
-        <p className="font-display text-lg font-bold" style={{ color: "var(--color-text-primary)" }}>
-          {title}
+        <p className="font-display text-h4" style={{ color: "var(--color-text-primary)" }}>
+          <Link href={href} className="after:absolute after:inset-0 after:rounded-xl">
+            {title}
+          </Link>
         </p>
-        <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>
+        <p className="text-body" style={{ color: "var(--color-text-secondary)" }}>
           {desc}
         </p>
       </div>

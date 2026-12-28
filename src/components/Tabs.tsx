@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 
 export type TabItem = {
   id: string;
@@ -14,8 +14,8 @@ type TabsSize = "sm" | "md";
 type TabsOrientation = "horizontal" | "vertical";
 
 const sizeClasses: Record<TabsSize, string> = {
-  sm: "px-3 py-1.5 text-xs gap-1.5",
-  md: "px-4 py-2 text-sm gap-2",
+  sm: "px-3 py-1.5 text-body-sm gap-1.5",
+  md: "px-4 py-2 text-body gap-2",
 };
 
 export function Tabs({
@@ -25,6 +25,8 @@ export function Tabs({
   variant = "line",
   size = "md",
   orientation = "horizontal",
+  idBase,
+  "aria-label": ariaLabel = "Tabs",
   className = "",
 }: {
   tabs: TabItem[];
@@ -33,8 +35,13 @@ export function Tabs({
   variant?: TabsVariant;
   size?: TabsSize;
   orientation?: TabsOrientation;
+  /** Links these tabs to their TabPanels: pass the same unique value to both. Leave out when there are no TabPanels. */
+  idBase?: string;
+  "aria-label"?: string;
   className?: string;
 }) {
+  const generatedId = useId();
+  const base = idBase ?? generatedId;
   const listRef = useRef<HTMLDivElement>(null);
   const isVertical = orientation === "vertical";
 
@@ -74,7 +81,7 @@ export function Tabs({
     <div
       ref={listRef}
       role="tablist"
-      aria-label="Tabs"
+      aria-label={ariaLabel}
       onKeyDown={handleKeyDown}
       className={`flex ${isVertical ? "flex-col" : ""} ${
         variant === "line"
@@ -89,10 +96,11 @@ export function Tabs({
         return (
           <button
             key={tab.id}
+            type="button"
             role="tab"
             aria-selected={isActive}
-            aria-controls={`panel-${tab.id}`}
-            id={`tab-${tab.id}`}
+            aria-controls={idBase && isActive ? `${base}-panel-${tab.id}` : undefined}
+            id={`${base}-tab-${tab.id}`}
             disabled={tab.disabled}
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(tab.id)}
@@ -130,20 +138,23 @@ export function Tabs({
 export function TabPanel({
   id,
   activeTab,
+  idBase,
   children,
   className = "",
 }: {
   id: string;
   activeTab: string;
+  /** The same value passed to the matching Tabs. */
+  idBase: string;
   children: ReactNode;
   className?: string;
 }) {
   if (id !== activeTab) return null;
   return (
     <div
-      id={`panel-${id}`}
+      id={`${idBase}-panel-${id}`}
       role="tabpanel"
-      aria-labelledby={`tab-${id}`}
+      aria-labelledby={`${idBase}-tab-${id}`}
       tabIndex={0}
       className={`focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--color-border-focus)] focus-visible:outline-offset-2 rounded-md ${className}`}
     >

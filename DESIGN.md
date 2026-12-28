@@ -42,6 +42,7 @@ colors:
   warning-dark: "#895506"
   danger-light: "#f9e7e7"
   danger-base: "#c52026"
+  danger-deep: "#a11a1f"
   danger-dark: "#7b1417"
 typography:
   display:
@@ -89,7 +90,7 @@ typography:
     fontSize: "12px"
     fontWeight: 600
     lineHeight: "16px"
-    letterSpacing: "0.2em"
+    letterSpacing: "0.025em"
   code:
     fontFamily: "Space Mono, ui-monospace, monospace"
     fontSize: "13px"
@@ -122,7 +123,7 @@ components:
     rounded: "{rounded.md}"
     padding: "6px 12px"
   nav-link-default:
-    textColor: "{colors.neutral-600}"
+    textColor: "{colors.neutral-700}"
     rounded: "{rounded.md}"
     padding: "6px 12px"
 ---
@@ -186,10 +187,10 @@ A restrained, functional content palette — one confident accent, one warm seco
 - **Body Large** (Regular 400, 16px/24px): intros and supporting copy that needs more presence.
 - **Body Base** (Regular 400, 14px/20px): default reading copy across the product.
 - **Body Small** (Regular 400, 12px/18px): secondary descriptions, small print.
-- **Label** (Semi Bold 600, 12px/16px, +0.2em tracking, uppercase): eyebrows, form labels, nav section headers.
+- **Label** (Semi Bold 600, 12px/16px, +0.025em tracking, uppercase): eyebrows, form labels, nav section headers.
 - **Code** (Regular 400, 13px/20px, Space Mono): token names, code snippets, literal values.
 
-The live `/foundations/typography` page renders this exact table — spec string, computed letter-spacing (via inline `style.letterSpacing`, not just descriptive text), and the usage-guidance line per row — so this table can't silently drift from what actually renders. (It briefly could: the page's Code row spec text and its intro copy both said "Roboto Mono" after the mono typeface was switched to Space Mono, and the Label row's `+0.2em tracking, uppercase` was documented but never actually applied via CSS. Both fixed.)
+Each role is a token group in `globals.css` (`--text-h2`, `--text-h2--line-height`, `--text-h2--font-weight`) and one utility (`text-h2`). The live `/foundations/typography` page reads those tokens through `useTokens`, so the numbers on it always match what renders.
 
 ## Layout
 
@@ -239,14 +240,16 @@ Dark mode redefines the semantic tier only — primitives and the Primitive → 
 | `background/tertiary` | `neutral-100` | `#1f2229` |
 | `background/inverse` | `neutral-900` | `#ffffff` |
 | `text/primary` | `neutral-900` | `#f4f4f6` |
-| `text/secondary` | `neutral-600` | `#aeb2bc` |
-| `text/muted` | `neutral-600` | `#8f95a3` |
+| `text/secondary` | `neutral-700` | `neutral-300` |
+| `text/muted` | `neutral-600` | `neutral-400` |
+| `text/accent` | `primary-500` | `primary-300` |
+| `border/control` | `neutral-500` | `neutral-500` |
 | `text/inverse` | `neutral-white` | `#0a0b0d` |
 | `border/default` | `neutral-200` | `#292c32` |
 | `border/subtle` | `neutral-100` | `#1f2229` |
 | `border/focus` | `primary-500` | `#7b8fef` (lightened, for contrast against a dark surface) |
 | `action/primary` | `primary-500` | `#4964e9` (lightened) |
-| `action/primary-hover` | `primary-600` | `#7b8fef` |
+| `action/primary-hover` | `primary-600` | `primary-500` |
 | `action/secondary` | `secondary-500` | `#f3ab3f` (lightened) |
 | `action/secondary-hover-bg` | `secondary-50` | `#2a2008` (dark amber tint, not a lightened primitive) |
 | `text/on-primary` | `#ffffff` | `#ffffff` (deliberately unchanged) |
@@ -269,7 +272,7 @@ A plain black shadow doesn't read against a near-black surface — `rgba(0,0,0,a
 
 Feedback tokens now have dark-mode overrides (verified: 9.15–11.13:1 contrast for each `text/*` against its matching `*-bg`, well past AAA's 7:1). They were hand-picked rather than derived from a ramp — success/warning/danger only have light/base/dark defined, not a full numbered scale like primary/secondary/neutral — so if a fuller ramp is ever added for these three, these values should be reconciled against it rather than kept as a one-off.
 
-**Known follow-up, not yet fixed:** `CodeBlock` colors its `<pre>` with `background/inverse` + `text/inverse` for a deliberate dark-on-light-mode contrast — but `background/inverse` flips to white in dark mode, so code blocks currently render as a bright white box on an otherwise dark page. Needs its own token or a dark-mode override before it's correct in both themes.
+**Code blocks have their own component tokens.** `code-block/background` and `code-block/text` point to `background/inverse` and `text/inverse` in light mode, and to `background/secondary` and `text/primary` in dark mode, so snippets stay dark in both themes.
 
 **Fixed: a real WCAG AA contrast failure, found via Storybook's a11y addon.** `text/inverse` is used in two different pairings: with `background/inverse` (CodeBlock, Tooltip, CopyValue — correct; both flip together, near-black text on a white surface in dark mode) and, separately, with `action/primary` as a button/glyph fill color (`Button`'s Primary variant, `Logomark`'s "P" glyph). Only the first pairing's dark-mode flip makes sense — `action/primary` only *lightens* in dark mode (`#4964e9`, still a saturated blue), it never becomes light enough for near-black text. Every Primary button and the sidebar Logomark were shipping ~4.05:1 contrast in dark mode (axe: "Serious", contrast, confirmed identical on production before fixing) — below the 4.5:1 AA minimum for normal text. Fixed by adding a dedicated `text/on-primary` token (white, unchanged in both themes — see Dark Mode table above) and repointing `Button`'s Primary variant, `Logomark`, and the Modal-preview mockup in `ComponentPreview.tsx` to it instead of `text/inverse`.
 
@@ -304,7 +307,7 @@ Content is real and specific per component, not generic filler: e.g. Button's "d
 - **Primary:** solid `action-primary` fill, `text-inverse` label. The one action a screen wants taken.
 - **Secondary:** transparent fill, 1px `action-secondary` (amber) border, `text-primary` label — outlined rather than filled specifically so the amber accent stays rare, even when Secondary sits next to Primary. Hover fill is `action-secondary-hover-bg`, a real semantic token with its own dark-mode value — it was originally a raw `--color-secondary-50` primitive referenced directly, which the Primitive Silence Rule never gives a dark-mode override; the hover stayed a fixed light cream in dark mode while the label text correctly flipped to near-white, making Secondary buttons' hover label unreadable in dark mode (user-reported, confirmed via computed styles: `rgb(254,247,236)` bg with `rgb(244,244,246)` text). Fixed by giving the hover state its own semantic token with a dark amber tint (`#2a2008`, matching `feedback-warning-bg`'s dark treatment since they're the same hue).
 - **Ghost:** no border or fill at rest, `text-secondary` label; `background/secondary` fill and `text-primary` label on hover. Lowest-emphasis action.
-- **Danger:** solid fill, `text-inverse` label — same solid-fill-plus-white-text shape as Primary, for destructive actions (delete, remove, revoke). Deliberately does **not** reuse `feedback-danger` (which auto-lightens to a pastel `#f87171` in dark mode — tuned for text-on-tint, not a solid fill under white text, and would reproduce the exact contrast failure once found on Primary/Logomark). Instead uses dedicated `action-danger`/`action-danger-hover` tokens: light mode maps to the `danger-base`/`danger-dark` primitives directly; dark mode swaps to hand-picked dark values (`#7b1417` at rest, brightening to `#c52026` on hover) rather than the primitive's default lightened form.
+- **Danger:** solid fill, `text/on-primary` label, for destructive actions (delete, remove, revoke). Rests on `danger-base` in both themes and hovers to `danger-deep`. Does **not** reuse `feedback-danger`, which lightens to a pastel in dark mode and would fail contrast under white text.
 - **Icon slots:** optional `leadingIcon`/`trailingIcon` props, each a `ReactNode` rendered in a fixed-size slot (14px `sm` / 16px `md`) so icon and icon-less buttons of the same size stay vertically aligned. Both are suppressed while `loading` — the spinner takes over the leading slot instead of stacking with it.
 - **Sizes:** `md` (16px/8px padding) and `sm` (12px/6px padding) — same shape and type family, smaller footprint.
 - **States:** hover (per-variant, see above), keyboard focus (global `:focus-visible` ring), `disabled` (50% opacity, pointer-events removed), `loading` (spinner prepends and forces the disabled state).
@@ -338,7 +341,7 @@ Content is real and specific per component, not generic filler: e.g. Button's "d
 - **Props + usage:** documented live on the Segmented Control page with a props table and a copy-paste JSX snippet via `CodeBlock`.
 
 ### Input
-- **Shape:** `rounded-md` (8px), 1px `border-default` at rest, transparent fill, `text-primary` value color, `text-muted` placeholder.
+- **Shape:** `rounded-md` (8px), 1px `border-control` at rest (3:1 against the page), transparent fill, `text-primary` value color, `text-muted` placeholder.
 - **Structure:** one component renders label (`text-xs` semibold uppercase) + the field + helper/error text as a unit — not a bare `<input>`.
 - **Focus:** inherits the global `:focus-visible` ring.
 - **Error:** border and helper text switch to `feedback-danger` / `text-danger`; `error` prop overrides `helperText`.
@@ -493,7 +496,7 @@ Moved out of the Sidebar entirely — it now lives in the main content area, not
 - **Same logic as before:** toggles `.dark` on `<html>`, persists to `localStorage` — unchanged from the version that lived in the Sidebar.
 
 ### Page Header
-- **Style:** optional uppercase `Label`-style eyebrow in `action/primary` color, `H1` title, optional `Body Base` description in `text-secondary`, capped at `max-w-2xl`. Now fires the `animate-fade-in-slide-up` entrance motion on every page that uses it (see Atmosphere & Motion).
+- **Style:** optional uppercase `Label`-style eyebrow in `text/accent` color, `H1` title, optional `Body Base` description in `text-secondary`, capped at `max-w-2xl`. Now fires the `animate-fade-in-slide-up` entrance motion on every page that uses it (see Atmosphere & Motion).
 - **Usage:** every top-level and foundation page opens with this pattern for consistent orientation.
 
 ### Footer (CinematicFooter)

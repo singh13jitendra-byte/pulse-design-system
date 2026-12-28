@@ -13,7 +13,7 @@ function Spinner({ size }: { size: number }) {
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
-      style={{ color: "var(--color-text-secondary)" }}
+      style={{ color: "var(--color-action-primary)" }}
     >
       <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" opacity="0.25" />
       <path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
@@ -49,9 +49,9 @@ export function Switch({
 
   const trackBg = checked
     ? "bg-[var(--color-action-primary)]"
-    : "bg-[var(--color-bg-tertiary)] border border-[var(--color-border-default)]";
+    : "bg-[var(--color-bg-tertiary)] border border-[var(--color-border-control)]";
 
-  const thumbBg = checked ? "bg-[var(--color-neutral-white)]" : "bg-[var(--color-neutral-500)]";
+  const thumbBg = checked ? "bg-[var(--color-text-on-primary)]" : "bg-[var(--color-border-control)]";
 
   const handleToggle = () => {
     if (isInteractive && onChange) {
@@ -67,12 +67,12 @@ export function Switch({
       aria-busy={loading || undefined}
       disabled={disabled || loading}
       onClick={handleToggle}
-      className={`relative inline-flex shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 ease-in-out disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--color-border-focus)] focus-visible:outline-offset-2 ${trackWidthClass} ${trackBg} ${className}`}
+      className={`relative inline-flex shrink-0 after:absolute after:-inset-1 after:content-[''] cursor-pointer items-center rounded-full transition-colors duration-200 ease-in-out disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--color-border-focus)] focus-visible:outline-offset-2 ${trackWidthClass} ${trackBg} ${className}`}
       {...props}
     >
       {loading ? (
         <span
-          className={`pointer-events-none inline-flex items-center justify-center rounded-full shadow-[var(--shadow-elevation-low)] transform transition duration-200 ease-in-out ${thumbSizeClass} bg-[var(--color-neutral-white)] ${thumbTranslateClass}`}
+          className={`pointer-events-none inline-flex items-center justify-center rounded-full shadow-[var(--shadow-elevation-low)] transform transition duration-200 ease-in-out ${thumbSizeClass} bg-[var(--color-text-on-primary)] ${thumbTranslateClass}`}
           style={{
             marginLeft: !checked && !isSm ? "1px" : undefined,
             marginRight: checked && !isSm ? "1px" : undefined,
@@ -97,7 +97,7 @@ export function Switch({
       <label className="inline-flex items-center gap-3 cursor-pointer select-none">
         {buttonElement}
         <span
-          className={`font-medium ${isSm ? "text-xs" : "text-sm"}`}
+          className={`font-medium ${isSm ? "text-body-sm" : "text-body"}`}
           style={{ color: disabled ? "var(--color-text-muted)" : "var(--color-text-primary)" }}
         >
           {label}

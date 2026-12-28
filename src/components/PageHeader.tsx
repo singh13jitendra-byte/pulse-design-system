@@ -11,17 +11,17 @@ export default function PageHeader({
     <div className="mb-10 max-w-2xl animate-fade-in-slide-up">
       {eyebrow && (
         <p
-          className="mb-2 text-xs font-semibold uppercase tracking-wide"
-          style={{ color: "var(--color-action-primary)" }}
+          className="mb-2 text-label uppercase"
+          style={{ color: "var(--color-text-accent)" }}
         >
           {eyebrow}
         </p>
       )}
-      <h1 className="font-display text-4xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+      <h1 className="font-display text-h1" style={{ color: "var(--color-text-primary)" }}>
         {title}
       </h1>
       {description && (
-        <p className="mt-3 text-base" style={{ color: "var(--color-text-secondary)" }}>
+        <p className="mt-3 text-body-lg" style={{ color: "var(--color-text-secondary)" }}>
           {description}
         </p>
       )}

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useEffectEvent, type ReactNode } from "react";
 
-export type ToastVariant = "success" | "error" | "warning" | "info";
+export type ToastVariant = "success" | "danger" | "warning" | "info";
 
 const variantStyles: Record<ToastVariant, { bg: string; text: string; icon: string; border: string }> = {
   success: {
@@ -11,7 +11,7 @@ const variantStyles: Record<ToastVariant, { bg: string; text: string; icon: stri
     icon: "var(--color-feedback-success)",
     border: "var(--color-feedback-success)",
   },
-  error: {
+  danger: {
     bg: "var(--color-feedback-danger-bg)",
     text: "var(--color-text-danger)",
     icon: "var(--color-feedback-danger)",
@@ -40,7 +40,7 @@ function SuccessIcon() {
   );
 }
 
-function ErrorIcon() {
+function DangerIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="10" />
@@ -72,7 +72,7 @@ function InfoIcon() {
 
 const defaultIcons: Record<ToastVariant, ReactNode> = {
   success: <SuccessIcon />,
-  error: <ErrorIcon />,
+  danger: <DangerIcon />,
   warning: <WarningIcon />,
   info: <InfoIcon />,
 };
@@ -90,20 +90,21 @@ export function Toast({
   onClose: () => void;
   action?: { label: string; onClick: () => void };
 }) {
+  // onClose is usually an inline function, new on every parent render. As an
+  // effect dependency it restarted the countdown each time another toast appeared.
+  const dismiss = useEffectEvent(() => onClose());
   useEffect(() => {
     if (duration <= 0) return;
-    const timer = setTimeout(() => {
-      onClose();
-    }, duration);
+    const timer = setTimeout(() => dismiss(), duration);
     return () => clearTimeout(timer);
-  }, [duration, onClose]);
+  }, [duration]);
 
   const style = variantStyles[variant];
 
   return (
     <div
       role="status"
-      className="flex items-center gap-3 rounded-lg border p-4 shadow-[var(--shadow-elevation-medium)] animate-slide-in pointer-events-auto max-w-sm"
+      className="flex items-center gap-3 rounded-lg border p-4 shadow-[var(--shadow-elevation-medium)] animate-fade-in-slide-up pointer-events-auto max-w-sm"
       style={{
         backgroundColor: "var(--color-bg-primary)",
         borderColor: style.border,
@@ -112,15 +113,15 @@ export function Toast({
       <div className="shrink-0" style={{ color: style.icon }}>
         {defaultIcons[variant]}
       </div>
-      <p className="text-xs font-semibold flex-1 min-w-0" style={{ color: "var(--color-text-primary)" }}>
+      <p className="text-body-sm font-semibold flex-1 min-w-0" style={{ color: "var(--color-text-primary)" }}>
         {message}
       </p>
       {action && (
         <button
           type="button"
           onClick={action.onClick}
-          className="shrink-0 text-xs font-semibold underline underline-offset-2 hover:no-underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--color-border-focus)] rounded"
-          style={{ color: style.icon }}
+          className="shrink-0 text-body-sm font-semibold underline underline-offset-2 hover:no-underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--color-border-focus)] rounded min-h-6"
+          style={{ color: style.text }}
         >
           {action.label}
         </button>
@@ -129,7 +130,7 @@ export function Toast({
         type="button"
         onClick={onClose}
         aria-label="Dismiss notification"
-        className="shrink-0 p-1 -m-1 rounded hover:bg-black/5 transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-border-focus)]"
+        className="flex h-6 w-6 shrink-0 items-center justify-center -m-1 rounded hover:bg-current/10 transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-border-focus)]"
         style={{ color: "var(--color-text-secondary)" }}
       >
         <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -149,7 +150,7 @@ export function ToastContainer({
   onRemove: (id: string) => void;
 }) {
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none">
+    <div className="fixed bottom-6 right-6 z-50 flex max-w-[calc(100vw-3rem)] flex-col gap-3 pointer-events-none">
       {toasts.map((t) => (
         <Toast key={t.id} message={t.message} variant={t.variant} action={t.action} onClose={() => onRemove(t.id)} />
       ))}
