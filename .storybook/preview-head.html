@@ -1,0 +1,16 @@
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+  rel="stylesheet"
+/>
+<style>
+  /* Storybook doesn't render through Next's next/font/google mechanism
+     (which normally injects these as generated class names on <html>), so
+     the two font-family CSS variables globals.css expects are set here
+     directly against the fonts loaded above via a plain <link>. */
+  :root {
+    --font-inter: "Inter", sans-serif;
+    --font-space-mono: "Space Mono", monospace;
+  }
+</style>

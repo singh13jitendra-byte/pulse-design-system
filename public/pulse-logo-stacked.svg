@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 48" width="160" height="48" fill="none">
+  <defs>
+    <linearGradient id="p-st-loop" x1="8" y1="4" x2="26" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="35%" stop-color="#7C3AED" />
+      <stop offset="75%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+
+    <linearGradient id="p-st-stem" x1="10" y1="12" x2="10" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="35%" stop-color="#3B82F6" />
+      <stop offset="75%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#93C5FD" />
+    </linearGradient>
+
+    <linearGradient id="p-st-facet" x1="6" y1="5" x2="14" y2="13" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DDD6FE" stop-opacity="0.95" />
+      <stop offset="60%" stop-color="#C4B5FD" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.65" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(2, 6)">
+    <!-- Lower stem with pointed tip -->
+    <path
+      d="M7 13.5 H13 V23 C13 24.3 12 25.8 10.7 27 L10 27.6 C9.7 27.9 9.3 27.9 9 27.6 L8.3 27 C7 25.8 6 24.3 6 23 V13.5 H7 Z"
+      fill="url(#p-st-stem)"
+    />
+
+    <!-- Upper loop with inner counter -->
+    <path
+      d="M7 13.5 V10.5 C7 9.8 7.3 9.1 7.8 8.6 L10.6 5.8 C11.1 5.3 11.8 5 12.5 5 H20 C24.4 5 28 8.6 28 13 C28 17.4 24.4 21 20 21 H13 V15 H19.5 C20.6 15 21.5 14.1 21.5 13 C21.5 11.9 20.6 11 19.5 11 H13 L7 13.5 Z"
+      fill="url(#p-st-loop)"
+    />
+
+    <!-- Top-left folded facet -->
+    <path
+      d="M7 10.5 C7 9.8 7.3 9.1 7.8 8.6 L10.6 5.8 C11.1 5.3 11.8 5 12.5 5 H13 V11 L7 13.5 V10.5 Z"
+      fill="url(#p-st-facet)"
+    />
+  </g>
+
+  <!-- Typography: Pulse + Design System -->
+  <text x="40" y="24" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="21" font-weight="700" fill="currentColor" letter-spacing="-0.02em">Pulse</text>
+  <text x="40" y="38" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#64748B" letter-spacing="0.02em">Design System</text>
+</svg>
