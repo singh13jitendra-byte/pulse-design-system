@@ -136,15 +136,15 @@ components:
 
 Pulse's design system is a spec sheet, not a showroom. It exists so that anyone building Pulse — an internal ops/admin tool — can look up the exact value, not a close approximation, and use it correctly the first time. Every value on the site is the same value the real components consume; there is no gap between what's documented and what ships. This is the one thesis that hasn't moved since day one, and it still governs every token, every color, every prop table on the site.
 
-What *has* evolved is the chrome around that content. Pulse is now positioned — in its own footer copy — as "a premium, high-density three-tier token design system, built for developer productivity, accessibility, and pixel-perfect SaaS product interfaces." A subtle global atmosphere (a faint background grid, a soft radial glow, a custom cursor, gentle entrance motion) now sits *behind and around* the content, the way a well-made console or workshop has ambient character without the instrument readings themselves ever becoming decorative. Dark mode is a first-class, fully-tokenized second theme, not an afterthought.
+Around that content sits a very light layer of chrome: a faint background grid and gentle entrance motion. It never competes with the reference material.
 
-**The line that matters:** atmosphere is chrome, content is data. The background grid, glow, and cursor never touch a token swatch, a prop table, or a code block — those stay exactly as plain and exact as the original "Reference Manual" idea demanded. See the Functional Color Rule below for where the boundary sits precisely.
+**The line that matters:** atmosphere is chrome, content is data. The background grid never touches a token swatch, a prop table, or a code block — those stay exactly as plain and exact as the original "Reference Manual" idea demanded. See the Functional Color Rule below for where the boundary sits precisely.
 
 **Key Characteristics:**
 - Plain, spec-sheet clarity for all content and data — token values, prop tables, code
 - Strict three-tier token discipline: Primitive → Semantic → Component
 - Structural elevation (shadows mean something) instead of flat-everywhere or shadow-everywhere
-- A restrained global atmosphere layer (grid, glow, cursor, entrance motion) as chrome only — never applied to content or data colors
+- A restrained global atmosphere layer (grid, entrance motion) as chrome only — never applied to content or data colors
 - Dark mode as a fully-tokenized, equally-maintained second theme
 
 ## Colors
@@ -167,7 +167,7 @@ A restrained, functional content palette — one confident accent, one warm seco
 ### Named Rules
 **The Primitive Silence Rule.** Primitive ramps (`primary-*`, `secondary-*`, `neutral-*`) are never referenced directly by components or pages — only the semantic tier (`background/*`, `text/*`, `action/*`, `border/*`) is. This is what keeps a future re-theme to a token file, not a find-and-replace.
 
-**The Functional Color Rule.** Within content — components, token swatches, prop tables, copy, code — color communicates state or action, never decoration: no gradients, no glows, no color applied purely for visual interest. This rule does *not* extend to the global atmosphere layer (`.bg-grid-pattern`, `.bg-radial-glow`, `CursorFollower`, the large ghost wordmark in `Footer`), which is chrome, rendered once in `layout.tsx`/`Footer.tsx` behind and around content, and is the one place low-opacity gradients and a glow are intentional. If a gradient or glow ever appears inside a component or a documentation page's content area, that's a violation; if it's in the persistent background layer, it isn't.
+**The Functional Color Rule.** Within content — components, token swatches, prop tables, copy, code — color communicates state or action, never decoration: no gradients, no glows, no color applied purely for visual interest. This rule does *not* extend to the global atmosphere layer (`.bg-grid-pattern`), which is chrome, rendered once in `layout.tsx`/`Footer.tsx` behind and around content, and is the one place low-opacity gradients and a glow are intentional. If a gradient or glow ever appears inside a component or a documentation page's content area, that's a violation; if it's in the persistent background layer, it isn't.
 
 ## Typography
 
@@ -200,7 +200,6 @@ Both `/foundations` and `/components` now have a real Overview index page (not j
 
 **Scroll model:** the page uses real window-level scroll — `layout.tsx`'s root wrapper and `<main>` no longer constrain themselves to `h-screen`/`overflow-hidden`/`overflow-y-auto` the way an earlier version did. This changed specifically to support `CinematicFooter` (below): its `position: fixed` reveal panel and GSAP `ScrollTrigger` both need the actual document scroll, not an internal scroll container. The Sidebar still stays pinned while its own row's content scrolls past, via `sticky top-0 h-screen overflow-y-auto` on the `<aside>` itself — independent of the body's scroll model, so this still works exactly as before.
 
-See the Footer subsection under Components for the current footer — it replaced the earlier three-column static one.
 
 ## Elevation & Depth
 
@@ -219,13 +218,11 @@ Pulse uses real, structural shadows — not ambient decoration. Three levels map
 The one place Pulse is intentionally decorative — chrome only, per the Functional Color Rule above.
 
 - **Background grid** (`.bg-grid-pattern`): a faint 40×40px line grid, rendered once behind all content in `layout.tsx`, masked to a radial fade so it's strongest near the top and fades toward the edges. `rgba(143,149,163,0.05)` in light mode; a lower-opacity white version in dark mode.
-- **Radial glow** (`.bg-radial-glow`): a soft 600×400px indigo-to-amber-to-transparent radial gradient, positioned top-right, also global and behind content. Slightly higher opacity in dark mode.
-- **Cursor follower** (`CursorFollower`): on non-touch pointers only, replaces the native cursor (`html.custom-cursor { cursor: none }`) with a lagging, blend-mode dot that scales up over links/buttons. Cleans up its class and listeners on unmount.
 - **Entrance motion:** `animate-fade-in-slide-up` (opacity + 12px translateY, 0.6s) fires on every `PageHeader`, so each page's title/description settles in on load. `animate-fade-in` (opacity only, 1.2s) fires once on the radial glow.
 - **Custom scrollbars:** 6px, `border-default` thumb that darkens to `text-muted` on hover, `radius-full` — replaces the OS default on WebKit browsers only (progressive enhancement, not required).
 - **Liquid glass** (`.glass-pill` + `.glass-sheen`, defined once in `globals.css`): a frosted, `backdrop-filter: blur(16px)` surface built from `color-mix()` against `text-primary`/`bg-primary`, with a hover state and a slow 6s-looping radial sheen. Originally a one-off inside `CinematicFooter`, extracted to `globals.css` so the footer's pills and `ThemeToggle` share one definition instead of two copies drifting apart. Same chrome-only scope as the rest of this section — not for content surfaces.
 
-None of this atmosphere layer is referenced by, or bleeds into, any documented component, token page, or prop table — it lives entirely in `layout.tsx`, `CinematicFooter.tsx`, `ThemeToggle.tsx`, and `CursorFollower.tsx`.
+None of this atmosphere layer is referenced by, or bleeds into, any documented component, token page, or prop table — it lives entirely in `layout.tsx`, `ThemeToggle.tsx`, and `CursorFollower.tsx`.
 
 ## Dark Mode
 
@@ -499,16 +496,11 @@ Moved out of the Sidebar entirely — it now lives in the main content area, not
 - **Style:** optional uppercase `Label`-style eyebrow in `text/accent` color, `H1` title, optional `Body Base` description in `text-secondary`, capped at `max-w-2xl`. Now fires the `animate-fade-in-slide-up` entrance motion on every page that uses it (see Atmosphere & Motion).
 - **Usage:** every top-level and foundation page opens with this pattern for consistent orientation.
 
-### Footer (CinematicFooter)
-The simple three-column footer was replaced with a full-screen, scroll-triggered "curtain reveal" footer — a deliberate, user-requested escalation of the atmosphere/chrome exception, not a quiet drift. `src/components/CinematicFooter.tsx`, rendered once in `layout.tsx`, on every page.
+### Footer
+One quiet row on every page: who made Pulse, and links to Foundations, Components, Storybook, the portfolio and LinkedIn. It replaced a full-screen animated footer that outshone the homepage and repeated on every reference page.
 
-- **Mechanic:** a `h-screen` wrapper sits in normal document flow with `clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%)`; the actual `<footer>` is `position: fixed; bottom: 0`, full-viewport, and only becomes visible as the wrapper's clipped bounding box scrolls into view — the classic "content slides away to reveal the footer beneath" pattern. This requires **real window-level scroll**; see the Layout section below for the resulting scroll-model change.
-- **Dependency:** GSAP (`gsap` + `ScrollTrigger`) — the first animation library in the project. Two scroll-triggered tweens (giant background text parallax-fades in; heading + link group stagger up) both scrubbed to scroll position, plus a from-scratch "magnetic" hover effect (`MagneticButton`) that displaces a pill toward the cursor on mousemove and springs back with `elastic.out` on mouseleave — desktop/fine-pointer only, disabled via `matchMedia("(pointer: coarse)")`.
-- **Content:** giant background wordmark "PULSE" (`22vw`, gradient-masked, near-invisible), a rotated marquee ribbon (Zero-Drift Docs / Token Discipline / Dark Mode Native / Accessible by Default / Copy-Paste Ready), a `Build with Pulse.` headline, two primary glass-pill links (`/foundations`, `/components`), two secondary glass-pill links (Portfolio, LinkedIn — the same real external links the old footer had), a copyright line, a "Crafted with ❤ by [Claude Code + Antigravity icons]" glass pill (heartbeat-pulse animation on the heart), and a magnetic back-to-top button.
-- **Tokens, not shadcn:** the reference this was built from assumed shadcn's `--foreground`/`--background`/`--primary`/`--destructive` CSS variable convention and a `cn()` utility from `@/lib/utils` — neither exists in this project. Every token reference was remapped to Pulse's real semantic tokens (`--color-text-primary`, `--color-bg-primary`, `--color-action-primary`, `--color-action-secondary`, `--color-feedback-danger`), so the glass pills, aurora glow, and giant text all pick up dark mode automatically via `color-mix()` against those tokens — verified, no dark-mode-specific code needed in the component.
-- **Glass pills share the global `.glass-pill` class** (see Atmosphere & Motion) — the pill styling was originally scoped locally as `.footer-glass-pill` inside this file's own `STYLES` string, then extracted to `globals.css` once `ThemeToggle` needed the same surface, so the two don't drift into two slightly-different "glass" looks over time.
-- **Scope of the atmosphere exception:** this is the second, larger instance of the Functional Color Rule's chrome exception (after the global grid/glow in `layout.tsx`). It's still confined to the Footer component itself — no gradient, glow, or decorative color from `CinematicFooter` bleeds into page content above it.
-- **Route-change handling:** since `layout.tsx` (and therefore the footer) never remounts between routes, and every page has a different content height, `ScrollTrigger.refresh()` is called on every `usePathname()` change (post-paint, via `requestAnimationFrame`) so the reveal boundaries stay correct for the current route's actual document height — not just the first page loaded.
+### Homepage (TokenDemo)
+The hero is a working test-booking form built only from Pulse components. The controls beside it override three real tokens (`--color-action-primary`, `--radius-md`, `--spacing`) on one wrapper element; the components are unmodified. Every colour offered must give white text at least 4.5:1, at rest and on hover.
 
 ## Storybook
 
@@ -536,7 +528,7 @@ Every component that has a docs page also has a matching `<Component>.stories.ts
 - **Do** build on the 8px spacing scale for all padding, gaps, and layout rhythm.
 - **Do** style keyboard focus with the global `:focus-visible` rule rather than a bespoke one per component.
 - **Do** offer a copy-to-clipboard affordance on any element whose entire purpose is showing an exact value a developer will paste elsewhere — the `CopyValue` component wraps this pattern once for reuse.
-- **Do** keep the atmosphere layer (grid, glow, cursor, entrance motion) confined to `layout.tsx`/`Footer.tsx`/`CursorFollower.tsx` — never import it into a component or content page.
+- **Do** keep the atmosphere layer (grid, entrance motion) confined to `layout.tsx`/`globals.css` — never import it into a component or content page.
 - **Do** check whether a new semantic token needs a `.dark` override before shipping it — feedback tokens currently don't have one; that's a known gap, not a pattern to repeat.
 
 ### Don't:

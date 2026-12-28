@@ -225,9 +225,7 @@ body {
 }
 
 /* ---- Liquid Glass (shared frosted-pill surface) ----
-   Extracted from CinematicFooter's original one-off `.footer-glass-pill` so
-   the footer's pills and any other glass surface (e.g. ThemeToggle) share
-   one definition instead of drifting. Chrome-layer decoration, per the
+   Shared by the theme toggle and the Storybook link. Chrome-layer decoration, per the
    Functional Color Rule's atmosphere exception — not for use on content. */
 :root {
   --glass-bg-1: color-mix(in oklch, var(--color-text-primary) 3%, transparent);
@@ -288,12 +286,6 @@ body {
     linear-gradient(to bottom, rgba(143, 149, 163, 0.05) 1px, transparent 1px);
   mask-image: radial-gradient(circle at 50% 30%, black 60%, transparent 100%);
   -webkit-mask-image: radial-gradient(circle at 50% 30%, black 60%, transparent 100%);
-}
-
-.bg-radial-glow {
-  width: 600px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(73, 100, 233, 0.08) 0%, rgba(240, 150, 15, 0.02) 50%, transparent 100%);
 }
 
 @keyframes fadeInSlideUp {
@@ -416,10 +408,6 @@ body {
     linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
 }
 
-.dark .bg-radial-glow {
-  background: radial-gradient(circle, rgba(73, 100, 233, 0.12) 0%, rgba(240, 150, 15, 0.03) 50%, transparent 100%);
-}
-
 /* ---- Custom Scrollbars ---- */
 ::-webkit-scrollbar {
   width: 6px;
@@ -437,14 +425,6 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-text-muted);
-}
-
-/* ---- Custom Cursor Styling ---- */
-@media (pointer: fine) {
-  html.custom-cursor,
-  html.custom-cursor * {
-    cursor: none !important;
-  }
 }
 
 /* ---- Reduced motion ---- */

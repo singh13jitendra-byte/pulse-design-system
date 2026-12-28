@@ -59,7 +59,8 @@ function read(names: readonly string[]): string {
 
   // Lengths can be rem or calc(), so let the browser turn them into px.
   const probe = document.createElement("div");
-  probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none";
+  // No transition: otherwise the width read back can still be the previous one.
+  probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;transition:none !important";
   document.body.appendChild(probe);
 
   const result: Record<string, LiveToken> = {};

@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Mono } from "next/font/google";
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
-import CursorFollower from "@/components/CursorFollower";
-import { CinematicFooter } from "@/components/CinematicFooter";
+import { Footer } from "@/components/Footer";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { StorybookLink } from "@/components/StorybookLink";
 
@@ -43,18 +42,8 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <CursorFollower />
-        {/*
-          Normal window-level scroll (no h-screen/overflow-hidden app-shell
-          here) — CinematicFooter uses position:fixed + GSAP ScrollTrigger,
-          both of which need the real document scroll, not an internal
-          overflow-y-auto container. Sidebar stays pinned via its own
-          sticky/h-screen, independent of this.
-        */}
         <div className="flex flex-col md:flex-row relative">
-          {/* Subtle Grid and Radial Glow */}
           <div className="absolute inset-0 bg-grid-pattern pointer-events-none -z-10" />
-          <div className="absolute top-0 right-0 bg-radial-glow pointer-events-none -z-10 animate-fade-in" />
 
           <Sidebar />
           <main className="flex-1 min-w-0 z-10">
@@ -72,7 +61,7 @@ export default function RootLayout({
             {children}
           </main>
         </div>
-        <CinematicFooter />
+        <Footer />
       </body>
     </html>
   );
