@@ -8,8 +8,8 @@ const groups = [
   {
     name: "Display & Headings",
     rows: [
-      { name: "Display", token: "display", className: "font-display text-display", sample: "Design system in motion", usage: "Page titles." },
-      { name: "H1", token: "h1", className: "font-display text-h1", sample: "Build systems that scale", usage: "Page titles on small screens." },
+      { name: "Display", token: "display", className: "font-display text-display", sample: "Design system in motion", usage: "Page-level hero moments only (e.g. the homepage title)." },
+      { name: "H1", token: "h1", className: "font-display text-h1", sample: "Build systems that scale", usage: "Page titles (PageHeader title)." },
       { name: "H2", token: "h2", className: "font-display text-h2", sample: "Section heading example", usage: "Section headings within a page." },
       { name: "H3", token: "h3", className: "text-h3", sample: "Subsection heading", usage: "Subsection headings." },
       { name: "H4", token: "h4", className: "text-h4", sample: "Card or panel title", usage: "Card or panel titles." },
@@ -47,7 +47,7 @@ export function TypeScale() {
     const weight = read("--font-weight");
     const tracking = read("--letter-spacing");
     return [
-      name === "code" ? "Space Mono" : ["display", "h1", "h2"].includes(name) ? "Gabarito" : "Inter",
+      name === "code" ? "Space Mono" : "Inter",
       `${read()} / ${read("--line-height")}`,
       weightNames[weight] ?? weight,
       tracking && `${tracking.replace(/^\./, "0.")} tracking`,

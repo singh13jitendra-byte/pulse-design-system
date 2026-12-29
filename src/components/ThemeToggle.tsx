@@ -43,9 +43,10 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       type="button"
       onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors hover:bg-[var(--color-bg-secondary)] ${className}`}
-      style={{ borderColor: "var(--color-border-control)", color: "var(--color-text-primary)" }}
+      className={`glass-pill relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full overflow-hidden transition-transform duration-300 hover:scale-110 active:scale-95 ${className}`}
+      style={{ color: "var(--color-text-primary)" }}
     >
+      <span className="glass-sheen" aria-hidden="true" />
       <span className="relative h-4 w-4">
         <span
           className="absolute inset-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"

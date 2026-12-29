@@ -93,7 +93,7 @@ export function ComponentCard({
     >
       <div
         className="flex h-[140px] items-center justify-center overflow-hidden"
-        style={{ backgroundColor: "var(--stage)" }}
+        style={{ backgroundColor: "var(--color-bg-secondary)" }}
       >
         <div ref={containerRef} inert style={{ transformOrigin: "center" }}>
           <ComponentPreview variant={variant} />

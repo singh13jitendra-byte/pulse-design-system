@@ -10,8 +10,11 @@ const links = [
 
 export function Footer() {
   return (
-    <footer className="on-brand relative z-10 flex flex-col gap-4 border-t px-5 py-8 text-body-lg sm:px-8 md:flex-row md:px-16 md:items-center md:justify-between" style={{ borderColor: "var(--color-border-default)" }}>
-      <p className="font-display text-h4">Pulse, a design system by Jitendra Singh</p>
+    <footer
+      className="relative z-10 flex flex-col gap-4 border-t px-5 py-8 text-body sm:px-8 md:flex-row md:items-center md:justify-between"
+      style={{ borderColor: "var(--color-border-default)", backgroundColor: "var(--color-bg-primary)", color: "var(--color-text-muted)" }}
+    >
+      <p>Pulse, a design system by Jitendra Singh</p>
       <nav aria-label="Footer">
         <ul className="flex flex-wrap gap-x-6 gap-y-1">
           {links.map((l) => {

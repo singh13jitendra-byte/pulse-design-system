@@ -104,7 +104,7 @@ export default function HowItWorksPage() {
         <Text>
           There is no package to install. To use Pulse, you copy that file and the component files you need into your
           own project. They are written for React and Tailwind CSS v4, and a few, such as Card, also need Next.js.
-          The fonts, Gabarito, Inter and Space Mono, are loaded separately in <Code>src/app/layout.tsx</Code>.
+          The fonts, Inter and Space Mono, are loaded separately in <Code>src/app/layout.tsx</Code>.
         </Text>
       </Section>
     </div>

@@ -13,7 +13,7 @@ export default function TypographyPage() {
       <PageHeader
         eyebrow="Foundations"
         title="Typography"
-        description="Gabarito gives headings their character. Inter carries body and interface text, where small sizes need to stay clear. Space Mono marks code."
+        description="Inter at Bold weight for large headings, Inter at lighter weights for body and UI text, Space Mono for code — one typeface, weight and size carry the hierarchy."
       />
       <TypeScale />
     </div>

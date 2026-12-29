@@ -48,7 +48,7 @@ export default function ToastPage() {
         </h2>
         <div
           className="flex flex-wrap items-center gap-8 rounded-t-lg border border-b-0 px-6 py-8"
-          style={{ borderColor: "var(--color-border-default)", backgroundColor: "var(--stage)" }}
+          style={{ borderColor: "var(--color-border-default)", backgroundColor: "var(--color-bg-secondary)" }}
         >
           <Button variant="primary" onClick={() => addToast("Changes saved successfully.", playgroundVariant)}>
             Trigger toast

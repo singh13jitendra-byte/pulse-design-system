@@ -17,11 +17,11 @@ export default function PageHeader({
           {eyebrow}
         </p>
       )}
-      <h1 className="font-display text-h1 sm:text-display" style={{ color: "var(--color-text-primary)" }}>
+      <h1 className="font-display text-h1" style={{ color: "var(--color-text-primary)" }}>
         {title}
       </h1>
       {description && (
-        <p className="mt-3 text-h4 font-normal" style={{ color: "var(--color-text-secondary)" }}>
+        <p className="mt-3 text-body-lg" style={{ color: "var(--color-text-secondary)" }}>
           {description}
         </p>
       )}

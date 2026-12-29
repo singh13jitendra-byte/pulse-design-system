@@ -12,25 +12,25 @@ export type LiveToken = {
 const EMPTY: LiveToken = { value: "", reference: "" };
 
 function subscribe(onChange: () => void) {
-  // The theme is a class on <html> and the brand is data-brand, so a change to either means new values.
+  // The theme is a class on <html>, so a class change means new values.
   const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-brand"] });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   return () => observer.disconnect();
 }
 
 /** The declaration as written in the stylesheet, before var() is resolved. */
-function findDeclared(names: readonly string[]) {
-  const root = document.documentElement;
-  const declared: Record<string, string> = {};
-  // Theme rules that apply right now. globals.css orders them so that the last one wins.
-  const applies = (selector: string) => /:root|\.dark|\[data-brand/.test(selector) && root.matches(selector);
+function findDeclared(names: readonly string[], dark: boolean) {
+  const base: Record<string, string> = {};
+  const override: Record<string, string> = {};
   const walk = (rules: CSSRuleList) => {
     for (const rule of Array.from(rules)) {
       if (rule instanceof CSSStyleRule) {
-        if (!applies(rule.selectorText)) continue;
-        for (const name of names) {
-          const value = rule.style.getPropertyValue(name).trim();
-          if (value) declared[name] = value;
+        const target = rule.selectorText === ".dark" ? override : rule.selectorText.includes(":root") ? base : null;
+        if (target) {
+          for (const name of names) {
+            const declared = rule.style.getPropertyValue(name).trim();
+            if (declared) target[name] = declared;
+          }
         }
       } else if ("cssRules" in rule) {
         walk((rule as CSSGroupingRule).cssRules);
@@ -44,7 +44,7 @@ function findDeclared(names: readonly string[]) {
       // Cross-origin stylesheet (e.g. a browser extension): not ours, skip it.
     }
   }
-  return declared;
+  return dark ? { ...base, ...override } : base;
 }
 
 function tidyColour(value: string) {
@@ -55,7 +55,7 @@ function tidyColour(value: string) {
 function read(names: readonly string[]): string {
   const root = document.documentElement;
   const style = getComputedStyle(root);
-  const declared = findDeclared(names);
+  const declared = findDeclared(names, root.classList.contains("dark"));
 
   // Lengths can be rem or calc(), so let the browser turn them into px.
   const probe = document.createElement("div");
@@ -71,12 +71,6 @@ function read(names: readonly string[]): string {
       probe.style.width = `var(${name})`;
       value = `${Math.round(parseFloat(getComputedStyle(probe).width) * 100) / 100}px`;
     }
-    if (raw.startsWith("color-mix(")) {
-      // Comes back as "color(srgb 0.1 0.2 0.3)", with channels from 0 to 1.
-      probe.style.color = `var(${name})`;
-      const channels = /^color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)\)$/.exec(getComputedStyle(probe).color)?.slice(1);
-      if (channels) value = `#${channels.map((c) => Math.round(Number(c) * 255).toString(16).padStart(2, "0")).join("")}`;
-    }
     const reference = /^var\(--(?:color-)?([\w-]+)\)$/.exec(declared[name] ?? "")?.[1] ?? "";
     result[name] = { value, reference };
   }
@@ -86,7 +80,7 @@ function read(names: readonly string[]): string {
 
 /**
  * Reads design tokens from the page's own CSS and updates when the theme
- * or brand changes. The docs use this instead of typing values in, so they cannot
+ * changes. The docs use this instead of typing values in, so they cannot
  * drift from globals.css. Pass a constant array defined outside the component.
  */
 export function useTokens(names: readonly string[]) {
