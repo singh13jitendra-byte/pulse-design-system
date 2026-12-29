@@ -3,7 +3,7 @@ type FoundationIconVariant = "colours" | "typography" | "spacing" | "radius" | "
 const PRIMARY = "var(--color-action-primary)";
 const SECONDARY = "var(--color-action-secondary)";
 const INK = "var(--color-text-primary)";
-const CUTOUT = "var(--color-bg-secondary)";
+const CUTOUT = "var(--stage)";
 
 export function FoundationIcon({ variant }: { variant: FoundationIconVariant }) {
   switch (variant) {

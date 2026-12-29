@@ -38,7 +38,7 @@ export function Playground({
       </h2>
       <div
         className={`flex min-h-[140px] items-center justify-center border p-4 sm:p-8 ${controls.length > 0 ? "rounded-t-lg border-b-0" : "rounded-lg"}`}
-        style={{ borderColor: "var(--color-border-default)", backgroundColor: "var(--color-bg-secondary)" }}
+        style={{ borderColor: "var(--color-border-default)", backgroundColor: "var(--stage)" }}
       >
         {render(state)}
       </div>

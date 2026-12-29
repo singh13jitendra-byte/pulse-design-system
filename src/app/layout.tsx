@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import { Inter, Space_Mono } from "next/font/google";
+import { Gabarito, Inter, Space_Mono } from "next/font/google";
 import "./globals.css";
-import Sidebar from "@/components/Sidebar";
 import { Footer } from "@/components/Footer";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { StorybookLink } from "@/components/StorybookLink";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const gabarito = Gabarito({
+  subsets: ["latin"],
+  variable: "--font-gabarito",
   display: "swap",
 });
 
@@ -33,34 +36,16 @@ export default function RootLayout({
     // The font variables must sit on <html>: globals.css defines --font-sans on
     // :root from --font-inter, and a variable set lower down (on <body>) is
     // invisible there, which silently fell back to the system font.
-    <html lang="en" className={`${inter.variable} ${spaceMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${gabarito.variable} ${spaceMono.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(t==null&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');}catch(e){}})();`
+            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(t==null&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');var b=localStorage.getItem('brand');if(b==='teal'||b==='plum')document.documentElement.dataset.brand=b;}catch(e){}})();`
           }}
         />
       </head>
       <body className="antialiased">
-        <div className="flex flex-col md:flex-row relative">
-          <div className="absolute inset-0 bg-grid-pattern pointer-events-none -z-10" />
-
-          <Sidebar />
-          <main className="flex-1 min-w-0 z-10">
-            {/* Sticky top-right toggle cluster. h-0 so it reserves no layout
-                space; the absolutely-positioned child still floats at the
-                sticky anchor point. Desktop only — mobile gets a compact
-                theme toggle inline in Sidebar's top bar instead, since this
-                offset would otherwise collide with that bar. */}
-            <div className="hidden md:block sticky top-4 z-30 h-0">
-              <div className="absolute right-6 top-0 flex items-center gap-2">
-                <StorybookLink showLabel />
-                <ThemeToggle />
-              </div>
-            </div>
-            {children}
-          </main>
-        </div>
+        {children}
         <Footer />
       </body>
     </html>

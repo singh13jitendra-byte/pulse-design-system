@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { TokenDemo } from "@/components/TokenDemo";
+import { BookingForm } from "@/components/BookingForm";
+import { BrandPicker } from "@/components/BrandPicker";
+import Sidebar from "@/components/Sidebar";
+import { TokenValue } from "@/components/TokenValue";
 import { componentGroups, components } from "@/lib/components";
 
 export const metadata: Metadata = {
   title: "Pulse, a design system by Jitendra Singh",
-  description: "Change one token and watch every component follow. Pulse is a design system of 19 components with live docs, dark mode and Storybook.",
+  description: "One token runs the whole site. Change it and every component follows. Pulse is a design system of 19 components with live docs, dark mode and Storybook.",
 };
 
 const foundations = [
@@ -25,7 +29,7 @@ const index = [
 const decisions = [
   {
     title: "Components never name a colour",
-    body: "A button asks for “the main action colour”, not for indigo. That is why the form above can change brand, and why dark mode needed no changes to any component.",
+    body: "A button asks for “the main action colour”, not for indigo. That is why this whole site can change brand, and why dark mode needed no changes to any component.",
     cost: "One more step to trace a colour back to its value.",
   },
   {
@@ -44,48 +48,54 @@ const linkClass = "rounded underline decoration-1 underline-offset-4 hover:decor
 
 export default function Home() {
   return (
-    <div className="px-5 pb-20 pt-10 sm:px-8 md:px-16 md:pt-20">
-      <header className="max-w-2xl">
-        <h1 className="font-display text-h1 text-balance sm:text-display" style={{ color: "var(--color-text-primary)" }}>
-          Change one token. <br />
-          Every component follows.
-        </h1>
-        <p className="mt-4 text-body-lg" style={{ color: "var(--color-text-secondary)" }}>
-          Pulse is a design system of 19 components, designed by Jitendra Singh. The booking form below is
-          built from ten of them. Change its tokens, then try to book.
-        </p>
-      </header>
+    <>
+      <Sidebar variant="bar" />
+      <main>
+        {/* The fill covers the hero, but .on-brand wraps only the parts that sit
+            directly on it: the booking card keeps the ordinary tokens. */}
+        <div className="flex flex-col px-5 pb-8 sm:px-8 md:px-16 lg:min-h-[calc(100svh-5rem)]" style={{ backgroundColor: "var(--color-action-primary)" }}>
+          <div className="grid flex-1 items-center gap-12 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-16">
+            <div className="on-brand">
+              <h1 className="site-hero text-balance">One token runs this page.</h1>
+              <p className="mt-8 max-w-lg text-h3 font-normal">
+                Pulse is a design system of 19 components by Jitendra Singh. Pick a brand colour, and this page, the form and every other page follow.
+              </p>
+              <BrandPicker size="lg" className="mt-8" />
+            </div>
+            <div>
+              <div style={{ "--color-card-tile-bg": "var(--color-bg-primary)" } as CSSProperties}>
+                <BookingForm />
+              </div>
+              <p className="on-brand mt-3 text-body">Try it. The people, tests and times are made up, and nothing is really booked.</p>
+            </div>
+          </div>
+          <div className="on-brand border-t-2 pt-4" style={{ borderColor: "var(--color-text-on-primary)" }}>
+            <TokenValue />
+          </div>
+        </div>
 
-      <div className="mt-10">
-        <TokenDemo />
-        <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
-          The people, tests and times are made up. Nothing is really booked.
-        </p>
-        <p className="mt-6 text-body-lg" style={{ color: "var(--color-text-secondary)" }}>
+        <div className="px-5 py-20 sm:px-8 md:px-16">
+      <section aria-labelledby="index">
+        <h2 id="index" className="max-w-3xl font-display text-h1 text-balance sm:text-display" style={{ color: "var(--color-text-primary)" }}>
+          Everything in Pulse
+        </h2>
+        <p className="mt-3 max-w-2xl text-h4 font-normal" style={{ color: "var(--color-text-secondary)" }}>
           New to design tokens?{" "}
-          <Link href="/foundations/how-it-works" className={`${linkClass} font-semibold`} style={{ color: "var(--color-text-accent)" }}>
+          <Link href="/foundations/how-it-works" className={linkClass} style={{ color: "var(--color-text-accent)" }}>
             See how Pulse works in one minute
           </Link>
         </p>
-      </div>
-
-      <section className="mt-20" aria-labelledby="index">
-        <h2 id="index" className="font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Everything in Pulse
-        </h2>
-        <p className="mt-2 max-w-2xl text-body-lg" style={{ color: "var(--color-text-secondary)" }}>
-          Each component page lets you try it, then says when to use it, how it works with a keyboard, and which tokens it uses.
-        </p>
-        <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 xl:grid-cols-5">
+        <div className="mt-12">
           {index.map((group) => (
-            <div key={group.title}>
-              <h3 className="border-t pt-3 text-body font-semibold" style={{ color: "var(--color-text-primary)", borderColor: "var(--color-text-primary)" }}>
-                {group.title}
-              </h3>
-              <ul className="mt-2">
+            <div key={group.title} className="grid gap-x-10 gap-y-3 border-t py-7 lg:grid-cols-[14rem_minmax(0,1fr)]" style={{ borderColor: "var(--color-border-default)" }}>
+              <h3 className="text-h4 lg:pt-2" style={{ color: "var(--color-text-secondary)" }}>{group.title}</h3>
+              <ul className="-ml-3 flex flex-wrap gap-x-1 gap-y-1">
                 {group.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="inline-block rounded py-1 text-body-lg underline-offset-4 hover:underline" style={{ color: "var(--color-text-accent)" }}>
+                    <Link
+                      href={l.href}
+                      className="inline-block rounded-full px-3 py-1 font-display text-h2 text-[var(--color-text-primary)] transition-colors hover:bg-[var(--color-action-primary)] hover:text-[var(--color-text-on-primary)] sm:text-h1"
+                    >
                       {l.title}
                     </Link>
                   </li>
@@ -97,7 +107,7 @@ export default function Home() {
       </section>
 
       <section className="mt-20" aria-labelledby="decisions">
-        <h2 id="decisions" className="font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
+        <h2 id="decisions" className="font-display text-h1" style={{ color: "var(--color-text-primary)" }}>
           Three decisions, and what each one costs
         </h2>
         <div className="mt-6">
@@ -116,7 +126,7 @@ export default function Home() {
       </section>
 
       <section className="mt-14 max-w-2xl" aria-labelledby="about">
-        <h2 id="about" className="font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
+        <h2 id="about" className="font-display text-h1" style={{ color: "var(--color-text-primary)" }}>
           Who made it
         </h2>
         <p className="mt-3 text-body-lg" style={{ color: "var(--color-text-secondary)" }}>
@@ -128,6 +138,8 @@ export default function Home() {
           <a href="https://www.linkedin.com/in/jitendrasingh41/" className={linkClass}>Message me on LinkedIn</a>
         </p>
       </section>
-    </div>
+        </div>
+      </main>
+    </>
   );
 }

@@ -93,7 +93,7 @@ export function FoundationCard({
       <div
         ref={containerRef}
         className="flex h-[140px] items-center justify-center"
-        style={{ backgroundColor: "var(--color-bg-secondary)" }}
+        style={{ backgroundColor: "var(--stage)" }}
       >
         <FoundationIcon variant={variant} />
       </div>

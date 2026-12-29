@@ -41,7 +41,7 @@ export default function ModalPage() {
         </h2>
         <div
           className="flex flex-wrap items-center gap-8 rounded-t-lg border border-b-0 px-6 py-8"
-          style={{ borderColor: "var(--color-border-default)", backgroundColor: "var(--color-bg-secondary)" }}
+          style={{ borderColor: "var(--color-border-default)", backgroundColor: "var(--stage)" }}
         >
           <Button variant="primary" onClick={() => setOpen(true)}>Open modal</Button>
         </div>

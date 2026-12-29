@@ -3,9 +3,8 @@
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { StorybookLink } from "@/components/StorybookLink";
+import { BrandPicker } from "@/components/BrandPicker";
 import { SearchDialog } from "@/components/SearchDialog";
 import { componentGroups, components } from "@/lib/components";
 import { foundationPages } from "@/lib/searchIndex";
@@ -72,17 +71,27 @@ function NavGroups({ onNavigate }: { onNavigate?: () => void }) {
           ))}
         </div>
       </nav>
+
+      <a href="/storybook" className="rounded px-3 text-body underline underline-offset-4" style={{ color: "var(--color-nav-link-default-text)" }}>
+        Storybook
+      </a>
     </div>
   );
 }
 
-function SidebarLogo({ mobile = false }: { mobile?: boolean }) {
+function Wordmark() {
   return (
-    <Link href="/" className="flex items-center px-1 group">
-      <Logo variant={mobile ? "horizontal" : "stacked"} size="md" />
+    <Link href="/" className="rounded font-display text-2xl font-extrabold tracking-tight" style={{ color: "var(--color-text-primary)" }}>
+      Pulse
     </Link>
   );
 }
+
+const barLinks = [
+  { href: "/components", label: "Components" },
+  { href: "/foundations", label: "Foundations" },
+  { href: "/foundations/how-it-works", label: "How Pulse works" },
+];
 
 function SearchIcon() {
   return (
@@ -120,7 +129,12 @@ function SearchField({ onOpen }: { onOpen: (opener: HTMLElement) => void }) {
   );
 }
 
-export default function Sidebar() {
+/**
+ * Site navigation. On docs pages it is a sidebar, with a bar on small screens.
+ * `variant="bar"` keeps the bar at every width, for pages that fill the screen.
+ */
+export default function Sidebar({ variant = "sidebar" }: { variant?: "sidebar" | "bar" }) {
+  const barOnly = variant === "bar";
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState<{ returnFocus: HTMLElement | null } | null>(null);
   const pathname = usePathname();
@@ -216,40 +230,45 @@ export default function Sidebar() {
 
   return (
     <>
-      {/* Mobile top bar */}
-      <div
-        className="flex md:hidden items-center justify-between border-b px-4 py-3 sticky top-0 z-30"
-        style={{ borderColor: "var(--color-border-subtle)", backgroundColor: "var(--color-bg-primary)" }}
+      <header
+        className={`on-brand sticky top-0 z-30 flex items-center justify-between gap-6 px-4 py-3 ${barOnly ? "sm:px-8 md:px-16 md:py-5" : "md:hidden"}`}
       >
-        <SidebarLogo mobile />
+        <Wordmark />
         <div className="flex items-center gap-2">
+          {barOnly && (
+            <nav aria-label="Main" className="mr-4 hidden items-center gap-6 md:flex">
+              {barLinks.map((l) => (
+                <Link key={l.href} href={l.href} className="rounded py-1 text-body-lg font-medium underline-offset-4 hover:underline">{l.label}</Link>
+              ))}
+              <a href="/storybook" className="rounded py-1 text-body-lg font-medium underline-offset-4 hover:underline">Storybook</a>
+            </nav>
+          )}
           <button
             type="button"
             onClick={(e) => openSearch(e.currentTarget)}
             aria-label="Search"
             aria-haspopup="dialog"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border"
-            style={{ borderColor: "var(--color-border-default)", color: "var(--color-text-primary)" }}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors hover:bg-[var(--color-bg-secondary)]"
+            style={{ borderColor: "var(--color-border-control)", color: "var(--color-text-primary)" }}
           >
             <SearchIcon />
           </button>
-          <StorybookLink className="h-9 w-9" />
-          <ThemeToggle className="h-9 w-9" />
+          <ThemeToggle />
           <button
             ref={menuButtonRef}
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={open}
-            className="flex h-9 w-9 items-center justify-center rounded-md border"
-            style={{ borderColor: "var(--color-border-default)", color: "var(--color-text-primary)" }}
+            className="flex h-9 w-9 items-center justify-center rounded-full border transition-colors hover:bg-[var(--color-bg-secondary)] md:hidden"
+            style={{ borderColor: "var(--color-border-control)", color: "var(--color-text-primary)" }}
           >
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
               <path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
           </button>
         </div>
-      </div>
+      </header>
 
       {/* Mobile drawer */}
       {open && (
@@ -267,11 +286,10 @@ export default function Sidebar() {
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
-            className="relative w-72 max-w-[80vw] h-full overflow-y-auto border-r px-5 py-6 flex flex-col gap-8"
-            style={{ borderColor: "var(--color-border-subtle)", backgroundColor: "var(--color-bg-primary)" }}
+            className="on-brand relative w-72 max-w-[80vw] h-full overflow-y-auto px-5 py-6 flex flex-col gap-8"
           >
             <div className="flex items-center justify-between">
-              <SidebarLogo />
+              <Wordmark />
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -284,20 +302,23 @@ export default function Sidebar() {
                 </svg>
               </button>
             </div>
+            <BrandPicker />
             <NavGroups onNavigate={() => setOpen(false)} />
           </div>
         </div>
       )}
 
-      {/* Desktop sidebar */}
-      <aside
-        className="w-64 shrink-0 border-r px-5 py-6 hidden md:flex md:flex-col gap-8 sticky top-0 h-screen overflow-y-auto"
-        style={{ borderColor: "var(--color-border-subtle)" }}
-      >
-        <SidebarLogo />
-        <SearchField onOpen={openSearch} />
-        <NavGroups />
-      </aside>
+      {!barOnly && (
+        <aside className="on-brand sticky top-0 hidden h-screen w-64 shrink-0 flex-col gap-6 overflow-y-auto px-5 py-6 md:flex">
+          <div className="flex items-center justify-between">
+            <Wordmark />
+            <ThemeToggle />
+          </div>
+          <SearchField onOpen={openSearch} />
+          <BrandPicker className="px-1" />
+          <NavGroups />
+        </aside>
+      )}
 
       {search && <SearchDialog onClose={closeSearch} returnFocus={search.returnFocus} />}
     </>

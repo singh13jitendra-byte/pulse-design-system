@@ -46,17 +46,17 @@ colors:
   danger-dark: "#7b1417"
 typography:
   display:
-    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Gabarito, ui-sans-serif, system-ui, sans-serif"
     fontSize: "48px"
     fontWeight: 700
     lineHeight: "56px"
   h1:
-    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Gabarito, ui-sans-serif, system-ui, sans-serif"
     fontSize: "36px"
     fontWeight: 700
     lineHeight: "44px"
   h2:
-    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Gabarito, ui-sans-serif, system-ui, sans-serif"
     fontSize: "28px"
     fontWeight: 700
     lineHeight: "36px"
@@ -167,16 +167,16 @@ A restrained, functional content palette — one confident accent, one warm seco
 ### Named Rules
 **The Primitive Silence Rule.** Primitive ramps (`primary-*`, `secondary-*`, `neutral-*`) are never referenced directly by components or pages — only the semantic tier (`background/*`, `text/*`, `action/*`, `border/*`) is. This is what keeps a future re-theme to a token file, not a find-and-replace.
 
-**The Functional Color Rule.** Within content — components, token swatches, prop tables, copy, code — color communicates state or action, never decoration: no gradients, no glows, no color applied purely for visual interest. This rule does *not* extend to the global atmosphere layer (`.bg-grid-pattern`), which is chrome, rendered once in `layout.tsx`/`Footer.tsx` behind and around content, and is the one place low-opacity gradients and a glow are intentional. If a gradient or glow ever appears inside a component or a documentation page's content area, that's a violation; if it's in the persistent background layer, it isn't.
+**The Functional Color Rule.** Within content (components, prop tables, copy, code) colour communicates state or action, never decoration: no gradients, no glows. The site chrome (bar, sidebar, homepage hero, footer) is the exception: it is filled with `action/primary`, so the brand colour is the site's identity.
 
 ## Typography
 
-**Font:** Inter (with ui-sans-serif, system-ui fallback), at Bold weight for Display/H1/H2 and lighter weights for everything else
+**Fonts:** Gabarito for Display/H1/H2 and card titles, Inter for everything else
 **Label/Mono Font:** Space Mono
 
-**Character:** A single typeface carries the whole system — Inter at full weight for large headings, Inter at lighter weights for everything else — so the voice never shifts registers, and weight/size alone carry the hierarchy. Space Mono marks anything literal (token names, code) as exactly that: not prose.
+**Character:** Gabarito is round and confident at large sizes and gives headings their voice. Inter keeps body and interface text clear at small sizes. Space Mono marks anything literal (token names, code).
 
-`--font-display` and `--font-sans` are both aliases for the same loaded Inter font (see `src/app/globals.css`) — there is no second display typeface; don't call it "Inter Display" in copy. The mono typeface is Space Mono, loaded via `next/font/google` in `layout.tsx` — an earlier version used Roboto Mono; that import has been removed along with the CSS variable it fed, since nothing referenced it anymore.
+`--font-display` is Gabarito and `--font-sans` is Inter. Both, with Space Mono, load through `next/font/google` in `layout.tsx`, and from Google Fonts in `.storybook/preview-head.html`.
 
 ### Hierarchy
 - **Display** (Bold 700, 48px/56px): page-level hero moments only (e.g. the homepage title).
@@ -213,16 +213,14 @@ Pulse uses real, structural shadows — not ambient decoration. Three levels map
 ### Named Rules
 **The Structural Shadow Rule.** A shadow level is a claim about that surface's role (resting card vs. floating panel vs. modal) — never applied just to add visual weight.
 
-## Atmosphere & Motion
+## Site chrome and brands
 
-The one place Pulse is intentionally decorative — chrome only, per the Functional Color Rule above.
-
-- **Background grid** (`.bg-grid-pattern`): a faint 40×40px line grid, rendered once behind all content in `layout.tsx`, masked to a radial fade so it's strongest near the top and fades toward the edges. `rgba(143,149,163,0.05)` in light mode; a lower-opacity white version in dark mode.
-- **Entrance motion:** `animate-fade-in-slide-up` (opacity + 12px translateY, 0.6s) fires on every `PageHeader`, so each page's title/description settles in on load. `animate-fade-in` (opacity only, 1.2s) fires once on the radial glow.
-- **Custom scrollbars:** 6px, `border-default` thumb that darkens to `text-muted` on hover, `radius-full` — replaces the OS default on WebKit browsers only (progressive enhancement, not required).
-- **Liquid glass** (`.glass-pill` + `.glass-sheen`, defined once in `globals.css`): a frosted, `backdrop-filter: blur(16px)` surface built from `color-mix()` against `text-primary`/`bg-primary`, with a hover state and a slow 6s-looping radial sheen. Originally a one-off inside `CinematicFooter`, extracted to `globals.css` so the footer's pills and `ThemeToggle` share one definition instead of two copies drifting apart. Same chrome-only scope as the rest of this section — not for content surfaces.
-
-None of this atmosphere layer is referenced by, or bleeds into, any documented component, token page, or prop table — it lives entirely in `layout.tsx`, `ThemeToggle.tsx`, and `CursorFollower.tsx`.
+- **One colour.** The bar, sidebar, homepage hero and footer are filled with `--color-action-primary`. There is no other decoration: no grid, no glass, no gradients.
+- **`.on-brand`** re-points the semantic tokens (text, borders, focus, nav links) for anything sitting on that fill. Never put a Card or another surface with its own background inside it.
+- **Brands.** `data-brand` on `<html>` (indigo by default, teal, plum) sets one token, `--color-action-primary`. Hover, pressed, focus and accent colours are mixed from it. The choice is kept in `localStorage` and applied before first paint. A fill must give white text at least 4.5:1.
+- **`--stage`** is a pale mix of the brand colour behind component previews.
+- **Entrance motion:** `animate-fade-in-slide-up` fires on every `PageHeader`.
+- **Scrollbars:** 6px, `border-default`, on WebKit browsers only.
 
 ## Dark Mode
 
@@ -477,33 +475,20 @@ Content is real and specific per component, not generic filler: e.g. Button's "d
 - **Usage:** paired with the "Pulse" wordmark in the sidebar (desktop, mobile header, mobile drawer). The static favicon (`app/icon.svg`) intentionally does not carry the dot or animation — favicons can't run CSS animations reliably, and it's a separate static asset, not the `Logomark` component.
 
 ### Navigation (Sidebar)
-- **Style:** fixed 256px sidebar, two separately `aria-label`ed `<nav>` landmarks ("Foundations Navigation," "Components Navigation") divided by a `border-subtle` rule — a real screen-reader-navigable structure, not one shared unlabeled nav.
-- **Default link:** `text-secondary`, no background.
-- **Active link:** `background/tertiary` background, `text-primary` text, semibold — now driven by the dedicated `--color-nav-link-*`/`--radius-nav-link` component-tier tokens rather than inline semantic-token references.
-- **Hover (inactive):** background shifts to `background/secondary`.
-- **`componentLinks` is the single source of truth** for the Components nav list, shared by both desktop and mobile drawer via one `NavGroups` component (not duplicated markup) — found and fixed a real staleness bug here while wiring up the Storybook link: Avatar, Empty State Card, and Segmented Control were all built and shipped earlier this session but never added to this array, so they were live, documented, working pages with genuinely no way to navigate to them from the sidebar. Fixed by adding all three in alphabetical position.
-- **A "Storybook ↗" link** sits below the Components nav, outside both labeled `<nav>` landmarks (it's not part of the site's own page routing, so it isn't counted as a "Components Navigation" item) — opens `/storybook` in a new tab. See Storybook section below for what that path serves.
-
-### Theme Toggle
-Moved out of the Sidebar entirely — it now lives in the main content area, not the nav. `src/components/ThemeToggle.tsx`, a shared component with two mount points:
-- **Desktop:** floats top-right of `<main>`, pinned via `position: sticky` on a zero-height wrapper (so it reserves no layout space) with an absolutely-positioned child at `top-4 right-6` — stays fixed in the corner as the page scrolls, confirmed via identical bounding-box coordinates before and after a 800px scroll.
-- **Mobile:** a compact (`h-9 w-9`) instance sits inline in the Sidebar's mobile top bar, between the logo and the hamburger menu button — the floating desktop position would collide with that bar's own `sticky top-0`, so mobile gets its own inline placement instead of fighting the offset.
-- **Shape:** 44px (desktop) / 36px (mobile) circle, `.glass-pill` (see Atmosphere & Motion) — the first non-footer use of the shared liquid-glass surface.
-- **Animation:** sun/moon icons cross-fade and rotate (±90° → 0°, scale 0.5 → 1, 500ms) rather than hard-swapping; a continuously slow-drifting radial sheen (`.glass-sheen`, 6s loop) reads as "liquid," not static frosted glass; hover scales the whole pill up 10%, press scales it down 5%.
-- **Same logic as before:** toggles `.dark` on `<html>`, persists to `localStorage` — unchanged from the version that lived in the Sidebar.
+Docs pages (`src/app/(docs)`) have a 256px sidebar with wordmark, theme toggle, search, brand picker and grouped links, and a bar with a drawer on small screens. The homepage and 404 page use `<Sidebar variant="bar" />`, a bar at every width. The active link is a white pill with brand-coloured text (`--color-nav-link-*`).
 
 ### Page Header
 - **Style:** optional uppercase `Label`-style eyebrow in `text/accent` color, `H1` title, optional `Body Base` description in `text-secondary`, capped at `max-w-2xl`. Now fires the `animate-fade-in-slide-up` entrance motion on every page that uses it (see Atmosphere & Motion).
 - **Usage:** every top-level and foundation page opens with this pattern for consistent orientation.
 
 ### Footer
-One quiet row on every page: who made Pulse, and links to Foundations, Components, Storybook, the portfolio and LinkedIn. It replaced a full-screen animated footer that outshone the homepage and repeated on every reference page.
+One row on every page, on the brand colour: who made Pulse, and links to Foundations, Components, Storybook, the portfolio and LinkedIn. It replaced a full-screen animated footer that outshone the homepage and repeated on every reference page.
 
 ### Component pages
 Every component page follows one order: a plain sentence, playground, when to use it, examples, props, accessibility, tokens it uses, code example. The sentence, keyboard table and accessibility notes live in `src/lib/component-docs.ts`. The token list is generated from the component source by `npm run docs:tokens`, which also runs before every build. Section links beside the page come from its own headings.
 
-### Homepage (TokenDemo)
-The hero is a working test-booking form built only from Pulse components. The controls beside it override three real tokens (`--color-action-primary`, `--radius-md`, `--spacing`) on one wrapper element; the components are unmodified. Every colour offered must give white text at least 4.5:1, at rest and on hover.
+### Homepage
+The hero is filled with the brand colour. `BrandPicker` changes it for the whole site, `BookingForm` is a working booking made only of Pulse components, and `TokenValue` reads the token live.
 
 ## Storybook
 
@@ -519,8 +504,6 @@ Every component that has a docs page also has a matching `<Component>.stories.ts
 - **Real props only**, matching the in-app `Playground`'s discipline: `Table`'s story has no controls (no visual variant prop exists on the real component); `Modal`, `Switch`, `Tabs`, and `SegmentedControl` use a `render` function with local `useState` since they're controlled components that need real interaction, not just a static prop.
 - **Found a real, previously-undiscovered accessibility bug via the built-in a11y addon** (not something introduced by adding Storybook — confirmed present on production before fixing): see Dark Mode → "Fixed: a real WCAG AA contrast failure" above. `text-inverse` was reused for two different pairings and only one of them was safe in dark mode; Button's Primary variant and the sidebar Logomark were both shipping ~4.05:1 contrast, below the 4.5:1 AA minimum. This is the kind of catch the whole point of adding proper tooling is for.
 - **Foundations are documented too, matching the reference's `Colours` (Base/Semantic/Component sub-stories) + `Typography`/`Spacing`/`Corner Radius`/`Shadows` grouping** — an initial pass covered components only and missed this entirely (user-caught). Getting real stories for these required extracting each Foundations page's actual rendering into a standalone, reusable component first (`TypeScale`, `SpacingScale`, `RadiusScale`, `ShadowScale`, and for Colours specifically `ColourBase`/`ColourSemantic`/`ColourComponent`, plus a shared `ColorTokenTable` factored out of what was previously two near-identical inline `<table>` blocks) — these pages were previously monolithic `page.tsx` files with no separable piece a story could import, unlike every actual component which already lived in `src/components/`. Each real page now composes these same extracted components rather than duplicating the markup, so the story and the live site are provably the same code, not a re-implementation that can drift.
-- **The Storybook link moved from a sidebar nav entry to the top-right toggle cluster**, styled identically to `ThemeToggle` (same `glass-pill`, same 44px height, same hover/press motion) and positioned immediately to its left — reusing `ThemeToggle`'s exact visual language rather than inventing a new style. Present at both of `ThemeToggle`'s existing mount points (desktop sticky top-right, mobile top bar), so it isn't lost on narrow viewports where the sticky cluster is hidden. Found and fixed a real, unrelated bug while making this change: the Sidebar's `componentLinks` array (the single source of truth for the Components nav, shared by desktop and the mobile drawer) was missing Avatar, Empty State Card, and Segmented Control — all three shipped earlier this session but were never wired into navigation, so they were real, working, undiscoverable pages.
-- **`StorybookLink` takes a `showLabel` prop**: desktop shows the full pill ("View Storybook" text after the icon, width expands via padding instead of the fixed 44px circle, `hover:scale-105` instead of `110` — a wide text pill scaling by 10% reads as jarring where a small icon circle doesn't); mobile stays icon-only (`showLabel` defaults to `false`) since the top bar's row (`Pulse` wordmark, Storybook, Theme, hamburger) doesn't have room for a text label without crowding.
 - **Every non-serializable prop (`ReactNode` icon slots, functions, action objects) must get an explicit `argTypes: { prop: { control: false } }` entry in its `.stories.tsx` file — never just omit it and hope.** Found and fixed a real bug (user-reported): `Button`'s and `Input`'s `leadingIcon`/`trailingIcon` props were left out of `argTypes` entirely rather than explicitly disabled, on the assumption that omitting an entry meant no control would render. It doesn't — Storybook's TypeScript docgen (`react-docgen-typescript`) still picks up the prop from the component's real type signature (confirmed in the built output: `tsType:{name:"ReactNode"}`), and without an explicit `control: false`, the Controls addon falls back to an editable "object" control for the unrecognized type — which can't actually represent a React element, so interacting with it breaks the story. The same gap existed for `Card`'s `footer`, `EmptyStateCard`'s `icon`, `Modal`'s `children`, and `Table`'s `onRowClick` — none previously disabled. All fixed by adding explicit `control: false` entries; verified in the rebuilt Storybook output that each now serializes as `{control:!1}` instead of an inferred object control.
 
 ## Do's and Don'ts
