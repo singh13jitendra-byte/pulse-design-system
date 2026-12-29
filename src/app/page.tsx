@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 };
 
 const foundations = [
+  { href: "/foundations/how-it-works", title: "How Pulse works" },
   { href: "/foundations/colours", title: "Colours" },
   { href: "/foundations/typography", title: "Typography" },
   { href: "/foundations/spacing", title: "Spacing" },
@@ -60,6 +61,12 @@ export default function Home() {
         <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
           The people, tests and times are made up. Nothing is really booked.
         </p>
+        <p className="mt-6 text-body-lg" style={{ color: "var(--color-text-secondary)" }}>
+          New to design tokens?{" "}
+          <Link href="/foundations/how-it-works" className={`${linkClass} font-semibold`} style={{ color: "var(--color-text-accent)" }}>
+            See how Pulse works in one minute
+          </Link>
+        </p>
       </div>
 
       <section className="mt-20" aria-labelledby="index">
@@ -67,7 +74,7 @@ export default function Home() {
           Everything in Pulse
         </h2>
         <p className="mt-2 max-w-2xl text-body-lg" style={{ color: "var(--color-text-secondary)" }}>
-          Each component has a live playground, its props, and advice on when not to use it.
+          Each component page lets you try it, then says when to use it, how it works with a keyboard, and which tokens it uses.
         </p>
         <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 xl:grid-cols-5">
           {index.map((group) => (

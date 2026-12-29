@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Alert } from "@/components/Alert";
 import { CodeBlock } from "@/components/CodeBlock";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
@@ -28,11 +28,7 @@ export default function AlertPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Alert"
-        description="Provide contextual feedback messages, warnings, or notifications linked directly to semantic token states."
-      />
+      <ComponentHeader slug="alert" />
 
       <Playground
         controls={[
@@ -50,6 +46,17 @@ export default function AlertPage() {
           </Alert>
         )}
         code={(s) => `<Alert variant="${s.variant}" title="Deploy failed"${s.dismissible ? "\n  onClose={() => setOpen(false)}" : ""}>\n  Build exited with code 1.\n</Alert>`}
+      />
+
+      <UsageGuidelines
+        dos={[
+          "Use for page- or section-level feedback that needs a moment of attention — danger for errors, success for confirmations, warning for caution, info for neutral context.",
+          "Pass onClose when the alert is genuinely dismissible and not a permanent state the user should keep seeing.",
+        ]}
+        donts={[
+          "Don't use Alert for a brief, one-off confirmation that doesn't need to persist on the page — use Toast instead.",
+          "Don't stack more than one Alert of the same severity on a single page — consolidate the message instead.",
+        ]}
       />
 
       {/* Basic Examples */}
@@ -187,21 +194,14 @@ export default function AlertPage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use for page- or section-level feedback that needs a moment of attention — danger for errors, success for confirmations, warning for caution, info for neutral context.",
-          "Pass onClose when the alert is genuinely dismissible and not a permanent state the user should keep seeing.",
-        ]}
-        donts={[
-          "Don't use Alert for a brief, one-off confirmation that doesn't need to persist on the page — use Toast instead.",
-          "Don't stack more than one Alert of the same severity on a single page — consolidate the message instead.",
-        ]}
-      />
+      <AccessibilitySection slug="alert" />
+
+      <TokensUsed slug="alert" />
 
       {/* Usage */}
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { Alert } from "@/components/Alert";

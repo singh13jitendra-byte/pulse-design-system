@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { SegmentedControl } from "@/components/SegmentedControl";
 import { CodeBlock } from "@/components/CodeBlock";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
@@ -28,11 +28,7 @@ export default function SegmentedControlPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Segmented Control"
-        description="A pill-shaped multi-option control for switching between 2–4 mutually exclusive views — distinct from Switch, which is a binary on/off toggle."
-      />
+      <ComponentHeader slug="segmented-control" />
 
       <Playground
         controls={[{ type: "select", prop: "size", label: "Size", options: ["sm", "md"], default: "md" }]}
@@ -45,6 +41,16 @@ export default function SegmentedControlPage() {
           />
         )}
         code={(s) => `<SegmentedControl\n  size="${s.size}"\n  value="${playgroundValue}"\n  onChange={setView}\n  options={[\n    { label: "List", value: "list" },\n    { label: "Board", value: "board" },\n    { label: "Timeline", value: "timeline" },\n  ]}\n/>`}
+      />
+
+      <UsageGuidelines
+        dos={[
+          "Use for switching between 2-4 mutually exclusive views where every option should stay visible at once — List/Board/Timeline, time ranges.",
+        ]}
+        donts={[
+          "Don't use for more than four options — it gets cramped; use Tabs or Select instead.",
+          "Don't use it for one-off actions — it's a view-state switch, not a set of commands.",
+        ]}
       />
 
       <section className="mb-14">
@@ -156,19 +162,13 @@ export default function SegmentedControlPage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use for switching between 2-4 mutually exclusive views where every option should stay visible at once — List/Board/Timeline, time ranges.",
-        ]}
-        donts={[
-          "Don't use for more than four options — it gets cramped; use Tabs or Select instead.",
-          "Don't use it for one-off actions — it's a view-state switch, not a set of commands.",
-        ]}
-      />
+      <AccessibilitySection slug="segmented-control" />
+
+      <TokensUsed slug="segmented-control" />
 
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { useState } from "react";

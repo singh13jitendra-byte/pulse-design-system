@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Tabs, TabPanel, type TabItem } from "@/components/Tabs";
 import { CodeBlock } from "@/components/CodeBlock";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
@@ -68,11 +68,7 @@ export default function TabsPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Tabs"
-        description="Organize sectioned, mutually exclusive content. Built with accessibility (WAI-ARIA roles, Arrow key navigation) in mind."
-      />
+      <ComponentHeader slug="tabs" />
 
       <Playground
         controls={[
@@ -89,6 +85,16 @@ export default function TabsPage() {
           />
         )}
         code={(s) => `<Tabs\n  tabs={tabs}\n  activeTab="${playgroundActive}"\n  onChange={setActiveTab}\n  variant="${s.variant}"\n  size="${s.size}"\n/>`}
+      />
+
+      <UsageGuidelines
+        dos={[
+          "Use to divide content on the same page into related, mutually exclusive sections a user only needs one of at a time.",
+        ]}
+        donts={[
+          "Don't use Tabs as a substitute for real navigation between different pages/routes — each tab's content should stay conceptually on the same page.",
+          "Don't hide content a user needs to compare side-by-side behind separate tabs.",
+        ]}
       />
 
       {/* Line Variant */}
@@ -232,20 +238,14 @@ export default function TabsPage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use to divide content on the same page into related, mutually exclusive sections a user only needs one of at a time.",
-        ]}
-        donts={[
-          "Don't use Tabs as a substitute for real navigation between different pages/routes — each tab's content should stay conceptually on the same page.",
-          "Don't hide content a user needs to compare side-by-side behind separate tabs.",
-        ]}
-      />
+      <AccessibilitySection slug="tabs" />
+
+      <TokensUsed slug="tabs" />
 
       {/* Usage */}
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { useState } from "react";

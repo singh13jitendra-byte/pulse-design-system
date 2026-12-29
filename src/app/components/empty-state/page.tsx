@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { EmptyStateCard } from "@/components/EmptyStateCard";
 import { CodeBlock } from "@/components/CodeBlock";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
@@ -23,11 +23,7 @@ export default function EmptyStatePage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Empty State Card"
-        description="For empty tables, lists, and search results — a centered icon, heading, description, and up to two actions, built on Card's surface tokens."
-      />
+      <ComponentHeader slug="empty-state" />
 
       <Playground
         controls={[
@@ -43,6 +39,16 @@ export default function EmptyStatePage() {
           />
         )}
         code={(s) => `<EmptyStateCard\n  title="No services yet"\n  description="Create your first one to get started."${s.primaryAction ? `\n  primaryAction={{ label: "Create service" }}` : ""}${s.secondaryAction ? `\n  secondaryAction={{ label: "Learn more" }}` : ""}\n/>`}
+      />
+
+      <UsageGuidelines
+        dos={[
+          "Use whenever a list, table, or search can legitimately return zero results — give users a next action, not a blank void.",
+        ]}
+        donts={[
+          "Don't show it during a loading state — that's a skeleton's job, not Empty State's.",
+          "Don't omit the primary action when one clearly exists — an empty state without a way forward is a dead end.",
+        ]}
       />
 
       <section className="mb-14">
@@ -95,19 +101,13 @@ export default function EmptyStatePage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use whenever a list, table, or search can legitimately return zero results — give users a next action, not a blank void.",
-        ]}
-        donts={[
-          "Don't show it during a loading state — that's a skeleton's job, not Empty State's.",
-          "Don't omit the primary action when one clearly exists — an empty state without a way forward is a dead end.",
-        ]}
-      />
+      <AccessibilitySection slug="empty-state" />
+
+      <TokensUsed slug="empty-state" />
 
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { EmptyStateCard } from "@/components/EmptyStateCard";

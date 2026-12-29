@@ -155,7 +155,7 @@ A restrained, functional content palette — one confident accent, one warm seco
 - **Confident Indigo** (`#1c3de3` / `primary-500`): the sole primary action color — buttons, active nav states, focus rings, links. Used sparingly and consistently; it is the one color a user should associate with "you can act here."
 
 ### Secondary
-- **Warm Amber** (`#f0960f` / `secondary-500`): secondary accent, used far more rarely than primary — reserved for a distinct call to action or emphasis that must not compete with primary.
+- **Warm Amber** (`#f0960f` / `secondary-500`): a base ramp with no job in the interface today. It was the Secondary button outline until December 2026, when it was dropped because it was nearly the same hue as `feedback/warning` and made an ordinary button look like a caution.
 
 ### Neutral
 - **Neutral White** (`#ffffff`): primary background.
@@ -247,8 +247,8 @@ Dark mode redefines the semantic tier only — primitives and the Primitive → 
 | `border/focus` | `primary-500` | `#7b8fef` (lightened, for contrast against a dark surface) |
 | `action/primary` | `primary-500` | `#4964e9` (lightened) |
 | `action/primary-hover` | `primary-600` | `primary-500` |
-| `action/secondary` | `secondary-500` | `#f3ab3f` (lightened) |
-| `action/secondary-hover-bg` | `secondary-50` | `#2a2008` (dark amber tint, not a lightened primitive) |
+| `action/secondary` | `neutral-500` | `neutral-400` |
+| `action/secondary-hover-bg` | `neutral-50` | `background/tertiary` |
 | `text/on-primary` | `#ffffff` | `#ffffff` (deliberately unchanged) |
 | `card-tile/bg` | transparent | `background/secondary` |
 | `card-tile/hover-bg` | `background/secondary` | `background/tertiary` |
@@ -302,7 +302,7 @@ Content is real and specific per component, not generic filler: e.g. Button's "d
 ### Buttons
 - **Shape:** `rounded-md` (8px), matching the "standard containers" radius role. Type is Body Small at Semi Bold weight (12px for `md`, 12px/`text-xs` for `sm` too — size changes padding and gap, not the type step), no separate button typography role exists yet.
 - **Primary:** solid `action-primary` fill, `text-inverse` label. The one action a screen wants taken.
-- **Secondary:** transparent fill, 1px `action-secondary` (amber) border, `text-primary` label — outlined rather than filled specifically so the amber accent stays rare, even when Secondary sits next to Primary. Hover fill is `action-secondary-hover-bg`, a real semantic token with its own dark-mode value — it was originally a raw `--color-secondary-50` primitive referenced directly, which the Primitive Silence Rule never gives a dark-mode override; the hover stayed a fixed light cream in dark mode while the label text correctly flipped to near-white, making Secondary buttons' hover label unreadable in dark mode (user-reported, confirmed via computed styles: `rgb(254,247,236)` bg with `rgb(244,244,246)` text). Fixed by giving the hover state its own semantic token with a dark amber tint (`#2a2008`, matching `feedback-warning-bg`'s dark treatment since they're the same hue).
+- **Secondary:** transparent fill, 1px neutral `action-secondary` border (3:1 or better), `text-primary` label. Outlined rather than filled so it never competes with Primary. Hover uses `action-secondary-hover-bg`.
 - **Ghost:** no border or fill at rest, `text-secondary` label; `background/secondary` fill and `text-primary` label on hover. Lowest-emphasis action.
 - **Danger:** solid fill, `text/on-primary` label, for destructive actions (delete, remove, revoke). Rests on `danger-base` in both themes and hovers to `danger-deep`. Does **not** reuse `feedback-danger`, which lightens to a pastel in dark mode and would fail contrast under white text.
 - **Icon slots:** optional `leadingIcon`/`trailingIcon` props, each a `ReactNode` rendered in a fixed-size slot (14px `sm` / 16px `md`) so icon and icon-less buttons of the same size stay vertically aligned. Both are suppressed while `loading` — the spinner takes over the leading slot instead of stacking with it.
@@ -498,6 +498,9 @@ Moved out of the Sidebar entirely — it now lives in the main content area, not
 
 ### Footer
 One quiet row on every page: who made Pulse, and links to Foundations, Components, Storybook, the portfolio and LinkedIn. It replaced a full-screen animated footer that outshone the homepage and repeated on every reference page.
+
+### Component pages
+Every component page follows one order: a plain sentence, playground, when to use it, examples, props, accessibility, tokens it uses, code example. The sentence, keyboard table and accessibility notes live in `src/lib/component-docs.ts`. The token list is generated from the component source by `npm run docs:tokens`, which also runs before every build. Section links beside the page come from its own headings.
 
 ### Homepage (TokenDemo)
 The hero is a working test-booking form built only from Pulse components. The controls beside it override three real tokens (`--color-action-primary`, `--radius-md`, `--spacing`) on one wrapper element; the components are unmodified. Every colour offered must give white text at least 4.5:1, at rest and on hover.

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Modal } from "@/components/Modal";
 import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
@@ -29,11 +29,7 @@ export default function ModalPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Modal"
-        description="Reuses the exact overlay/panel pattern already proven in the mobile navigation drawer — Escape to close, backdrop click to close, Tab trapped within the dialog — centered instead of slide-in, with the elevation-high shadow token."
-      />
+      <ComponentHeader slug="modal" />
 
       {/* Modal is a fixed, full-viewport overlay, so it can't sit inside
           the generic Playground's inline preview box the way other
@@ -87,6 +83,17 @@ export default function ModalPage() {
         </p>
       </section>
 
+      <UsageGuidelines
+        dos={[
+          "Use for focused, blocking tasks that need a decision before returning to the page — confirmations, short forms.",
+          "Use size=\"lg\" or \"fullscreen\" for content-heavy forms; keep the sm/md default for confirmations and short single-field edits.",
+        ]}
+        donts={[
+          "Don't use Modal for long-form content or multi-step flows that need their own URL/history state — Modal has no URL state, so back/forward and deep-linking don't work inside it.",
+          "Don't stack a Modal on top of another Modal.",
+        ]}
+      />
+
       <section className="mb-14">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
@@ -115,20 +122,13 @@ export default function ModalPage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use for focused, blocking tasks that need a decision before returning to the page — confirmations, short forms.",
-          "Use size=\"lg\" or \"fullscreen\" for content-heavy forms; keep the sm/md default for confirmations and short single-field edits.",
-        ]}
-        donts={[
-          "Don't use Modal for long-form content or multi-step flows that need their own URL/history state — Modal has no URL state, so back/forward and deep-linking don't work inside it.",
-          "Don't stack a Modal on top of another Modal.",
-        ]}
-      />
+      <AccessibilitySection slug="modal" />
+
+      <TokensUsed slug="modal" />
 
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { Modal } from "@/components/Modal";

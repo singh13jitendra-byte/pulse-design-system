@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Select } from "@/components/Select";
 import { CodeBlock } from "@/components/CodeBlock";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
@@ -34,11 +34,7 @@ export default function SelectPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Select"
-        description="Same shape, border, and focus treatment as Input — a native <select> with a custom chevron, not a rebuilt dropdown."
-      />
+      <ComponentHeader slug="select" />
 
       <Playground
         controls={[
@@ -62,6 +58,16 @@ export default function SelectPage() {
           </Select>
         )}
         code={(s) => `<Select\n  label="Status"\n  size="${s.size}"${s.error ? `\n  error="Select a status."` : ""}${s.disabled ? "\n  disabled" : ""}${s.icon ? "\n  leadingIcon={<FlagIcon />}" : ""}\n>\n  <option value="active">Active</option>\n  <option value="paused">Paused</option>\n</Select>`}
+      />
+
+      <UsageGuidelines
+        dos={[
+          "Use when there are more options than comfortably fit as visible Radio buttons, or when screen space is tight.",
+        ]}
+        donts={[
+          "Don't use Select for fewer than about four options — Radio shows every choice at a glance with one fewer click.",
+          "Don't use it for a single yes/no choice — use Switch or Checkbox instead.",
+        ]}
       />
 
       <section className="mb-14">
@@ -139,19 +145,13 @@ export default function SelectPage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use when there are more options than comfortably fit as visible Radio buttons, or when screen space is tight.",
-        ]}
-        donts={[
-          "Don't use Select for fewer than about four options — Radio shows every choice at a glance with one fewer click.",
-          "Don't use it for a single yes/no choice — use Switch or Checkbox instead.",
-        ]}
-      />
+      <AccessibilitySection slug="select" />
+
+      <TokensUsed slug="select" />
 
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { Select } from "@/components/Select";

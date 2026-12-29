@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Switch } from "@/components/Switch";
 import { CodeBlock } from "@/components/CodeBlock";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
@@ -38,11 +38,7 @@ export default function SwitchPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Switch"
-        description="A beautiful track-and-thumb toggle control representing binary states."
-      />
+      <ComponentHeader slug="switch" />
 
       <Playground
         controls={[
@@ -59,6 +55,16 @@ export default function SwitchPage() {
           />
         )}
         code={(s) => `<Switch\n  size="${s.size}"\n  checked={${playgroundChecked}}\n  onChange={setEnabled}${s.disabled ? "\n  disabled" : ""}\n  label="Enable notifications"\n/>`}
+      />
+
+      <UsageGuidelines
+        dos={[
+          "Use for a setting that takes effect immediately on toggle, with no separate Save step — e.g. enabling notifications.",
+        ]}
+        donts={[
+          "Don't use Switch inside a form that needs an explicit Save/Submit before the change applies — that mismatch confuses users about whether the toggle already did something.",
+          "Don't use Switch for more than two states — that's Segmented Control's job.",
+        ]}
       />
 
       {/* Interactive / Basic */}
@@ -165,20 +171,14 @@ export default function SwitchPage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use for a setting that takes effect immediately on toggle, with no separate Save step — e.g. enabling notifications.",
-        ]}
-        donts={[
-          "Don't use Switch inside a form that needs an explicit Save/Submit before the change applies — that mismatch confuses users about whether the toggle already did something.",
-          "Don't use Switch for more than two states — that's Segmented Control's job.",
-        ]}
-      />
+      <AccessibilitySection slug="switch" />
+
+      <TokensUsed slug="switch" />
 
       {/* Usage */}
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { useState } from "react";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Checkbox } from "@/components/Checkbox";
 import { Radio } from "@/components/Radio";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -28,11 +28,7 @@ export default function CheckboxRadioPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Checkbox & Radio"
-        description="Native inputs styled with the CSS accent-color property, not a reimplemented control — full keyboard, screen-reader, and browser-autofill behavior for free."
-      />
+      <ComponentHeader slug="checkbox-radio" />
 
       <Playground
         controls={[
@@ -46,6 +42,17 @@ export default function CheckboxRadioPage() {
           </div>
         )}
         code={(s) => `<Checkbox label="Email notifications" checked={${s.checked}}${s.disabled ? " disabled" : ""} onChange={...} />\n<Radio label="Selected plan" checked={${s.checked}}${s.disabled ? " disabled" : ""} onChange={...} />`}
+      />
+
+      <UsageGuidelines
+        dos={[
+          "Use Checkbox for independent, multi-select choices — any combination can be checked at once.",
+          "Use Radio for a mutually exclusive single choice from a fully visible list of options.",
+        ]}
+        donts={[
+          "Don't use Radio for more than five or six options — switch to Select once the list gets long.",
+          "Don't use Checkbox to represent a single binary on/off setting — use Switch instead.",
+        ]}
       />
 
       <section className="mb-14">
@@ -133,20 +140,13 @@ export default function CheckboxRadioPage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use Checkbox for independent, multi-select choices — any combination can be checked at once.",
-          "Use Radio for a mutually exclusive single choice from a fully visible list of options.",
-        ]}
-        donts={[
-          "Don't use Radio for more than five or six options — switch to Select once the list gets long.",
-          "Don't use Checkbox to represent a single binary on/off setting — use Switch instead.",
-        ]}
-      />
+      <AccessibilitySection slug="checkbox-radio" />
+
+      <TokensUsed slug="checkbox-radio" />
 
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { Checkbox } from "@/components/Checkbox";

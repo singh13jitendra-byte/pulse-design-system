@@ -91,8 +91,10 @@
   --color-action-primary: var(--color-primary-500);
   --color-action-primary-hover: var(--color-primary-600);
   --color-action-primary-active: var(--color-primary-700);
-  --color-action-secondary: var(--color-secondary-500);
-  --color-action-secondary-hover-bg: var(--color-secondary-50);
+  /* Neutral on purpose. It used to be amber, almost the same hue as
+     feedback-warning, so an ordinary button read as a caution. */
+  --color-action-secondary: var(--color-neutral-500);
+  --color-action-secondary-hover-bg: var(--color-neutral-50);
   /* For Button's Danger variant (solid fill). Deliberately reuses
      danger-base/danger-dark, not feedback-danger — feedback-danger
      auto-lightens to a pastel coral in dark mode (correct for text/icons
@@ -330,6 +332,8 @@ body {
 
 /* ---- Dark Mode Token Overrides ---- */
 .dark {
+  /* Makes the browser draw native checkboxes, radios, selects and scrollbars dark. */
+  color-scheme: dark;
   --color-bg-primary: #0a0b0d;
   --color-bg-secondary: #14161a;
   --color-bg-tertiary: #1f2229;
@@ -351,16 +355,8 @@ body {
   --color-action-primary-active: var(--color-primary-600);
   --color-text-accent: var(--color-primary-300);
   --color-overlay: rgba(0, 0, 0, 0.6);
-  --color-action-secondary: var(--color-secondary-400);
-  /* Was a raw --color-secondary-50 primitive referenced directly in
-     Button.tsx's secondary-hover state — primitives are never overridden
-     for dark mode (Primitive Silence Rule), so that hover stayed a light
-     cream regardless of theme while its text correctly flipped to
-     near-white, making the label unreadable on hover in dark mode. Fixed
-     by routing Button through this semantic token instead, with its own
-     dark-mode value (same dark amber tint as feedback-warning-bg, since
-     action-secondary is the same amber hue). */
-  --color-action-secondary-hover-bg: #2a2008;
+  --color-action-secondary: var(--color-neutral-400);
+  --color-action-secondary-hover-bg: var(--color-bg-tertiary);
   /* Rests on danger-base, the same red as light mode: danger-dark was only
      1.8:1 against the page, so the button all but vanished. */
   --color-action-danger: var(--color-danger-base);

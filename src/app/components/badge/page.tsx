@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Badge } from "@/components/Badge";
 import { CodeBlock } from "@/components/CodeBlock";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
@@ -28,11 +28,7 @@ export default function BadgePage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Badge"
-        description="A small status pill built entirely from existing feedback tokens — no new colours. Static, not interactive."
-      />
+      <ComponentHeader slug="badge" />
 
       <Playground
         controls={[
@@ -41,6 +37,16 @@ export default function BadgePage() {
         ]}
         render={(s) => <Badge variant={s.variant as "success" | "warning" | "danger" | "neutral"} dot={s.dot as boolean}>Active</Badge>}
         code={(s) => `<Badge variant="${s.variant}"${s.dot ? " dot" : ""}>Active</Badge>`}
+      />
+
+      <UsageGuidelines
+        dos={[
+          "Use for compact, at-a-glance status next to a label, in a table cell, or beside a heading (Success/Warning/Danger/Neutral).",
+        ]}
+        donts={[
+          "Don't put more than a couple words in a Badge — it isn't built for wrapping text.",
+          "Don't use Badge as a clickable control — it's static. Use Button or a link if it needs to be actionable.",
+        ]}
       />
 
       <section className="mb-14">
@@ -102,19 +108,13 @@ export default function BadgePage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use for compact, at-a-glance status next to a label, in a table cell, or beside a heading (Success/Warning/Danger/Neutral).",
-        ]}
-        donts={[
-          "Don't put more than a couple words in a Badge — it isn't built for wrapping text.",
-          "Don't use Badge as a clickable control — it's static. Use Button or a link if it needs to be actionable.",
-        ]}
-      />
+      <AccessibilitySection slug="badge" />
+
+      <TokensUsed slug="badge" />
 
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { Badge } from "@/components/Badge";

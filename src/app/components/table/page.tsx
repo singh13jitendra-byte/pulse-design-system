@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Table, type TableColumn } from "@/components/Table";
 import { Badge } from "@/components/Badge";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -70,11 +70,7 @@ export default function TablePage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Table"
-        description="Codifies the row/header pattern already used across every props table on this site. Click-to-sort, row selection, and pagination are all opt-in."
-      />
+      <ComponentHeader slug="table" />
 
       <Playground
         controls={[
@@ -91,6 +87,18 @@ export default function TablePage() {
           />
         )}
         code={(s) => `<Table\n  columns={columns}\n  rows={rows}\n  getRowKey={(row) => row.id}${s.selectable ? "\n  selectable\n  selectedKeys={selected}\n  onSelectionChange={setSelected}" : ""}\n/>`}
+      />
+
+      <UsageGuidelines
+        dos={[
+          "Use for structured, multi-column, row-based data where users compare values across a column.",
+          "Use sortable + sortValue when a column's cell renders something other than plain text (a Badge, a formatted date) so sorting still works on the underlying value.",
+          "Use pageSize once a dataset regularly exceeds a screenful of rows — it's self-contained, no extra state to wire up.",
+        ]}
+        donts={[
+          "Don't use Table for a simple list of one attribute per item — a plain list is lighter.",
+          "Don't combine pageSize with a dataset the user needs to scan/compare in full — pagination hides rows, which works against that.",
+        ]}
       />
 
       <section className="mb-14">
@@ -158,21 +166,13 @@ export default function TablePage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use for structured, multi-column, row-based data where users compare values across a column.",
-          "Use sortable + sortValue when a column's cell renders something other than plain text (a Badge, a formatted date) so sorting still works on the underlying value.",
-          "Use pageSize once a dataset regularly exceeds a screenful of rows — it's self-contained, no extra state to wire up.",
-        ]}
-        donts={[
-          "Don't use Table for a simple list of one attribute per item — a plain list is lighter.",
-          "Don't combine pageSize with a dataset the user needs to scan/compare in full — pagination hides rows, which works against that.",
-        ]}
-      />
+      <AccessibilitySection slug="table" />
+
+      <TokensUsed slug="table" />
 
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { useState } from "react";

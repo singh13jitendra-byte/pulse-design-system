@@ -14,7 +14,7 @@ export function SpacingScale() {
     <>
       <section className="mb-14">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Tier 1 — Primitive scale
+          Base spacing
         </h2>
         <div className="flex flex-wrap items-end gap-6">
           {primitives.map((name) => (
@@ -32,7 +32,7 @@ export function SpacingScale() {
 
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Tier 2 — Semantic spacing
+          Purpose spacing (semantic)
         </h2>
         <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
           <table className="w-full text-body">

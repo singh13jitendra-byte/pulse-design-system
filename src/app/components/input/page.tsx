@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Input } from "@/components/Input";
 import { CodeBlock } from "@/components/CodeBlock";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
@@ -51,11 +51,7 @@ export default function InputPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Input"
-        description="A labelled text field: label, input, and helper/error text as one unit. Focus uses the global :focus-visible ring — no separate focus styling to maintain."
-      />
+      <ComponentHeader slug="input" />
 
       <Playground
         controls={[
@@ -78,6 +74,16 @@ export default function InputPage() {
           />
         )}
         code={(s) => `<Input\n  label="Email"\n  placeholder="you@company.com"\n  size="${s.size}"${s.error ? `\n  error="Enter a valid email address."` : ""}${s.disabled ? "\n  disabled" : ""}${s.leadingIcon ? "\n  leadingIcon={<SearchIcon />}" : ""}${s.trailingIcon ? "\n  trailingIcon={<CheckIcon />}" : ""}\n/>`}
+      />
+
+      <UsageGuidelines
+        dos={[
+          "Use for a single line of free-text or numeric entry, always paired with a visible label.",
+        ]}
+        donts={[
+          "Don't rely on placeholder as a substitute for label — placeholder text disappears once typing starts and fails accessibility.",
+          "Don't use Input for multi-line content — it's a single-line field by design.",
+        ]}
       />
 
       <section className="mb-14">
@@ -145,19 +151,13 @@ export default function InputPage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use for a single line of free-text or numeric entry, always paired with a visible label.",
-        ]}
-        donts={[
-          "Don't rely on placeholder as a substitute for label — placeholder text disappears once typing starts and fails accessibility.",
-          "Don't use Input for multi-line content — it's a single-line field by design.",
-        ]}
-      />
+      <AccessibilitySection slug="input" />
+
+      <TokensUsed slug="input" />
 
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { Input } from "@/components/Input";

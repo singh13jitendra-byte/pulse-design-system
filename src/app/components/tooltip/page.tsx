@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Tooltip } from "@/components/Tooltip";
 import { Button } from "@/components/Button";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -24,11 +24,7 @@ export default function TooltipPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Tooltip"
-        description="Display informative, small contextual feedback helper strings when elements are hovered or focused."
-      />
+      <ComponentHeader slug="tooltip" />
 
       <Playground
         controls={[{ type: "select", prop: "placement", label: "Placement", options: ["top", "bottom", "left", "right"], default: "top" }]}
@@ -38,6 +34,16 @@ export default function TooltipPage() {
           </Tooltip>
         )}
         code={(s) => `<Tooltip content="Verify transaction history" placement="${s.placement}">\n  <Button variant="secondary">Hover me</Button>\n</Tooltip>`}
+      />
+
+      <UsageGuidelines
+        dos={[
+          "Use for brief supplemental context on hover/focus — clarifying an icon-only button, a truncated value, a jargon term.",
+        ]}
+        donts={[
+          "Don't put essential information only in a Tooltip — anything required to complete a task must also be visible without hovering (keyboard/touch users may never trigger it).",
+          "Don't use Tooltip for long-form content — keep it to a short phrase.",
+        ]}
       />
 
       {/* Placements */}
@@ -147,20 +153,14 @@ export default function TooltipPage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use for brief supplemental context on hover/focus — clarifying an icon-only button, a truncated value, a jargon term.",
-        ]}
-        donts={[
-          "Don't put essential information only in a Tooltip — anything required to complete a task must also be visible without hovering (keyboard/touch users may never trigger it).",
-          "Don't use Tooltip for long-form content — keep it to a short phrase.",
-        ]}
-      />
+      <AccessibilitySection slug="tooltip" />
+
+      <TokensUsed slug="tooltip" />
 
       {/* Usage */}
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { Tooltip } from "@/components/Tooltip";

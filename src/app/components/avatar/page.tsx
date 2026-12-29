@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Avatar } from "@/components/Avatar";
 import { CodeBlock } from "@/components/CodeBlock";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
@@ -33,11 +33,7 @@ export default function AvatarPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Avatar"
-        description="A circular identity marker with three fallback modes — image, initials, and a generic icon — plus an optional status dot for presence."
-      />
+      <ComponentHeader slug="avatar" />
 
       <Playground
         controls={[
@@ -52,6 +48,17 @@ export default function AvatarPage() {
           />
         )}
         code={(s) => `<Avatar\n  name="Jitendra Singh"\n  size="${s.size}"${s.status !== "none" ? `\n  status="${s.status}"` : ""}\n/>`}
+      />
+
+      <UsageGuidelines
+        dos={[
+          "Use to represent a person or account identity — in navigation, comment threads, assignee lists.",
+          "Use the status dot only when presence genuinely matters to the task (online/offline collaboration, live support).",
+        ]}
+        donts={[
+          "Don't use Avatar for non-person entities like services or teams without a distinguishing icon — initials can misrepresent a team as an individual.",
+          "Don't rely on the status dot alone to convey state where the distinction is important — pair it with text (e.g. in a member list).",
+        ]}
       />
 
       <section className="mb-14">
@@ -150,20 +157,13 @@ export default function AvatarPage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use to represent a person or account identity — in navigation, comment threads, assignee lists.",
-          "Use the status dot only when presence genuinely matters to the task (online/offline collaboration, live support).",
-        ]}
-        donts={[
-          "Don't use Avatar for non-person entities like services or teams without a distinguishing icon — initials can misrepresent a team as an individual.",
-          "Don't rely on the status dot alone to convey state where the distinction is important — pair it with text (e.g. in a member list).",
-        ]}
-      />
+      <AccessibilitySection slug="avatar" />
+
+      <TokensUsed slug="avatar" />
 
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { Avatar } from "@/components/Avatar";

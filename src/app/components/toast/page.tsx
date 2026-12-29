@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { ToastContainer, type ToastVariant } from "@/components/Toast";
 import { Button } from "@/components/Button";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -35,11 +35,7 @@ export default function ToastPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Toast"
-        description="Stackable status notification banners overlayed at the corner of the view for non-blocking feedback updates."
-      />
+      <ComponentHeader slug="toast" />
 
       {/* Toast auto-dismisses and renders via a fixed-position ToastContainer
           in the corner of the viewport — like Modal, it can't sit inside
@@ -79,6 +75,16 @@ export default function ToastPage() {
           />
         </div>
       </section>
+
+      <UsageGuidelines
+        dos={[
+          "Use for a brief, non-blocking confirmation of something that just happened (saved, sent, copied) that doesn't need active attention.",
+        ]}
+        donts={[
+          "Don't use Toast for anything the user must act on or can't afford to miss — it disappears on its own; use Alert for anything that needs to persist.",
+          "Don't stack more than a couple Toasts at once.",
+        ]}
+      />
 
       {/* Interactive Trigger Demo */}
       <section className="mb-14">
@@ -148,20 +154,14 @@ export default function ToastPage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use for a brief, non-blocking confirmation of something that just happened (saved, sent, copied) that doesn't need active attention.",
-        ]}
-        donts={[
-          "Don't use Toast for anything the user must act on or can't afford to miss — it disappears on its own; use Alert for anything that needs to persist.",
-          "Don't stack more than a couple Toasts at once.",
-        ]}
-      />
+      <AccessibilitySection slug="toast" />
+
+      <TokensUsed slug="toast" />
 
       {/* Usage */}
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { useState } from "react";

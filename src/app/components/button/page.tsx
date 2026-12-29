@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Button } from "@/components/Button";
 import { CodeBlock } from "@/components/CodeBlock";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
@@ -36,7 +36,7 @@ function TrashIcon() {
 
 const variants = [
   { name: "Primary", variant: "primary" as const, desc: "The one action a screen wants taken. Solid action-primary fill." },
-  { name: "Secondary", variant: "secondary" as const, desc: "A distinct but lower-emphasis action. Outlined in action-secondary, never filled — keeps the amber accent rare." },
+  { name: "Secondary", variant: "secondary" as const, desc: "A distinct but lower-emphasis action. Outlined, never filled, so it cannot compete with Primary." },
   { name: "Ghost", variant: "ghost" as const, desc: "Lowest emphasis. No border at rest; background/secondary on hover." },
   { name: "Danger", variant: "danger" as const, desc: "Destructive actions only. Solid action-danger fill — a dedicated token, not the feedback-danger tint used for text/badges." },
 ];
@@ -59,11 +59,7 @@ export default function ButtonPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Button"
-        description="Four variants, two sizes, loading and disabled states, optional leading/trailing icons — one shared shape (rounded-md, 8px)."
-      />
+      <ComponentHeader slug="button" />
 
       <Playground
         controls={[
@@ -89,13 +85,28 @@ export default function ButtonPage() {
         code={(s) => `<Button variant="${s.variant}" size="${s.size}"${s.loading ? " loading" : ""}${s.disabled ? " disabled" : ""}${s.leadingIcon ? "\n  leadingIcon={<PlusIcon />}" : ""}${s.trailingIcon ? "\n  trailingIcon={<ArrowRightIcon />}" : ""}>\n  Save changes\n</Button>`}
       />
 
+      <UsageGuidelines
+        dos={[
+          "Use Primary for the single most important action on a screen — the one thing you want a user to do.",
+          "Use Ghost for low-emphasis actions inside toolbars or tight, repeated UI where a bordered button would add visual noise.",
+          "Use Danger only for destructive, hard-to-undo actions (delete, remove, revoke) — pair with a confirmation step, don't rely on colour alone.",
+          "Use loading to disable interaction and show progress during an async action rather than letting a user click twice.",
+        ]}
+        donts={[
+          "Don't use two Primary buttons on the same surface — it defeats the point of having one clear action.",
+          "Don't use a Button to navigate to another page or route — use a real link so it behaves correctly (right-click, open in new tab, browser back/forward).",
+          "Don't rely on colour alone to signal Secondary vs Ghost — the border does that; don't remove it in custom styling.",
+          "Don't use Danger for merely negative-sounding actions (\"Cancel\", \"Decline\") that aren't actually destructive — reserve it for things that delete or revoke.",
+        ]}
+      />
+
       <section className="mb-14">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Variants
         </h2>
-        <div className="flex flex-col gap-10">
+        <div className="flex flex-col">
           {variants.map((v) => (
-            <div key={v.name} className="flex items-center gap-8 border-b py-8" style={{ borderColor: "var(--color-border-subtle)" }}>
+            <div key={v.name} className="flex items-center gap-8 border-b py-5" style={{ borderColor: "var(--color-border-subtle)" }}>
               <div className="w-48 shrink-0">
                 <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>{v.name}</p>
                 <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>{v.desc}</p>
@@ -172,24 +183,13 @@ export default function ButtonPage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use Primary for the single most important action on a screen — the one thing you want a user to do.",
-          "Use Ghost for low-emphasis actions inside toolbars or tight, repeated UI where a bordered button would add visual noise.",
-          "Use Danger only for destructive, hard-to-undo actions (delete, remove, revoke) — pair with a confirmation step, don't rely on colour alone.",
-          "Use loading to disable interaction and show progress during an async action rather than letting a user click twice.",
-        ]}
-        donts={[
-          "Don't use two Primary buttons on the same surface — it defeats the point of having one clear action.",
-          "Don't use a Button to navigate to another page or route — use a real link so it behaves correctly (right-click, open in new tab, browser back/forward).",
-          "Don't rely on colour alone to signal Secondary vs Ghost — the border does that; don't remove it in custom styling.",
-          "Don't use Danger for merely negative-sounding actions (\"Cancel\", \"Decline\") that aren't actually destructive — reserve it for things that delete or revoke.",
-        ]}
-      />
+      <AccessibilitySection slug="button" />
+
+      <TokensUsed slug="button" />
 
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { Button } from "@/components/Button";

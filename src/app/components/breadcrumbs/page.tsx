@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/Breadcrumbs";
 import { CodeBlock } from "@/components/CodeBlock";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
@@ -44,16 +44,22 @@ export default function BreadcrumbsPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Breadcrumbs"
-        description="Hierarchical navigation helper path to track current user location within routing trees."
-      />
+      <ComponentHeader slug="breadcrumbs" />
 
       <Playground
         controls={[{ type: "select", prop: "separator", label: "Separator", options: ["/", "•", "→"], default: "/" }]}
         render={(s) => <Breadcrumbs items={basicItems} separator={s.separator as string} />}
         code={(s) => `<Breadcrumbs items={items} separator="${s.separator}" />`}
+      />
+
+      <UsageGuidelines
+        dos={[
+          "Use on pages nested two or more levels deep so users can jump back up the hierarchy in one click.",
+        ]}
+        donts={[
+          "Don't use on top-level or single-depth pages — an empty or one-item trail adds noise without helping navigation.",
+          "Don't use it as the only navigation on a page — it supplements the Sidebar, not replaces it.",
+        ]}
       />
 
       {/* Basic Breadcrumbs */}
@@ -118,20 +124,14 @@ export default function BreadcrumbsPage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use on pages nested two or more levels deep so users can jump back up the hierarchy in one click.",
-        ]}
-        donts={[
-          "Don't use on top-level or single-depth pages — an empty or one-item trail adds noise without helping navigation.",
-          "Don't use it as the only navigation on a page — it supplements the Sidebar, not replaces it.",
-        ]}
-      />
+      <AccessibilitySection slug="breadcrumbs" />
+
+      <TokensUsed slug="breadcrumbs" />
 
       {/* Usage */}
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { Breadcrumbs } from "@/components/Breadcrumbs";

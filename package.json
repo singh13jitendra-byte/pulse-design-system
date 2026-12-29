@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run build-storybook && next build",
+    "docs:tokens": "node scripts/component-tokens.mjs",
+    "build": "npm run docs:tokens && npm run build-storybook && next build",
     "start": "next start",
     "lint": "eslint",
     "storybook": "storybook dev -p 6006",

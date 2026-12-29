@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Card } from "@/components/Card";
 import { Button } from "@/components/Button";
 import { Badge } from "@/components/Badge";
@@ -28,11 +28,7 @@ export default function CardPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Card"
-        description="Standardized panel containers for summarizing datasets, navigation options, or custom controls."
-      />
+      <ComponentHeader slug="card" />
 
       <Playground
         controls={[
@@ -51,6 +47,17 @@ export default function CardPage() {
           </Card>
         )}
         code={(s) => `<Card\n  title="Resting Container"\n  description="Standard layout details"\n  padding="${s.padding}"${s.hoverable ? "\n  hoverable" : ""}\n>\n  Card body content goes here.\n</Card>`}
+      />
+
+      <UsageGuidelines
+        dos={[
+          "Use to group related content into a distinct, scannable surface — plan summaries, settings groups, dashboard tiles.",
+          "Pass hoverable and href together when the whole Card should act as a navigation link.",
+        ]}
+        donts={[
+          "Don't nest a Card inside another Card — the surface separation stops reading clearly.",
+          "Don't style a Card to look interactive (hover states, cursor) without hoverable/href — a static card that looks clickable but isn't confuses users.",
+        ]}
       />
 
       {/* Basic Card */}
@@ -147,21 +154,14 @@ export default function CardPage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use to group related content into a distinct, scannable surface — plan summaries, settings groups, dashboard tiles.",
-          "Pass hoverable and href together when the whole Card should act as a navigation link.",
-        ]}
-        donts={[
-          "Don't nest a Card inside another Card — the surface separation stops reading clearly.",
-          "Don't style a Card to look interactive (hover states, cursor) without hoverable/href — a static card that looks clickable but isn't confuses users.",
-        ]}
-      />
+      <AccessibilitySection slug="card" />
+
+      <TokensUsed slug="card" />
 
       {/* Usage */}
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { Card } from "@/components/Card";

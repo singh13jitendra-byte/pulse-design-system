@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import PageHeader from "@/components/PageHeader";
+import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Accordion, type AccordionItem } from "@/components/Accordion";
 import { CodeBlock } from "@/components/CodeBlock";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
@@ -53,11 +53,7 @@ export default function AccordionPage() {
 
   return (
     <div className="px-5 py-12 sm:px-8 md:px-16">
-      <PageHeader
-        eyebrow="Components"
-        title="Accordion"
-        description="A list of collapsible headers showing secondary details, optimized for scannable dashboard space."
-      />
+      <ComponentHeader slug="accordion" />
 
       <Playground
         controls={[{ type: "boolean", prop: "allowMultiple", label: "Allow multiple open", default: false }]}
@@ -67,6 +63,17 @@ export default function AccordionPage() {
           </div>
         )}
         code={(s) => `<Accordion\n  items={faqItems}\n  allowMultiple={${s.allowMultiple}}\n/>`}
+      />
+
+      <UsageGuidelines
+        dos={[
+          "Use when content is optional or secondary and hiding it by default reduces cognitive load — FAQs, advanced settings, long supplementary details.",
+          "Use when only one section usually needs focus at a time (the default, single-open behavior).",
+        ]}
+        donts={[
+          "Don't hide primary or required content behind an Accordion — if users must see it, show it open by default instead.",
+          "Don't nest an Accordion inside another Accordion — flatten the hierarchy or use Tabs for the outer level instead.",
+        ]}
       />
 
       {/* Accordion Single Open */}
@@ -141,21 +148,14 @@ export default function AccordionPage() {
         </div>
       </section>
 
-      <UsageGuidelines
-        dos={[
-          "Use when content is optional or secondary and hiding it by default reduces cognitive load — FAQs, advanced settings, long supplementary details.",
-          "Use when only one section usually needs focus at a time (the default, single-open behavior).",
-        ]}
-        donts={[
-          "Don't hide primary or required content behind an Accordion — if users must see it, show it open by default instead.",
-          "Don't nest an Accordion inside another Accordion — flatten the hierarchy or use Tabs for the outer level instead.",
-        ]}
-      />
+      <AccessibilitySection slug="accordion" />
+
+      <TokensUsed slug="accordion" />
 
       {/* Usage */}
       <section>
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Usage
+          Code example
         </h2>
         <CodeBlock
           code={`import { Accordion } from "@/components/Accordion";
