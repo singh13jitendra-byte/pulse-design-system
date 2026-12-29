@@ -31,7 +31,7 @@ export function ShadowScale() {
         <CopyValue key={l.name} value={computed[l.token] || l.shadow} label={l.token} className="flex flex-col items-center gap-4 py-8">
           <div
             className="h-24 w-36 rounded-xl"
-            style={{ boxShadow: l.shadow, backgroundColor: "var(--color-bg-primary)" }}
+            style={{ boxShadow: l.shadow, backgroundColor: "var(--color-bg-raised)" }}
           />
           <div className="text-center">
             <p className="text-body-lg font-semibold" style={{ color: "var(--color-text-primary)" }}>{l.name}</p>

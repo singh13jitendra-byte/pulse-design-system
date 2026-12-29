@@ -4,6 +4,8 @@ const rows: ColorTokenRow[] = [
   { label: "background/primary", cssVar: "--color-bg-primary" },
   { label: "background/secondary", cssVar: "--color-bg-secondary" },
   { label: "background/tertiary", cssVar: "--color-bg-tertiary" },
+  { label: "background/raised", cssVar: "--color-bg-raised" },
+  { label: "background/selected", cssVar: "--color-bg-selected" },
   { label: "background/inverse", cssVar: "--color-bg-inverse" },
   { label: "text/primary", cssVar: "--color-text-primary" },
   { label: "text/secondary", cssVar: "--color-text-secondary" },

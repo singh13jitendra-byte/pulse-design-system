@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Space_Mono } from "next/font/google";
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
@@ -22,23 +22,20 @@ export const metadata: Metadata = {
   description: "A three-tier token design system — foundations, tokens, and components.",
 };
 
+// Browser bars and the first paint match background/primary.
+export const viewport: Viewport = { colorScheme: "dark", themeColor: "#0a0b0d" };
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
+    // The site is dark only: `.dark` in globals.css supplies its values.
     // The font variables must sit on <html>: globals.css defines --font-sans on
     // :root from --font-inter, and a variable set lower down (on <body>) is
     // invisible there, which silently fell back to the system font.
-    <html lang="en" className={`${inter.variable} ${spaceMono.variable}`} suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(t==null&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');}catch(e){}})();`
-          }}
-        />
-      </head>
+    <html lang="en" className={`dark ${inter.variable} ${spaceMono.variable}`}>
       <body className="antialiased">
         <div className="flex flex-col md:flex-row">
           <Sidebar />

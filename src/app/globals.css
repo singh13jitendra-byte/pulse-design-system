@@ -67,6 +67,10 @@
   --color-bg-secondary: var(--color-neutral-50);
   --color-bg-tertiary: var(--color-neutral-100);
   --color-bg-inverse: var(--color-neutral-900);
+  /* Panels that float (modal, toast, search), and the chosen part of a control.
+     Raised means lighter on dark, so neither can share background/primary. */
+  --color-bg-raised: var(--color-neutral-white);
+  --color-bg-selected: var(--color-neutral-white);
 
   --color-text-primary: var(--color-neutral-900);
   --color-text-secondary: var(--color-neutral-700);
@@ -325,8 +329,10 @@ body {
   color-scheme: dark;
   --color-bg-primary: #0a0b0d;
   --color-bg-secondary: #14161a;
-  --color-bg-tertiary: #1f2229;
+  --color-bg-tertiary: #272b34;
   --color-bg-inverse: var(--color-neutral-white);
+  --color-bg-raised: #191c22;
+  --color-bg-selected: #454b59;
   --color-text-primary: var(--color-neutral-50);
   --color-text-secondary: var(--color-neutral-300);
   --color-text-muted: var(--color-neutral-400);

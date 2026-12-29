@@ -122,7 +122,7 @@
     "--text-body-sm"
   ],
   "modal": [
-    "--color-bg-primary",
+    "--color-bg-raised",
     "--color-overlay",
     "--color-text-primary",
     "--color-text-secondary",
@@ -133,7 +133,7 @@
     "--shadow-elevation-high"
   ],
   "segmented-control": [
-    "--color-bg-primary",
+    "--color-bg-selected",
     "--color-bg-tertiary",
     "--color-text-primary",
     "--color-text-secondary",
@@ -181,8 +181,8 @@
   ],
   "tabs": [
     "--color-action-primary",
-    "--color-bg-primary",
     "--color-bg-secondary",
+    "--color-bg-selected",
     "--color-bg-tertiary",
     "--color-border-focus",
     "--color-border-subtle",
@@ -196,7 +196,7 @@
   ],
   "toast": [
     "--color-action-primary",
-    "--color-bg-primary",
+    "--color-bg-raised",
     "--color-bg-secondary",
     "--color-border-default",
     "--color-border-focus",

@@ -44,7 +44,7 @@ export type ComponentPreviewVariant =
 // hover/focus state — showing it "at rest" needs the real component to be
 // interacted with, which a static index card can't do. Both hand-built
 // previews below reuse the exact same tokens the real components use
-// (bg-primary/shadow-elevation-high for Modal, bg-inverse/text-inverse/
+// (bg-raised/shadow-elevation-high for Modal, bg-inverse/text-inverse/
 // shadow-elevation-medium for Tooltip) so they stay honest reproductions,
 // not invented alternatives.
 function ModalPreview() {
@@ -53,7 +53,7 @@ function ModalPreview() {
       <div
         data-piece
         className="relative w-40 rounded-lg p-3"
-        style={{ backgroundColor: "var(--color-bg-primary)", boxShadow: "var(--shadow-elevation-high)" }}
+        style={{ backgroundColor: "var(--color-bg-raised)", boxShadow: "var(--shadow-elevation-high)" }}
       >
         <p className="text-body-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Add a person</p>
         <div className="mt-2 h-6 rounded border" style={{ borderColor: "var(--color-border-default)" }} />

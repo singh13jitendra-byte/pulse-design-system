@@ -50,8 +50,7 @@ export default function HowItWorksPage() {
           Follow a token to its value
         </h2>
         <Text>
-          This card is made from Pulse’s own Card, Badge and Button. Choose a part to see where its look comes
-          from, then switch between light and dark mode to see what changes.
+          This card is made from Pulse’s own Card, Badge and Button. Choose a part to see where its look comes from.
         </Text>
         <div className="mt-6">
           <TokenTrace />
@@ -90,8 +89,7 @@ export default function HowItWorksPage() {
           >
             try that on the homepage
           </Link>
-          . Dark mode works the same way: it gives tokens different values, and the components have no dark mode
-          code of their own.
+          .
         </Text>
       </Section>
 

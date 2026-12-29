@@ -106,7 +106,7 @@ export function Toast({
       role="status"
       className="flex items-center gap-3 rounded-lg border p-4 shadow-[var(--shadow-elevation-medium)] animate-fade-in-slide-up pointer-events-auto max-w-sm"
       style={{
-        backgroundColor: "var(--color-bg-primary)",
+        backgroundColor: "var(--color-bg-raised)",
         borderColor: style.border,
       }}
     >

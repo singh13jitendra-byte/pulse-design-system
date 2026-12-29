@@ -121,7 +121,7 @@ export function Tabs({
                     }`
                 : `${isVertical ? "justify-start" : ""} ${
                     isActive
-                      ? "bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] shadow-[var(--shadow-elevation-low)]"
+                      ? "bg-[var(--color-bg-selected)] text-[var(--color-text-primary)] shadow-[var(--shadow-elevation-low)]"
                       : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-tertiary)]"
                   }`
             }`}

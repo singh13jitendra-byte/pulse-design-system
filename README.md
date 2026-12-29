@@ -15,7 +15,7 @@ npm run build      # Storybook, then the production site
 
 | Path | What it holds |
 |---|---|
-| `src/app/globals.css` | Every token, for light and dark. The single source of truth. |
+| `src/app/globals.css` | Every token. The single source of truth. The site uses the `.dark` values. |
 | `src/components/` | Components and their Storybook stories |
 | `src/lib/useTokens.ts` | Reads live token values for the docs |
 | `src/lib/components.ts` | The component list used by the sidebar, overview and homepage |

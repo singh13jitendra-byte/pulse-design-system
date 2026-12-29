@@ -7,7 +7,7 @@ import { components } from "@/lib/components";
 
 export const metadata: Metadata = {
   title: "Pulse, a design system by Jitendra Singh",
-  description: "Change one token and watch every component follow. Pulse is a design system of 19 components with live docs, dark mode and Storybook.",
+  description: "Change one token and watch every component follow. Pulse is a design system of 19 components with live docs and Storybook.",
 };
 
 const featured = ["Select", "Badge", "Table", "Modal", "Segmented Control", "Alert"].map((title) => components.find((c) => c.title === title)!);
@@ -21,7 +21,7 @@ const foundations = [
 const decisions = [
   {
     title: "Components never name a colour",
-    body: "A button asks for “the main action colour”, not for indigo. That is why the form above can change brand, and why dark mode needed no changes to any component.",
+    body: "A button asks for “the main action colour”, not for indigo. That is why the form above can change brand without a change to any component.",
     cost: "One more step to trace a colour back to its value.",
   },
   {

@@ -9,7 +9,7 @@ import { useTokens } from "@/lib/useTokens";
 
 type Layer = "Base value" | "Purpose" | "Component";
 
-// Every token a chain can pass through, in either theme.
+// Every token a chain can pass through.
 const layers: Record<string, Layer> = {
   "--color-action-primary": "Purpose",
   "--color-text-secondary": "Purpose",
@@ -62,9 +62,9 @@ function explain(chain: string[]) {
     return "Corners have no purpose layer in Pulse. The button uses a step of the corner scale directly, so this chain is short.";
   }
   if (chain.length === 1) {
-    return "In this theme the purpose token holds its colour directly, with no base value behind it.";
+    return "This purpose token holds its colour directly, with no base value behind it.";
   }
-  return "The component asks for a purpose. The purpose token decides which base colour that means in this theme.";
+  return "The component asks for a purpose. The purpose token decides which base colour that means.";
 }
 
 function Outline({ radius }: { radius: string }) {

@@ -92,7 +92,7 @@ export function SegmentedControl({
         aria-hidden="true"
         className="absolute top-1 bottom-1 rounded-full transition-[left,width] duration-200 ease-out"
         style={{
-          backgroundColor: "var(--color-bg-primary)",
+          backgroundColor: "var(--color-bg-selected)",
           boxShadow: "var(--shadow-elevation-low)",
         }}
       />

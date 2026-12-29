@@ -204,7 +204,7 @@ export function TokenDemo() {
 
       <div
         className="flex items-center justify-center px-4 py-10 sm:p-14"
-        style={{ backgroundColor: "color-mix(in srgb, var(--color-action-primary) 7%, var(--color-bg-primary))", "--color-card-tile-bg": "var(--color-bg-primary)", ...overrides } as CSSProperties}
+        style={{ backgroundColor: "color-mix(in srgb, var(--color-action-primary) 16%, var(--color-bg-primary))", "--color-card-tile-bg": "var(--color-bg-raised)", ...overrides } as CSSProperties}
       >
         <BookingForm />
       </div>

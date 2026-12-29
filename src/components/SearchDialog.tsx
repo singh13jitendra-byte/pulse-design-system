@@ -99,7 +99,7 @@ export function SearchDialog({ onClose, returnFocus }: { onClose: () => void; re
       <div
         ref={panelRef}
         className="relative flex max-h-[70dvh] w-full max-w-lg flex-col overflow-hidden rounded-lg"
-        style={{ backgroundColor: "var(--color-bg-primary)", boxShadow: "var(--shadow-elevation-high)" }}
+        style={{ backgroundColor: "var(--color-bg-raised)", boxShadow: "var(--shadow-elevation-high)" }}
       >
         <div className="flex items-center gap-2 border-b p-3" style={{ borderColor: "var(--color-border-subtle)" }}>
           <input

@@ -3,7 +3,7 @@ type FoundationIconVariant = "colours" | "typography" | "spacing" | "radius" | "
 const PRIMARY = "var(--color-action-primary)";
 const INK = "var(--color-text-primary)";
 
-const ramp = [100, 300, 400, 500, 700, 900];
+const ramp = [800, 600, 500, 400, 300, 100];
 const steps = [4, 8, 12, 16, 24, 32, 48, 64];
 
 /** A small picture of the thing each foundation page documents, drawn from its own tokens. */
@@ -46,7 +46,7 @@ export function FoundationIcon({ variant }: { variant: FoundationIconVariant }) 
       return (
         <div className="flex items-center gap-5" aria-hidden="true">
           {["low", "medium", "high"].map((level, i) => (
-            <div key={level} data-shape={i} className="h-20 w-20 rounded-lg" style={{ backgroundColor: "var(--color-bg-primary)", boxShadow: `var(--shadow-elevation-${level})` }} />
+            <div key={level} data-shape={i} className="h-20 w-20 rounded-lg" style={{ backgroundColor: "var(--color-bg-raised)", boxShadow: `var(--shadow-elevation-${level})` }} />
           ))}
         </div>
       );

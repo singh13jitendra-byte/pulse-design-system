@@ -94,7 +94,7 @@ export function Modal({
         ref={panelRef}
         tabIndex={-1}
         className={`relative max-h-full w-full overflow-y-auto rounded-lg p-6 ${sizeClasses[size]}`}
-        style={{ backgroundColor: "var(--color-bg-primary)", boxShadow: "var(--shadow-elevation-high)" }}
+        style={{ backgroundColor: "var(--color-bg-raised)", boxShadow: "var(--shadow-elevation-high)" }}
       >
         <div className="flex items-start justify-between gap-4">
           {title && (

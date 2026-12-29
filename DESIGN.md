@@ -155,7 +155,7 @@ Around that content sits a very light layer of chrome: a faint background grid a
 - Strict three-tier token discipline: Primitive → Semantic → Component
 - Structural elevation (shadows mean something) instead of flat-everywhere or shadow-everywhere
 - A restrained global atmosphere layer (grid, entrance motion) as chrome only — never applied to content or data colors
-- Dark mode as a fully-tokenized, equally-maintained second theme
+- Dark only, built from tokens
 
 ## Colors
 
@@ -227,13 +227,15 @@ Pulse uses real, structural shadows — not ambient decoration. Three levels map
 
 - **`.stage`**: the one surface on which the docs show a component. A faint fill, a hairline border, 16px corners. The component should be the strongest thing on it.
 - **`.doc-table`**: hairlines between rows, no box and no header fill.
-- **Code** sits on a light surface in light mode, so it never outweighs the component above it.
+- **Code** sits on a quiet surface, so it never outweighs the component above it.
 - **Entrance motion:** `animate-fade-in-slide-up` on every `PageHeader`. Card previews move slightly on hover. Both respect reduced motion.
 - **Custom scrollbars:** 6px, `border-default`, on WebKit browsers only.
 
 ## Dark Mode
 
-A `.dark` class on `<html>`, toggled by `ThemeToggle` (persists to `localStorage`, defaults to `prefers-color-scheme: dark` on first visit) and applied before hydration via an inline `<head>` script to avoid a flash of the wrong theme.
+**The site and Storybook are dark only.** `layout.tsx` puts `.dark` on `<html>`; there is no toggle. The light values in `:root` remain as the base that `.dark` overrides, so a light theme could return without touching a component.
+
+**Raised means lighter.** Floating panels (Modal, Toast, search) use `background/raised` and the chosen part of a control uses `background/selected`. Neither may use `background/primary`: on dark, a panel darker than what is behind it looks like a hole.
 
 Dark mode redefines the semantic tier only — primitives and the Primitive → Semantic → Component architecture are unchanged; a component that correctly references semantic tokens (per the Primitive Silence Rule) requires zero dark-mode-specific code.
 
@@ -478,9 +480,6 @@ Each tile is a small picture of what its page documents, drawn from the real tok
 - **`componentLinks` is the single source of truth** for the Components nav list, shared by both desktop and mobile drawer via one `NavGroups` component (not duplicated markup) — found and fixed a real staleness bug here while wiring up the Storybook link: Avatar, Empty State Card, and Segmented Control were all built and shipped earlier this session but never added to this array, so they were live, documented, working pages with genuinely no way to navigate to them from the sidebar. Fixed by adding all three in alphabetical position.
 - **A "Storybook ↗" link** sits below the Components nav, outside both labeled `<nav>` landmarks (it's not part of the site's own page routing, so it isn't counted as a "Components Navigation" item) — opens `/storybook` in a new tab. See Storybook section below for what that path serves.
 
-### Theme Toggle
-Beside the logo in the sidebar, and in the top bar on small screens. A 36px button with no border; the sun and moon icons cross-fade. It toggles `.dark` on `<html>` and saves the choice in `localStorage`.
-
 ### Page Header
 `H1` title, a `Lead` description in `text-secondary`, and optional links as children, capped at `max-w-2xl`. No eyebrow: the sidebar already says which section you are in.
 
@@ -502,7 +501,7 @@ Every component that has a docs page also has a matching `<Component>.stories.ts
   - Next.js's `public/` folder serves exact file paths, not directory indexes — `/storybook` alone 404s even though `/storybook/index.html` works. Added a redirect in `next.config.ts` (`/storybook` and `/storybook/` → `/storybook/index.html`).
 
 - **One `Playground` story per component**, not several — matching the reference site's own pattern (confirmed by inspecting `design-system-ashu.vercel.app`'s live Storybook instance directly, not guessed). Storybook's native Controls addon (`argTypes`) drives the props live; no custom control UI needed the way the in-app `Playground` component built its own (Storybook already provides this for free).
-- **`.storybook/preview.tsx` wires up the real design system**, not a blank Vite default: imports `globals.css` directly so every token/dark-mode CSS variable is live; a `theme` global (toolbar toggle, `sun`/`moon`) applied via a decorator that toggles the real `.dark` class on `<html>` — the exact mechanism the app itself uses, not a separate Storybook-only theming scheme. `.storybook/preview-head.html` loads Inter + Space Mono from Google Fonts and defines `--font-inter`/`--font-space-mono` directly, since Storybook doesn't render through `layout.tsx`'s `next/font/google` calls (which normally inject those variables via a generated class name) — confirmed via computed-style check that both the correct token color (`action-primary` → `rgb(28,61,227)`) and the correct font (`Inter`) load in a story.
+- **`.storybook/preview.tsx` wires up the real design system**, not a blank Vite default: imports `globals.css` directly so every token/dark-mode CSS variable is live; a decorator adds `.dark` to `<html>`, as the site does. `.storybook/preview-head.html` loads Inter + Space Mono from Google Fonts and defines `--font-inter`/`--font-space-mono` directly, since Storybook doesn't render through `layout.tsx`'s `next/font/google` calls (which normally inject those variables via a generated class name) — confirmed via computed-style check that both the correct token color (`action-primary` → `rgb(28,61,227)`) and the correct font (`Inter`) load in a story.
 - **Sidebar order is pinned via `parameters.options.storySort`**, not left to Storybook's default alphabetical sort: Foundations comes before Components (alphabetically it wouldn't — "C" < "F"), and within `Colours`, the sub-stories run Base → Semantic → Component (alphabetically it'd be Base → Component → Semantic). Anything not explicitly listed in the `order` array keeps its normal alphabetical position within its group, so this only overrides the two orderings that were requested rather than hand-ordering all 26 stories.
 - **Real props only**, matching the in-app `Playground`'s discipline: `Table`'s story has no controls (no visual variant prop exists on the real component); `Modal`, `Switch`, `Tabs`, and `SegmentedControl` use a `render` function with local `useState` since they're controlled components that need real interaction, not just a static prop.
 - **Found a real, previously-undiscovered accessibility bug via the built-in a11y addon** (not something introduced by adding Storybook — confirmed present on production before fixing): see Dark Mode → "Fixed: a real WCAG AA contrast failure" above. `text-inverse` was reused for two different pairings and only one of them was safe in dark mode; Button's Primary variant and the sidebar Logomark were both shipping ~4.05:1 contrast, below the 4.5:1 AA minimum. This is the kind of catch the whole point of adding proper tooling is for.

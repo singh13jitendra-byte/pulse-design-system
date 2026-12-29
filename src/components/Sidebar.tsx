@@ -4,7 +4,6 @@ import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore }
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { SearchDialog } from "@/components/SearchDialog";
 import { componentGroups, components } from "@/lib/components";
 import { foundationPages } from "@/lib/searchIndex";
@@ -240,7 +239,6 @@ export default function Sidebar() {
           >
             <SearchIcon />
           </button>
-          <ThemeToggle />
           <button
             ref={menuButtonRef}
             type="button"
@@ -300,9 +298,8 @@ export default function Sidebar() {
         className="w-64 shrink-0 border-r px-4 py-6 hidden md:flex md:flex-col gap-6 sticky top-0 h-screen overflow-y-auto"
         style={{ borderColor: "var(--color-border-subtle)", backgroundColor: "var(--stage)" }}
       >
-        <div className="flex items-center justify-between pl-1">
+        <div className="pl-1">
           <SidebarLogo />
-          <ThemeToggle />
         </div>
         <SearchField onOpen={openSearch} />
         <NavGroups />
