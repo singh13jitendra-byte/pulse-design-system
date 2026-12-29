@@ -236,7 +236,7 @@ export default function Sidebar({ variant = "sidebar" }: { variant?: "sidebar" |
         <Wordmark />
         <div className="flex items-center gap-2">
           {barOnly && (
-            <nav aria-label="Main" className="mr-2 hidden items-center gap-4 whitespace-nowrap md:flex lg:mr-4 lg:gap-6">
+            <nav aria-label="Main" className="mr-4 hidden items-center gap-6 md:flex">
               {barLinks.map((l) => (
                 <Link key={l.href} href={l.href} className="rounded py-1 text-body-lg font-medium underline-offset-4 hover:underline">{l.label}</Link>
               ))}
