@@ -57,7 +57,7 @@ export default function Home() {
   return (
     <div className="page">
       <header>
-        <h1 className="font-display text-h1 text-balance sm:text-display" style={{ color: "var(--color-text-primary)" }}>
+        <h1 className="font-display text-h1 text-balance xl:text-display" style={{ color: "var(--color-text-primary)" }}>
           Change one token. <br />
           Every component follows.
         </h1>

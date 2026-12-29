@@ -139,8 +139,8 @@ export function TokenDemo() {
   const changed = shown.some((name) => overrides[name]);
 
   return (
-    <div className="stage grid overflow-hidden lg:grid-cols-[18rem_minmax(0,1fr)]">
-      <div className="flex flex-col gap-8 p-6 sm:p-8" style={{ backgroundColor: "var(--color-bg-primary)" }}>
+    <div className="stage grid overflow-hidden xl:grid-cols-[18rem_minmax(0,1fr)]">
+      <div className="flex flex-col gap-8 p-6 sm:flex-row sm:flex-wrap sm:gap-x-12 sm:p-8 xl:flex-col xl:flex-nowrap" style={{ backgroundColor: "var(--color-bg-primary)" }}>
         <fieldset>
           <legend className="mb-3 text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Brand colour</legend>
           <div className="-ml-1.5 flex gap-1">
@@ -173,7 +173,7 @@ export function TokenDemo() {
           </div>
         ))}
 
-        <dl className="hidden flex-col gap-3 lg:flex border-t pt-6 font-mono text-code" style={{ borderColor: "var(--color-border-subtle)" }}>
+        <dl className="hidden flex-col gap-3 xl:flex border-t pt-6 font-mono text-code" style={{ borderColor: "var(--color-border-subtle)" }}>
           {shown.map((name) => (
             <div key={name}>
               <dt style={{ color: "var(--color-text-muted)" }}>{name}</dt>
@@ -184,7 +184,7 @@ export function TokenDemo() {
           ))}
         </dl>
 
-        <div className="-mt-2 lg:min-h-8">
+        <div className="-mt-2 xl:min-h-8">
           {changed && (
             <Button
               variant="ghost"
