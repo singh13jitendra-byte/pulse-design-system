@@ -56,6 +56,12 @@ export function Avatar({
   // fall back through the same chain as if src were never provided.
   const [imgFailed, setImgFailed] = useState(false);
   const showImage = src && !imgFailed;
+  // In server-rendered HTML an image can fail before React is listening, so
+  // onError never fires. decode() then says whether it really failed: an SVG
+  // without a size also reports a width of 0.
+  const catchEarlyFailure = (img: HTMLImageElement | null) => {
+    if (img?.complete && img.naturalWidth === 0) img.decode().catch(() => setImgFailed(true));
+  };
 
   return (
     <div className={`relative inline-flex shrink-0 ${cfg.box} ${className ?? ""}`} {...props}>
@@ -65,7 +71,13 @@ export function Avatar({
       >
         {showImage ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={src} alt={name ?? ""} className="h-full w-full object-cover" onError={() => setImgFailed(true)} />
+          <img
+            ref={catchEarlyFailure}
+            src={src}
+            alt={name ?? ""}
+            className="h-full w-full object-cover"
+            onError={() => setImgFailed(true)}
+          />
         ) : initials ? (
           <span aria-hidden={!name}>{initials}</span>
         ) : (
