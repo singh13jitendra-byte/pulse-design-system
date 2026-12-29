@@ -10,9 +10,8 @@ export default function ShadowsPage() {
   }, []);
 
   return (
-    <div className="px-5 py-12 sm:px-8 md:px-16">
+    <div className="page">
       <PageHeader
-        eyebrow="Foundations"
         title="Shadows"
         description="Three elevation levels create depth and hierarchy without relying on borders alone."
       />

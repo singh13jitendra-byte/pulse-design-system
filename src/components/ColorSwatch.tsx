@@ -4,7 +4,7 @@ export function ColorSwatch({ label, cssVar, value }: { label: string; cssVar: s
   return (
     <CopyValue value={`var(${cssVar})`} label={cssVar} className="flex flex-col gap-2 w-full min-w-0">
       <div
-        className="h-16 w-full rounded-lg border"
+        className="h-20 w-full rounded-md border"
         style={{ backgroundColor: `var(${cssVar})`, borderColor: "var(--color-border-subtle)" }}
       />
       <div>
@@ -22,10 +22,10 @@ export function ColorSwatch({ label, cssVar, value }: { label: string; cssVar: s
 export function ColorRamp({ name, steps }: { name: string; steps: { step: string; cssVar: string; value: string }[] }) {
   return (
     <div>
-      <p className="mb-1 text-body font-semibold capitalize" style={{ color: "var(--color-text-primary)" }}>
+      <p className="mb-3 text-body-lg font-semibold capitalize" style={{ color: "var(--color-text-primary)" }}>
         {name}
       </p>
-      <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 xl:grid-cols-10">
+      <div className="grid grid-cols-5 gap-x-1.5 gap-y-4 xl:grid-cols-10">
         {steps.map((s) => (
           <ColorSwatch key={s.step} label={s.step} cssVar={s.cssVar} value={s.value} />
         ))}

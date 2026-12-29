@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Button } from "@/components/Button";
 import { CodeBlock } from "@/components/CodeBlock";
+import { PropsTable } from "@/components/PropsTable";
+import { Specimen, Specimens } from "@/components/Specimen";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
 import { Playground } from "@/components/Playground";
 
@@ -58,7 +60,7 @@ export default function ButtonPage() {
   }, []);
 
   return (
-    <div className="px-5 py-12 sm:px-8 md:px-16">
+    <div className="page">
       <ComponentHeader slug="button" />
 
       <Playground
@@ -100,87 +102,62 @@ export default function ButtonPage() {
         ]}
       />
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Variants
         </h2>
-        <div className="flex flex-col">
+        <Specimens>
           {variants.map((v) => (
-            <div key={v.name} className="flex items-center gap-8 border-b py-5" style={{ borderColor: "var(--color-border-subtle)" }}>
-              <div className="w-48 shrink-0">
-                <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>{v.name}</p>
-                <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>{v.desc}</p>
-              </div>
+            <Specimen key={v.name} name={v.name} desc={v.desc}>
               <Button variant={v.variant}>{v.name === "Danger" ? "Delete project" : "Save changes"}</Button>
-            </div>
+            </Specimen>
           ))}
-        </div>
+        </Specimens>
       </section>
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Sizes
         </h2>
-        <div className="flex flex-wrap items-center gap-6">
+        <div className="stage flex flex-wrap items-center justify-center gap-6 p-10">
           <Button variant="primary" size="md">Medium</Button>
           <Button variant="primary" size="sm">Small</Button>
         </div>
       </section>
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Icons
         </h2>
-        <div className="flex flex-wrap items-center gap-6">
+        <div className="stage flex flex-wrap items-center justify-center gap-6 p-10">
           <Button variant="primary" leadingIcon={<PlusIcon />}>New service</Button>
           <Button variant="secondary" trailingIcon={<ArrowRightIcon />}>Continue</Button>
           <Button variant="danger" leadingIcon={<TrashIcon />}>Delete</Button>
         </div>
-        <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
+        <p className="mt-4 max-w-2xl text-body" style={{ color: "var(--color-text-secondary)" }}>
           Icons are hidden automatically while loading — the spinner takes the leading slot instead.
         </p>
       </section>
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           States
         </h2>
-        <div className="flex flex-wrap items-center gap-6">
+        <div className="stage flex flex-wrap items-center justify-center gap-6 p-10">
           <Button variant="primary">Default</Button>
           <Button variant="primary" disabled>Disabled</Button>
           <Button variant="primary" loading leadingIcon={<PlusIcon />}>Saving…</Button>
         </div>
-        <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
+        <p className="mt-4 max-w-2xl text-body" style={{ color: "var(--color-text-secondary)" }}>
           Hover and keyboard-focus any button above to see those states live.
         </p>
       </section>
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-body">
-            <thead>
-              <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Type</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Default</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              {props.map((p) => (
-                <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <PropsTable props={props} />
       </section>
 
       <AccessibilitySection slug="button" />

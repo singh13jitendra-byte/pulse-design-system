@@ -9,11 +9,10 @@ export const metadata: Metadata = {
 
 export default function TypographyPage() {
   return (
-    <div className="px-5 py-12 sm:px-8 md:px-16">
+    <div className="page">
       <PageHeader
-        eyebrow="Foundations"
         title="Typography"
-        description="Inter at Bold weight for large headings, Inter at lighter weights for body and UI text, Space Mono for code — one typeface, weight and size carry the hierarchy."
+        description="Inter does nearly everything. Large sizes are tighter and semi bold, reading sizes are regular, and Space Mono marks code."
       />
       <TypeScale />
     </div>

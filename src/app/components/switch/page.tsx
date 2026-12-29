@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Switch } from "@/components/Switch";
 import { CodeBlock } from "@/components/CodeBlock";
+import { PropsTable } from "@/components/PropsTable";
+import { Specimen, Specimens } from "@/components/Specimen";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
 import { Playground } from "@/components/Playground";
 
@@ -37,7 +39,7 @@ export default function SwitchPage() {
   }, []);
 
   return (
-    <div className="px-5 py-12 sm:px-8 md:px-16">
+    <div className="page">
       <ComponentHeader slug="switch" />
 
       <Playground
@@ -68,43 +70,35 @@ export default function SwitchPage() {
       />
 
       {/* Interactive / Basic */}
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Basic Switch
         </h2>
-        <div className="rounded-lg border p-6 flex flex-col gap-6" style={{ borderColor: "var(--color-border-default)" }}>
-          <div className="flex flex-wrap items-center gap-10">
-            <div className="w-48 shrink-0">
-              <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Simple Toggle</p>
-              <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>Interactive toggle without an inline label.</p>
-            </div>
-            <Switch aria-label="Simple toggle" checked={basicChecked} onChange={setBasicChecked} />
-          </div>
-        </div>
+        <Specimens>
+          <Specimen name="Simple Toggle" desc={<>Interactive toggle without an inline label.</>}>
+              <Switch aria-label="Simple toggle" checked={basicChecked} onChange={setBasicChecked} />
+            </Specimen>
+        </Specimens>
       </section>
 
       {/* Labelled Switch */}
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           With Label
         </h2>
-        <div className="rounded-lg border p-6 flex flex-col gap-6" style={{ borderColor: "var(--color-border-default)" }}>
-          <div className="flex flex-wrap items-center gap-10">
-            <div className="w-48 shrink-0">
-              <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Inline Label</p>
-              <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>Implicit wrapping for simple mouse clicking target enhancement.</p>
-            </div>
-            <Switch checked={labelledChecked} onChange={setLabelledChecked} label="Enable notifications" />
-          </div>
-        </div>
+        <Specimens>
+          <Specimen name="Inline Label" desc={<>Implicit wrapping for simple mouse clicking target enhancement.</>}>
+              <Switch checked={labelledChecked} onChange={setLabelledChecked} label="Enable notifications" />
+            </Specimen>
+        </Specimens>
       </section>
 
       {/* Sizes */}
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Sizes
         </h2>
-        <div className="rounded-lg border p-6 flex flex-col gap-6" style={{ borderColor: "var(--color-border-default)" }}>
+        <div className="stage p-6 sm:p-10 flex flex-col gap-6">
           <div className="flex flex-wrap items-center gap-6">
             <Switch checked={sizeChecked} onChange={setSizeChecked} size="md" label="Medium (Default)" />
             <div className="w-[1px] h-6 bg-[var(--color-border-default)]" />
@@ -114,11 +108,11 @@ export default function SwitchPage() {
       </section>
 
       {/* States */}
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           States
         </h2>
-        <div className="rounded-lg border p-6 flex flex-col gap-6" style={{ borderColor: "var(--color-border-default)" }}>
+        <div className="stage p-6 sm:p-10 flex flex-col gap-6">
           <div className="flex flex-wrap items-center gap-10">
             <Switch checked={false} disabled label="Disabled Unchecked" />
             <Switch checked={true} disabled label="Disabled Checked" />
@@ -127,48 +121,23 @@ export default function SwitchPage() {
       </section>
 
       {/* Loading */}
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Loading
         </h2>
-        <div className="rounded-lg border p-6 flex flex-col gap-6" style={{ borderColor: "var(--color-border-default)" }}>
-          <div className="flex flex-wrap items-center gap-10">
-            <div className="w-48 shrink-0">
-              <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Async Setting</p>
-              <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>Simulates a 1.2s save round-trip before the toggle settles.</p>
-            </div>
-            <Switch checked={asyncChecked} loading={asyncLoading} onChange={toggleAsync} label="Two-factor auth" />
-          </div>
-        </div>
+        <Specimens>
+          <Specimen name="Async Setting" desc={<>Simulates a 1.2s save round-trip before the toggle settles.</>}>
+              <Switch checked={asyncChecked} loading={asyncLoading} onChange={toggleAsync} label="Two-factor auth" />
+            </Specimen>
+        </Specimens>
       </section>
 
       {/* Props Table */}
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-body">
-            <thead>
-              <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Type</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Default</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              {props.map((p) => (
-                <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <PropsTable props={props} />
       </section>
 
       <AccessibilitySection slug="switch" />

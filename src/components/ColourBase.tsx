@@ -25,8 +25,8 @@ export function ColourBase() {
   const token = useTokens(names);
 
   return (
-    <div className="flex flex-col gap-12 w-full">
-      <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-14 w-full">
+      <div className="flex flex-col gap-12">
         {ramps.map((ramp) => (
           <ColorRamp
             key={ramp}
@@ -43,8 +43,8 @@ export function ColourBase() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         {feedback.map((f) => (
           <div key={f.name} className="flex flex-col gap-3">
-            <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>{f.name}</p>
-            <div className={`grid gap-3 ${f.steps.length === 4 ? "grid-cols-4 lg:grid-cols-2 xl:grid-cols-4" : "grid-cols-3"}`}>
+            <p className="text-body-lg font-semibold" style={{ color: "var(--color-text-primary)" }}>{f.name}</p>
+            <div className={`grid gap-1.5 ${f.steps.length === 4 ? "grid-cols-4 lg:grid-cols-2 xl:grid-cols-4" : "grid-cols-3"}`}>
               {f.steps.map((step) => (
                 <ColorSwatch key={step} label={step} cssVar={tokenFor(f.name, step)} value={token(tokenFor(f.name, step)).value} />
               ))}

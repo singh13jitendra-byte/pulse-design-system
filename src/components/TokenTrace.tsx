@@ -158,10 +158,9 @@ export function TokenTrace() {
 
   return (
     <div
-      className="grid overflow-hidden rounded-lg border lg:grid-cols-2"
-      style={{ borderColor: "var(--color-border-default)", backgroundColor: "var(--color-bg-primary)" }}
+      className="stage grid overflow-hidden lg:grid-cols-2"
     >
-      <div className="flex flex-col gap-6 border-b p-5 sm:p-8 lg:border-b-0 lg:border-r" style={{ borderColor: "var(--color-border-default)" }}>
+      <div className="flex flex-col gap-6 border-b p-5 sm:p-8 lg:border-b-0 lg:border-r" style={{ borderColor: "var(--color-border-subtle)" }}>
         <Specimen part={selected} />
         <fieldset>
           <legend className="mb-2 text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Choose a part to trace</legend>
@@ -234,8 +233,8 @@ export function TokenLayers() {
         return (
           <div
             key={row.title}
-            className="grid gap-x-10 gap-y-2 border-t py-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]"
-            style={{ borderColor: "var(--color-border-default)" }}
+            className="grid gap-x-10 gap-y-2 border-t py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]"
+            style={{ borderColor: "var(--color-border-subtle)" }}
           >
             <dt className="text-h4" style={{ color: "var(--color-text-primary)" }}>{row.title}</dt>
             <dd className="max-w-2xl">

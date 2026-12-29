@@ -11,8 +11,8 @@ const links = [
 export function Footer() {
   return (
     <footer
-      className="relative z-10 flex flex-col gap-4 border-t px-5 py-8 text-body sm:px-8 md:flex-row md:items-center md:justify-between"
-      style={{ borderColor: "var(--color-border-default)", backgroundColor: "var(--color-bg-primary)", color: "var(--color-text-muted)" }}
+      className="relative z-10 flex flex-col gap-4 border-t px-5 py-10 text-body sm:px-8 md:flex-row md:items-center md:justify-between"
+      style={{ borderColor: "var(--color-border-subtle)", backgroundColor: "var(--color-bg-primary)", color: "var(--color-text-muted)" }}
     >
       <p>Pulse, a design system by Jitendra Singh</p>
       <nav aria-label="Footer">

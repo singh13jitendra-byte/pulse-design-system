@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Input } from "@/components/Input";
 import { CodeBlock } from "@/components/CodeBlock";
+import { PropsTable } from "@/components/PropsTable";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
 import { Playground } from "@/components/Playground";
 
@@ -50,7 +51,7 @@ export default function InputPage() {
   }, []);
 
   return (
-    <div className="px-5 py-12 sm:px-8 md:px-16">
+    <div className="page">
       <ComponentHeader slug="input" />
 
       <Playground
@@ -86,69 +87,48 @@ export default function InputPage() {
         ]}
       />
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           States
         </h2>
-        <div className="flex flex-col gap-8 max-w-sm">
-          <Input label="Default" placeholder="you@company.com" />
-          <Input label="With helper text" placeholder="you@company.com" helperText="We'll never share your email." />
-          <Input label="Error" placeholder="you@company.com" defaultValue="not-an-email" error="Enter a valid email address." />
-          <Input label="Disabled" placeholder="you@company.com" disabled />
+        <div className="stage grid gap-x-10 gap-y-8 p-6 sm:grid-cols-2 sm:p-10">
+          <Input label="Default" placeholder="you@company.com" className="w-full" />
+          <Input label="With helper text" placeholder="you@company.com" helperText="We'll never share your email." className="w-full" />
+          <Input label="Error" placeholder="you@company.com" defaultValue="not-an-email" error="Enter a valid email address." className="w-full" />
+          <Input label="Disabled" placeholder="you@company.com" disabled className="w-full" />
         </div>
-        <p className="mt-4 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
+        <p className="mt-4 max-w-2xl text-body" style={{ color: "var(--color-text-secondary)" }}>
           Tab to the Default field above to see the keyboard-focus ring live.
         </p>
       </section>
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Sizes
         </h2>
-        <div className="flex flex-wrap items-start gap-6 max-w-sm">
-          <Input label="Medium" size="md" placeholder="Medium" className="flex-1" />
-          <Input label="Small" size="sm" placeholder="Small" className="flex-1" />
+        <div className="stage grid items-start gap-x-10 gap-y-6 p-6 sm:grid-cols-2 sm:p-10">
+          <Input label="Medium" size="md" placeholder="Medium" className="w-full" />
+          <Input label="Small" size="sm" placeholder="Small" className="w-full" />
         </div>
       </section>
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Icons
         </h2>
-        <div className="flex flex-col gap-4 max-w-sm">
-          <Input label="Search" placeholder="Search services…" leadingIcon={<SearchIcon />} />
-          <Input label="Budget" placeholder="0.00" leadingIcon={<DollarIcon />} />
-          <Input label="Small, with icon" size="sm" placeholder="Search…" leadingIcon={<SearchIcon />} />
-          <Input label="Verified handle" defaultValue="jitendra" trailingIcon={<CheckIcon />} />
+        <div className="stage grid gap-x-10 gap-y-6 p-6 sm:grid-cols-2 sm:p-10">
+          <Input label="Search" placeholder="Search services…" leadingIcon={<SearchIcon />} className="w-full" />
+          <Input label="Budget" placeholder="0.00" leadingIcon={<DollarIcon />} className="w-full" />
+          <Input label="Small, with icon" size="sm" placeholder="Search…" leadingIcon={<SearchIcon />} className="w-full" />
+          <Input label="Verified handle" defaultValue="jitendra" trailingIcon={<CheckIcon />} className="w-full" />
         </div>
       </section>
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-body">
-            <thead>
-              <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Type</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Default</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              {props.map((p) => (
-                <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <PropsTable props={props} />
       </section>
 
       <AccessibilitySection slug="input" />

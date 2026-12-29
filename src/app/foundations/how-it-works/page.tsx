@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section className="mt-16" aria-labelledby={id}>
+    <section className="mt-20" aria-labelledby={id}>
       <h2 id={id} className="font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
         {title}
       </h2>
@@ -23,7 +23,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 
 function Text({ children }: { children: ReactNode }) {
   return (
-    <p className="mt-3 max-w-2xl text-body-lg" style={{ color: "var(--color-text-secondary)" }}>
+    <p className="mt-3 max-w-2xl text-body-lg text-pretty" style={{ color: "var(--color-text-secondary)" }}>
       {children}
     </p>
   );
@@ -39,9 +39,8 @@ function Code({ children }: { children: string }) {
 
 export default function HowItWorksPage() {
   return (
-    <div className="px-5 py-12 sm:px-8 md:px-16">
+    <div className="page">
       <PageHeader
-        eyebrow="Foundations"
         title="How Pulse works"
         description="A design token is a design decision with a name. Components use the name instead of a raw value such as a colour code, so the decision can change in one place."
       />

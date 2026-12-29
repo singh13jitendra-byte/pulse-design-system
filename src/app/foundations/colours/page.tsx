@@ -12,14 +12,13 @@ export default function ColoursPage() {
   }, []);
 
   return (
-    <div className="px-5 py-12 sm:px-8 md:px-16">
+    <div className="page">
       <PageHeader
-        eyebrow="Foundations"
         title="Colours"
         description="Primitive ramps carry no meaning on their own. Semantic tokens assign purpose, referencing these primitives — components then reference the semantic layer, never the primitives directly."
       />
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Base colours
         </h2>
@@ -33,7 +32,7 @@ export default function ColoursPage() {
         <ColourSemantic />
       </section>
 
-      <section className="mt-14">
+      <section className="mt-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Component colours
         </h2>

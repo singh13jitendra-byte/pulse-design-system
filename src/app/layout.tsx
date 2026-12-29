@@ -3,8 +3,6 @@ import { Inter, Space_Mono } from "next/font/google";
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
 import { Footer } from "@/components/Footer";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { StorybookLink } from "@/components/StorybookLink";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -42,24 +40,9 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <div className="flex flex-col md:flex-row relative">
-          <div className="absolute inset-0 bg-grid-pattern pointer-events-none -z-10" />
-
+        <div className="flex flex-col md:flex-row">
           <Sidebar />
-          <main className="flex-1 min-w-0 z-10">
-            {/* Sticky top-right toggle cluster. h-0 so it reserves no layout
-                space; the absolutely-positioned child still floats at the
-                sticky anchor point. Desktop only — mobile gets a compact
-                theme toggle inline in Sidebar's top bar instead, since this
-                offset would otherwise collide with that bar. */}
-            <div className="hidden md:block sticky top-4 z-30 h-0">
-              <div className="absolute right-6 top-0 flex items-center gap-2">
-                <StorybookLink showLabel />
-                <ThemeToggle />
-              </div>
-            </div>
-            {children}
-          </main>
+          <main className="min-w-0 flex-1">{children}</main>
         </div>
         <Footer />
       </body>

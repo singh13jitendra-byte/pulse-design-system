@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { StorybookLink } from "@/components/StorybookLink";
 import { SearchDialog } from "@/components/SearchDialog";
 import { componentGroups, components } from "@/lib/components";
 import { foundationPages } from "@/lib/searchIndex";
@@ -21,7 +20,7 @@ function NavLink({ href, label, onNavigate }: { href: string; label: string; onN
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       className={`block px-3 py-1.5 text-body transition-colors ${
-        active ? "font-semibold" : "hover:bg-[var(--color-bg-secondary)]"
+        active ? "font-semibold" : "hover:bg-[var(--color-bg-tertiary)]"
       }`}
       style={{
         borderRadius: "var(--radius-nav-link)",
@@ -38,9 +37,9 @@ function NavGroups({ onNavigate }: { onNavigate?: () => void }) {
   // The drawer and the desktop sidebar can both be in the DOM, so ids must differ.
   const id = useId();
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-9">
       <nav aria-label="Foundations Navigation">
-        <p className="px-3 pb-2 text-label uppercase" style={{ color: "var(--color-text-muted)" }}>
+        <p className="px-3 pb-2 text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>
           Foundations
         </p>
         <div className="flex flex-col gap-0.5">
@@ -50,17 +49,15 @@ function NavGroups({ onNavigate }: { onNavigate?: () => void }) {
         </div>
       </nav>
 
-      <div className="h-px border-t mx-3" style={{ borderColor: "var(--color-border-subtle)" }} />
-
       <nav aria-label="Components Navigation">
-        <p className="px-3 pb-2 text-label uppercase" style={{ color: "var(--color-text-muted)" }}>
+        <p className="px-3 pb-2 text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>
           Components
         </p>
         <div className="flex flex-col gap-0.5">
-          <NavLink href="/components" label="Overview" onNavigate={onNavigate} />
+          <NavLink href="/components" label="All components" onNavigate={onNavigate} />
           {componentGroups.map((group) => (
             <div key={group} role="group" aria-labelledby={`${id}-${group}`} className="flex flex-col gap-0.5">
-              <p id={`${id}-${group}`} className="px-3 pb-1 pt-3 text-label" style={{ color: "var(--color-text-muted)" }}>
+              <p id={`${id}-${group}`} className="px-3 pb-1 pt-5 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
                 {group}
               </p>
               {components
@@ -71,6 +68,16 @@ function NavGroups({ onNavigate }: { onNavigate?: () => void }) {
             </div>
           ))}
         </div>
+      </nav>
+
+      <nav aria-label="Elsewhere">
+        <a
+          href="/storybook"
+          className="block px-3 py-1.5 text-body transition-colors hover:bg-[var(--color-bg-tertiary)]"
+          style={{ borderRadius: "var(--radius-nav-link)", color: "var(--color-nav-link-default-text)" }}
+        >
+          Storybook
+        </a>
       </nav>
     </div>
   );
@@ -106,8 +113,8 @@ function SearchField({ onOpen }: { onOpen: (opener: HTMLElement) => void }) {
       onClick={(e) => onOpen(e.currentTarget)}
       aria-haspopup="dialog"
       aria-keyshortcuts="Meta+K Control+K /"
-      className="flex h-9 shrink-0 items-center gap-2 rounded-md border px-3 text-body transition-colors hover:bg-[var(--color-bg-secondary)]"
-      style={{ borderColor: "var(--color-border-control)", color: "var(--color-text-muted)" }}
+      className="flex h-9 shrink-0 items-center gap-2 rounded-md border px-3 text-body transition-colors hover:bg-[var(--color-bg-tertiary)]"
+      style={{ borderColor: "var(--color-border-control)", backgroundColor: "var(--color-bg-primary)", color: "var(--color-text-muted)" }}
     >
       <SearchIcon />
       <span className="flex-1 text-left">Search</span>
@@ -228,21 +235,20 @@ export default function Sidebar() {
             onClick={(e) => openSearch(e.currentTarget)}
             aria-label="Search"
             aria-haspopup="dialog"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border"
-            style={{ borderColor: "var(--color-border-default)", color: "var(--color-text-primary)" }}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-[var(--color-bg-tertiary)]"
+            style={{ color: "var(--color-text-secondary)" }}
           >
             <SearchIcon />
           </button>
-          <StorybookLink className="h-9 w-9" />
-          <ThemeToggle className="h-9 w-9" />
+          <ThemeToggle />
           <button
             ref={menuButtonRef}
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={open}
-            className="flex h-9 w-9 items-center justify-center rounded-md border"
-            style={{ borderColor: "var(--color-border-default)", color: "var(--color-text-primary)" }}
+            className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-[var(--color-bg-tertiary)]"
+            style={{ color: "var(--color-text-secondary)" }}
           >
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
               <path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -291,10 +297,13 @@ export default function Sidebar() {
 
       {/* Desktop sidebar */}
       <aside
-        className="w-64 shrink-0 border-r px-5 py-6 hidden md:flex md:flex-col gap-8 sticky top-0 h-screen overflow-y-auto"
-        style={{ borderColor: "var(--color-border-subtle)" }}
+        className="w-64 shrink-0 border-r px-4 py-6 hidden md:flex md:flex-col gap-6 sticky top-0 h-screen overflow-y-auto"
+        style={{ borderColor: "var(--color-border-subtle)", backgroundColor: "var(--stage)" }}
       >
-        <SidebarLogo />
+        <div className="flex items-center justify-between pl-1">
+          <SidebarLogo />
+          <ThemeToggle />
+        </div>
         <SearchField onOpen={openSearch} />
         <NavGroups />
       </aside>

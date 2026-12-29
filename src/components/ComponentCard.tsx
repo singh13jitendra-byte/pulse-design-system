@@ -88,20 +88,18 @@ export function ComponentCard({
     <div
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
-      className="group relative flex flex-col overflow-hidden rounded-xl border transition-shadow duration-200 ease-out hover:shadow-[var(--shadow-elevation-low)]"
-      style={{ borderColor: "var(--color-border-default)" }}
+      className="group relative flex flex-col rounded-lg"
     >
       <div
-        className="flex h-[140px] items-center justify-center overflow-hidden"
-        style={{ backgroundColor: "var(--color-bg-secondary)" }}
+        className="stage flex h-48 items-center justify-center overflow-hidden transition-colors group-hover:border-[var(--color-border-control)]"
       >
-        <div ref={containerRef} inert style={{ transformOrigin: "center" }}>
+        <div ref={containerRef} inert style={{ transformOrigin: "center", zoom: 1.2 }}>
           <ComponentPreview variant={variant} />
         </div>
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-6">
-        <p className="font-display text-h4" style={{ color: "var(--color-text-primary)" }}>
-          <Link href={href} className="after:absolute after:inset-0 after:rounded-xl">
+      <div className="flex flex-1 flex-col gap-1 pt-4">
+        <p className="text-body-lg font-semibold" style={{ color: "var(--color-text-primary)" }}>
+          <Link href={href} className="after:absolute after:inset-0 after:rounded-lg">
             {title}
           </Link>
         </p>

@@ -34,7 +34,7 @@ export function Breadcrumbs({
 
   return (
     <nav aria-label="Breadcrumb" className={`flex ${className}`}>
-      <ol className="flex items-center flex-wrap gap-2 text-label uppercase">
+      <ol className="flex items-center flex-wrap gap-2 text-body">
         {displayItems.map((item, idx) => {
           const isLast = idx === displayItems.length - 1;
 

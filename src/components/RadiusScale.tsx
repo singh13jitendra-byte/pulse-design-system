@@ -10,21 +10,21 @@ export function RadiusScale() {
   const token = useTokens(names);
 
   return (
-    <div className="flex flex-wrap gap-8">
+    <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
       {radii.map((name) => {
         const cssVar = `--radius-${name}`;
         return (
-          <CopyValue key={name} value={`var(${cssVar})`} label={cssVar} className="flex flex-col items-center gap-3">
+          <CopyValue key={name} value={`var(${cssVar})`} label={cssVar} className="flex flex-col items-start gap-3">
             <div
-              className="h-28 w-28 border"
+              className="h-32 w-32 border"
               style={{
                 borderRadius: `var(${cssVar})`,
-                backgroundColor: "var(--color-bg-tertiary)",
-                borderColor: "var(--color-border-default)",
+                backgroundColor: "var(--stage)",
+                borderColor: "var(--color-border-control)",
               }}
             />
-            <div className="text-center">
-              <p className="text-body-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>radius/{name}</p>
+            <div>
+              <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>radius/{name}</p>
               <p className="min-h-4.5 text-body-sm" style={{ color: "var(--color-text-muted)" }}>{token(cssVar).value}</p>
             </div>
           </CopyValue>

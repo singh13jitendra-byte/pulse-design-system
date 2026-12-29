@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Alert } from "@/components/Alert";
 import { CodeBlock } from "@/components/CodeBlock";
+import { PropsTable } from "@/components/PropsTable";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
 import { Playground } from "@/components/Playground";
 
@@ -27,7 +28,7 @@ export default function AlertPage() {
   }, []);
 
   return (
-    <div className="px-5 py-12 sm:px-8 md:px-16">
+    <div className="page">
       <ComponentHeader slug="alert" />
 
       <Playground
@@ -60,11 +61,11 @@ export default function AlertPage() {
       />
 
       {/* Basic Examples */}
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Variants
         </h2>
-        <div className="flex flex-col gap-4 max-w-2xl">
+        <div className="stage flex flex-col gap-4 p-6 sm:p-10">
           <Alert variant="info" title="Information Update">
             A new version of the Pulse Design System is ready to use. Check the changelog for details.
           </Alert>
@@ -84,11 +85,11 @@ export default function AlertPage() {
       </section>
 
       {/* Without Title */}
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Inline (No Title)
         </h2>
-        <div className="flex flex-col gap-4 max-w-2xl">
+        <div className="stage flex flex-col gap-4 p-6 sm:p-10">
           <Alert variant="info">
             A fast, minor patch was deployed to resolve formatting issues.
           </Alert>
@@ -99,11 +100,11 @@ export default function AlertPage() {
       </section>
 
       {/* Dismissible Alerts */}
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Dismissible (Interactive)
         </h2>
-        <div className="flex flex-col gap-4 max-w-2xl">
+        <div className="stage flex flex-col gap-4 p-6 sm:p-10">
           {showInfo && (
             <Alert variant="info" title="Dismissible Info Banner" onClose={() => setShowInfo(false)}>
               Click the close icon on the right to dismiss this informative notification block.
@@ -146,11 +147,11 @@ export default function AlertPage() {
       </section>
 
       {/* Custom Icon */}
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Custom Icons
         </h2>
-        <div className="max-w-2xl">
+        <div className="stage p-6 sm:p-10">
           <Alert
             variant="info"
             title="Custom SVG Icon"
@@ -166,32 +167,11 @@ export default function AlertPage() {
       </section>
 
       {/* Props Table */}
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-body">
-            <thead>
-              <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Type</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Default</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              {props.map((p) => (
-                <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <PropsTable props={props} />
       </section>
 
       <AccessibilitySection slug="alert" />

@@ -49,18 +49,17 @@ export type ComponentPreviewVariant =
 // not invented alternatives.
 function ModalPreview() {
   return (
-    <div className="relative flex h-[140px] w-[300px] items-center justify-center overflow-hidden">
-      <div className="absolute inset-0" style={{ backgroundColor: "var(--color-text-primary)", opacity: 0.06 }} />
+    <div className="relative flex h-40 w-[270px] items-center justify-center">
       <div
         data-piece
         className="relative w-40 rounded-lg p-3"
         style={{ backgroundColor: "var(--color-bg-primary)", boxShadow: "var(--shadow-elevation-high)" }}
       >
-        <p className="text-body-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Rename service</p>
+        <p className="text-body-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Add a person</p>
         <div className="mt-2 h-6 rounded border" style={{ borderColor: "var(--color-border-default)" }} />
         <div className="mt-2 flex justify-end gap-1.5">
           <div data-piece className="rounded px-2 py-1 text-body-sm font-semibold" style={{ color: "var(--color-text-secondary)" }}>Cancel</div>
-          <div data-piece className="rounded px-2 py-1 text-body-sm font-semibold" style={{ backgroundColor: "var(--color-action-primary)", color: "var(--color-text-on-primary)" }}>Save</div>
+          <div data-piece className="rounded px-2 py-1 text-body-sm font-semibold" style={{ backgroundColor: "var(--color-action-primary)", color: "var(--color-text-on-primary)" }}>Add</div>
         </div>
       </div>
     </div>
@@ -96,36 +95,36 @@ export function ComponentPreview({ variant }: { variant: ComponentPreviewVariant
         <Accordion
           className="w-48"
           items={[
-            { id: "a", title: "Billing details", content: "" },
-            { id: "b", title: "Notifications", content: "" },
+            { id: "a", title: "How to prepare", content: "" },
+            { id: "b", title: "After the test", content: "" },
           ]}
         />
       );
     case "alert":
       return (
-        <Alert variant="danger" title="Deploy failed" className="w-56">
-          Build exited with code 1.
+        <Alert variant="danger" title="Sample rejected" className="w-48">
+          Book a new visit.
         </Alert>
       );
     case "avatar":
       return (
         <div className="flex -space-x-2">
-          <span data-piece className="inline-flex"><Avatar name="Jitendra Singh" size="lg" status="online" /></span>
-          <span data-piece className="inline-flex"><Avatar name="Ashu Bhardwaj" size="lg" status="busy" /></span>
+          <span data-piece className="inline-flex"><Avatar name="Meera Rao" size="lg" status="online" /></span>
+          <span data-piece className="inline-flex"><Avatar name="Arjun Rao" size="lg" status="busy" /></span>
           <span data-piece className="inline-flex"><Avatar size="lg" status="away" /></span>
         </div>
       );
     case "badge":
       return (
         <div className="flex items-center gap-2">
-          <span data-piece className="inline-flex"><Badge variant="success">Live</Badge></span>
-          <span data-piece className="inline-flex"><Badge variant="neutral">12 Inbox</Badge></span>
+          <span data-piece className="inline-flex"><Badge variant="success">Report ready</Badge></span>
+          <span data-piece className="inline-flex"><Badge variant="warning">Fasting</Badge></span>
         </div>
       );
     case "breadcrumb":
       return (
         <Breadcrumbs
-          items={[{ label: "Home", href: "#" }, { label: "Settings", href: "#" }, { label: "Profile" }]}
+          items={[{ label: "Home", href: "#" }, { label: "Tests", href: "#" }, { label: "Thyroid" }]}
         />
       );
     case "button":
@@ -136,24 +135,24 @@ export function ComponentPreview({ variant }: { variant: ComponentPreviewVariant
         </div>
       );
     case "card":
-      return <Card padding="sm" title="Pro plan" description="Billed annually" className="w-48" />;
+      return <Card padding="sm" title="Thyroid profile" description="Report in 24 hours" className="w-48" />;
     case "checkbox-radio":
       return (
         <div className="flex flex-col gap-2">
-          <span data-piece className="inline-flex"><Checkbox label="Email notifications" defaultChecked readOnly /></span>
-          <span data-piece className="inline-flex"><Radio label="Selected plan" defaultChecked readOnly /></span>
+          <span data-piece className="inline-flex"><Checkbox label="Remind me" defaultChecked readOnly /></span>
+          <span data-piece className="inline-flex"><Radio label="Home visit" defaultChecked readOnly /></span>
         </div>
       );
     case "empty-state":
       return (
-        <div className="flex h-[140px] w-[300px] items-center justify-center overflow-hidden">
+        <div className="flex h-40 w-[270px] items-center justify-center overflow-hidden">
           <div className="scale-[0.42]">
-            <EmptyStateCard title="No services yet" description="Create your first one." primaryAction={{ label: "Create" }} />
+            <EmptyStateCard title="No reports yet" description="Book a test to begin." primaryAction={{ label: "Book a test" }} />
           </div>
         </div>
       );
     case "input":
-      return <Input size="sm" placeholder="you@example.com" className="w-44" readOnly />;
+      return <Input size="sm" placeholder="Search for a test" className="w-44" readOnly />;
     case "modal":
       return <ModalPreview />;
     case "segmented-control":
@@ -162,14 +161,14 @@ export function ComponentPreview({ variant }: { variant: ComponentPreviewVariant
           size="sm"
           value={segment}
           onChange={setSegment}
-          options={[{ label: "List", value: "list" }, { label: "Board", value: "board" }, { label: "Timeline", value: "timeline" }]}
+          options={[{ label: "Day", value: "list" }, { label: "Week", value: "board" }, { label: "Month", value: "timeline" }]}
         />
       );
     case "select":
       return (
         <Select size="sm" className="w-40" defaultValue="active" onChange={() => {}}>
-          <option value="active">Active</option>
-          <option value="paused">Paused</option>
+          <option value="active">7:00 am</option>
+          <option value="paused">8:30 am</option>
         </Select>
       );
     case "switch":
@@ -182,10 +181,10 @@ export function ComponentPreview({ variant }: { variant: ComponentPreviewVariant
     case "table":
       return (
         <Table
-          columns={[{ key: "name", label: "Name" }, { key: "status", label: "Status" }]}
+          columns={[{ key: "name", label: "Test" }, { key: "status", label: "Status" }]}
           rows={[
-            { name: "api-gateway", status: "Healthy" },
-            { name: "billing-svc", status: "Degraded" },
+            { name: "Blood sugar", status: "Ready" },
+            { name: "Thyroid", status: "Pending" },
           ]}
           getRowKey={(r) => r.name as string}
         />
@@ -196,11 +195,15 @@ export function ComponentPreview({ variant }: { variant: ComponentPreviewVariant
           size="sm"
           activeTab={tab}
           onChange={setTab}
-          tabs={[{ id: "overview", label: "Overview" }, { id: "activity", label: "Activity" }, { id: "settings", label: "Settings" }]}
+          tabs={[{ id: "overview", label: "Results" }, { id: "activity", label: "History" }, { id: "settings", label: "Notes" }]}
         />
       );
     case "toast":
-      return <Toast message="Changes saved successfully." variant="success" duration={0} onClose={() => {}} />;
+      return (
+        <div className="w-52">
+          <Toast message="Tests booked" variant="success" duration={0} onClose={() => {}} />
+        </div>
+      );
     case "tooltip":
       return <TooltipPreview />;
   }

@@ -2,7 +2,8 @@
 
 import { useCopy } from "@/lib/useCopy";
 
-export function CodeBlock({ code }: { code: string }) {
+/** `flush` drops the frame, for code that sits inside another one. */
+export function CodeBlock({ code, flush = false }: { code: string; flush?: boolean }) {
   const { copied, copy } = useCopy();
 
   return (
@@ -12,7 +13,7 @@ export function CodeBlock({ code }: { code: string }) {
         tabIndex={0}
         role="region"
         aria-label="Code example"
-        className="overflow-x-auto rounded-md border p-4 pt-12 font-mono text-code sm:pr-20 sm:pt-4"
+        className={`overflow-x-auto p-5 pt-14 font-mono text-code sm:pr-24 sm:pt-5 ${flush ? "" : "rounded-lg border"}`}
         style={{
           backgroundColor: "var(--color-code-block-bg)",
           borderColor: "var(--color-border-subtle)",
@@ -24,8 +25,8 @@ export function CodeBlock({ code }: { code: string }) {
       <button
         type="button"
         onClick={() => copy(code)}
-        className="absolute right-2 top-2 rounded-sm px-2 py-1 font-sans text-body-sm font-semibold transition-colors"
-        style={{ backgroundColor: "var(--color-code-block-text)", color: "var(--color-code-block-bg)" }}
+        className="absolute right-3 top-3 rounded-md border px-3 py-1.5 font-sans text-body-sm font-semibold transition-colors hover:bg-[var(--color-bg-tertiary)]"
+        style={{ backgroundColor: "var(--color-bg-primary)", borderColor: "var(--color-border-default)", color: "var(--color-text-primary)" }}
       >
         <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
         <span className="sr-only"> code</span>

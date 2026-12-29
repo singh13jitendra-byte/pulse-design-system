@@ -69,7 +69,7 @@ function BookingForm() {
     <>
       <Card
         title="Book tests for your family"
-        className="w-full max-w-md"
+        className="w-full max-w-md shadow-[var(--shadow-elevation-medium)]"
         padding="lg"
         footer={
           <Button onClick={book} loading={booking} disabled={count === 0} className="w-full sm:w-auto">
@@ -139,14 +139,11 @@ export function TokenDemo() {
   const changed = shown.some((name) => overrides[name]);
 
   return (
-    <div className="grid overflow-hidden rounded-lg border lg:grid-cols-[17rem_minmax(0,1fr)]" style={{ borderColor: "var(--color-border-default)" }}>
-      <div
-        className="flex flex-col gap-6 border-b p-5 sm:p-6 lg:border-b-0 lg:border-r"
-        style={{ borderColor: "var(--color-border-default)", backgroundColor: "var(--color-bg-primary)" }}
-      >
+    <div className="stage grid overflow-hidden lg:grid-cols-[18rem_minmax(0,1fr)]">
+      <div className="flex flex-col gap-8 p-6 sm:p-8" style={{ backgroundColor: "var(--color-bg-primary)" }}>
         <fieldset>
-          <legend className="mb-2 text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Brand colour</legend>
-          <div className="flex gap-1">
+          <legend className="mb-3 text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Brand colour</legend>
+          <div className="-ml-1.5 flex gap-1">
             {colours.map((c) => (
               <label key={c.value} className="flex cursor-pointer flex-col items-center gap-1 rounded-md p-1.5 has-focus-visible:outline-2 has-focus-visible:outline-[var(--color-border-focus)]">
                 <input type="radio" name="demo-colour" value={c.value} checked={colour === c.value} onChange={() => setColour(c.value)} className="sr-only" />
@@ -171,12 +168,12 @@ export function TokenDemo() {
           { label: "Spacing", list: spacings, value: spacing, set: setSpacing },
         ].map((control) => (
           <div key={control.label}>
-            <p className="mb-2 text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>{control.label}</p>
+            <p className="mb-3 text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>{control.label}</p>
             <SegmentedControl size="sm" aria-label={control.label} options={control.list} value={control.value} onChange={control.set} />
           </div>
         ))}
 
-        <dl className="hidden flex-col gap-2 lg:flex border-t pt-5 font-mono text-code" style={{ borderColor: "var(--color-border-subtle)" }}>
+        <dl className="hidden flex-col gap-3 lg:flex border-t pt-6 font-mono text-code" style={{ borderColor: "var(--color-border-subtle)" }}>
           {shown.map((name) => (
             <div key={name}>
               <dt style={{ color: "var(--color-text-muted)" }}>{name}</dt>
@@ -206,8 +203,8 @@ export function TokenDemo() {
       </div>
 
       <div
-        className="flex items-start justify-center px-4 py-8 sm:p-10"
-        style={{ backgroundColor: "var(--color-bg-secondary)", "--color-card-tile-bg": "var(--color-bg-primary)", ...overrides } as CSSProperties}
+        className="flex items-center justify-center px-4 py-10 sm:p-14"
+        style={{ backgroundColor: "color-mix(in srgb, var(--color-action-primary) 7%, var(--color-bg-primary))", "--color-card-tile-bg": "var(--color-bg-primary)", ...overrides } as CSSProperties}
       >
         <BookingForm />
       </div>

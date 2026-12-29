@@ -6,6 +6,8 @@ import { Modal } from "@/components/Modal";
 import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
 import { CodeBlock } from "@/components/CodeBlock";
+import { PropsTable } from "@/components/PropsTable";
+import { PlaygroundField, PlaygroundFrame } from "@/components/Playground";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
 import { Switch } from "@/components/Switch";
 import { SegmentedControl } from "@/components/SegmentedControl";
@@ -28,33 +30,19 @@ export default function ModalPage() {
   }, []);
 
   return (
-    <div className="px-5 py-12 sm:px-8 md:px-16">
+    <div className="page">
       <ComponentHeader slug="modal" />
 
       {/* Modal is a fixed, full-viewport overlay, so it can't sit inside
           the generic Playground's inline preview box the way other
           components do — this is a hand-built equivalent: a real trigger,
           real controls (title on/off, size), and real generated code. */}
-      <section className="mb-14">
-        <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
-          Playground
-        </h2>
-        <div
-          className="flex flex-wrap items-center gap-8 rounded-t-lg border border-b-0 px-6 py-8"
-          style={{ borderColor: "var(--color-border-default)", backgroundColor: "var(--color-bg-secondary)" }}
-        >
-          <Button variant="primary" onClick={() => setOpen(true)}>Open modal</Button>
-        </div>
-        <div
-          className="flex flex-wrap items-center gap-x-8 gap-y-4 rounded-b-lg border px-4 py-4 sm:px-6"
-          style={{ borderColor: "var(--color-border-default)" }}
-        >
-          <div className="flex max-w-full flex-wrap items-center gap-x-3 gap-y-2">
-            <p className="text-label uppercase" style={{ color: "var(--color-text-muted)" }}>Title</p>
+      <PlaygroundFrame
+        controls={[
+          <PlaygroundField key="Title" label="Title">
             <Switch size="sm" aria-label="Title" checked={showTitle} onChange={setShowTitle} />
-          </div>
-          <div className="flex max-w-full flex-wrap items-center gap-x-3 gap-y-2">
-            <p className="text-label uppercase" style={{ color: "var(--color-text-muted)" }}>Size</p>
+          </PlaygroundField>,
+          <PlaygroundField key="Size" label="Size">
             <SegmentedControl
               aria-label="Size"
               size="sm"
@@ -62,14 +50,13 @@ export default function ModalPage() {
               onChange={setSize}
               options={[{ label: "sm", value: "sm" }, { label: "md", value: "md" }, { label: "lg", value: "lg" }, { label: "fullscreen", value: "fullscreen" }]}
             />
-          </div>
-        </div>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Modal open={open} onClose={() => setOpen(false)}${showTitle ? ` title="Rename service"` : ""}${size !== "md" ? ` size="${size}"` : ""}>\n  <Input label="Service name" defaultValue="billing-api" />\n  <Button onClick={() => setOpen(false)}>Save</Button>\n</Modal>`}
-          />
-        </div>
-        <Modal open={open} onClose={() => setOpen(false)} title={showTitle ? "Rename service" : undefined} size={size as "sm" | "md" | "lg" | "fullscreen"}>
+          </PlaygroundField>,
+        ]}
+        code={`<Modal open={open} onClose={() => setOpen(false)}${showTitle ? ` title="Rename service"` : ""}${size !== "md" ? ` size="${size}"` : ""}>\n  <Input label="Service name" defaultValue="billing-api" />\n  <Button onClick={() => setOpen(false)}>Save</Button>\n</Modal>`}
+      >
+          <Button variant="primary" onClick={() => setOpen(true)}>Open modal</Button>
+      </PlaygroundFrame>
+      <Modal open={open} onClose={() => setOpen(false)} title={showTitle ? "Rename service" : undefined} size={size as "sm" | "md" | "lg" | "fullscreen"}>
           <div className="flex flex-col gap-4">
             <Input label="Service name" defaultValue="billing-api" />
             <div className="flex justify-end gap-3">
@@ -78,10 +65,9 @@ export default function ModalPage() {
             </div>
           </div>
         </Modal>
-        <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
+        <p className="-mt-14 mb-20 max-w-2xl text-body" style={{ color: "var(--color-text-secondary)" }}>
           Tab cycles within the dialog while it&apos;s open (focus never escapes to the page behind it), and returns to whatever triggered the modal once it closes.
         </p>
-      </section>
 
       <UsageGuidelines
         dos={[
@@ -94,32 +80,11 @@ export default function ModalPage() {
         ]}
       />
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-body">
-            <thead>
-              <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Type</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Default</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              {props.map((p) => (
-                <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <PropsTable props={props} />
       </section>
 
       <AccessibilitySection slug="modal" />

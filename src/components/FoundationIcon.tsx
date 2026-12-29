@@ -1,61 +1,54 @@
 type FoundationIconVariant = "colours" | "typography" | "spacing" | "radius" | "shadows";
 
 const PRIMARY = "var(--color-action-primary)";
-const SECONDARY = "var(--color-action-secondary)";
 const INK = "var(--color-text-primary)";
-const CUTOUT = "var(--color-bg-secondary)";
 
+const ramp = [100, 300, 400, 500, 700, 900];
+const steps = [4, 8, 12, 16, 24, 32, 48, 64];
+
+/** A small picture of the thing each foundation page documents, drawn from its own tokens. */
 export function FoundationIcon({ variant }: { variant: FoundationIconVariant }) {
   switch (variant) {
     case "colours":
       return (
-        <svg width="96" height="96" viewBox="0 0 128 128" fill="none" aria-hidden="true">
-          <circle data-shape="0" cx="64" cy="48" r="26" fill={PRIMARY} stroke={CUTOUT} strokeWidth="3" />
-          <circle data-shape="1" cx="50" cy="76" r="26" fill={SECONDARY} stroke={CUTOUT} strokeWidth="3" />
-          <circle data-shape="2" cx="78" cy="76" r="26" fill={INK} stroke={CUTOUT} strokeWidth="3" />
-        </svg>
+        <div className="flex h-full w-full items-end overflow-hidden" aria-hidden="true">
+          {ramp.map((step, i) => (
+            // Taller than the tile, so the hover lift never shows a gap.
+            <div key={step} data-shape={i} className="-mb-4 flex-1" style={{ height: `${50 + i * 11}%`, backgroundColor: `var(--color-primary-${step})` }} />
+          ))}
+        </div>
       );
     case "typography":
       return (
-        <svg width="96" height="96" viewBox="0 0 128 128" fill="none" aria-hidden="true">
-          <text
-            data-shape="0"
-            x="64"
-            y="68"
-            textAnchor="middle"
-            dominantBaseline="central"
-            fontFamily="var(--font-display)"
-            fontWeight={700}
-            fontSize={60}
-            fill={INK}
-          >
-            Aa
-          </text>
-        </svg>
+        <div className="flex items-baseline gap-6 font-display font-semibold leading-none" style={{ color: INK }} aria-hidden="true">
+          <span data-shape="0" className="text-[6.5rem] tracking-[-0.06em]">Aa</span>
+          <span data-shape="1" className="text-5xl tracking-[-0.04em]">Aa</span>
+          <span data-shape="2" className="text-xl">Aa</span>
+        </div>
       );
     case "spacing":
       return (
-        <svg width="96" height="96" viewBox="0 0 128 128" fill="none" aria-hidden="true">
-          <rect data-shape="0" x="22" y="38" width="34" height="52" rx="8" fill={PRIMARY} />
-          <rect data-shape="1" x="72" y="38" width="34" height="52" rx="8" fill={SECONDARY} />
-          <rect data-shape="2" x="60" y="56" width="8" height="16" rx="4" fill={INK} />
-        </svg>
+        <div className="flex items-end gap-2.5" aria-hidden="true">
+          {steps.map((step, i) => (
+            <div key={step} data-shape={i} className="w-5 rounded-[3px]" style={{ height: `calc(var(--space-${step}) * 1.6)`, backgroundColor: PRIMARY }} />
+          ))}
+        </div>
       );
     case "radius":
       return (
-        <svg width="96" height="96" viewBox="0 0 128 128" fill="none" aria-hidden="true">
-          <rect data-shape="0" x="18" y="48" width="32" height="32" rx="0" fill={PRIMARY} />
-          <rect data-shape="1" x="58" y="48" width="32" height="32" rx="8" fill={SECONDARY} />
-          <rect data-shape="2" x="98" y="48" width="26" height="32" rx="16" fill={INK} />
-        </svg>
+        <div className="flex items-center gap-4" aria-hidden="true">
+          {["none", "lg", "full"].map((r, i) => (
+            <div key={r} data-shape={i} className="h-20 w-20 border-2" style={{ borderRadius: `var(--radius-${r})`, borderColor: PRIMARY }} />
+          ))}
+        </div>
       );
     case "shadows":
       return (
-        <svg width="96" height="96" viewBox="0 0 128 128" fill="none" aria-hidden="true">
-          <rect data-shape="0" x="30" y="30" width="54" height="54" rx="12" fill={INK} />
-          <rect data-shape="1" x="42" y="42" width="54" height="54" rx="12" fill={SECONDARY} />
-          <rect data-shape="2" x="54" y="54" width="54" height="54" rx="12" fill={PRIMARY} />
-        </svg>
+        <div className="flex items-center gap-5" aria-hidden="true">
+          {["low", "medium", "high"].map((level, i) => (
+            <div key={level} data-shape={i} className="h-20 w-20 rounded-lg" style={{ backgroundColor: "var(--color-bg-primary)", boxShadow: `var(--shadow-elevation-${level})` }} />
+          ))}
+        </div>
       );
   }
 }

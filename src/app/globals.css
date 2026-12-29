@@ -150,21 +150,29 @@
   /* ---- Typography ----
      Each role becomes one utility (`text-h2`) that sets size, line height,
      weight and tracking together. */
-  --text-display: 3rem;
-  --text-display--line-height: 3.5rem;
-  --text-display--font-weight: 700;
-  --text-h1: 2.25rem;
+  --text-display: 3.75rem;
+  --text-display--line-height: 4rem;
+  --text-display--font-weight: 600;
+  --text-display--letter-spacing: -0.04em;
+  --text-h1: 2.5rem;
   --text-h1--line-height: 2.75rem;
-  --text-h1--font-weight: 700;
-  --text-h2: 1.75rem;
-  --text-h2--line-height: 2.25rem;
-  --text-h2--font-weight: 700;
-  --text-h3: 1.375rem;
-  --text-h3--line-height: 1.875rem;
+  --text-h1--font-weight: 600;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: 1.625rem;
+  --text-h2--line-height: 2.125rem;
+  --text-h2--font-weight: 600;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.75rem;
   --text-h3--font-weight: 600;
+  --text-h3--letter-spacing: -0.015em;
   --text-h4: 1.125rem;
   --text-h4--line-height: 1.625rem;
   --text-h4--font-weight: 600;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.875rem;
+  --text-lead--font-weight: 400;
+  --text-lead--letter-spacing: -0.01em;
   --text-body-lg: 1rem;
   --text-body-lg--line-height: 1.5rem;
   --text-body-lg--font-weight: 400;
@@ -209,8 +217,8 @@
   --color-nav-link-default-text: var(--color-text-secondary);
   --radius-nav-link: var(--radius-md);
 
-  --color-code-block-bg: var(--color-bg-inverse);
-  --color-code-block-text: var(--color-text-inverse);
+  --color-code-block-bg: var(--color-bg-secondary);
+  --color-code-block-text: var(--color-text-primary);
 }
 
 body {
@@ -226,68 +234,49 @@ body {
   outline-offset: 2px;
 }
 
-/* ---- Liquid Glass (shared frosted-pill surface) ----
-   Shared by the theme toggle and the Storybook link. Chrome-layer decoration, per the
-   Functional Color Rule's atmosphere exception — not for use on content. */
-:root {
-  --glass-bg-1: color-mix(in oklch, var(--color-text-primary) 3%, transparent);
-  --glass-bg-2: color-mix(in oklch, var(--color-text-primary) 1%, transparent);
-  --glass-shadow: color-mix(in oklch, var(--color-bg-primary) 50%, transparent);
-  --glass-highlight: color-mix(in oklch, var(--color-text-primary) 10%, transparent);
-  --glass-inset-shadow: color-mix(in oklch, var(--color-bg-primary) 80%, transparent);
-  --glass-border: color-mix(in oklch, var(--color-text-primary) 8%, transparent);
+/* ---- Docs surfaces ----
+   One quiet surface for every place the docs show a component, and one table
+   style. In a layer, so a utility class can still override either. */
+:root { --stage: color-mix(in srgb, var(--color-bg-secondary) 60%, var(--color-bg-primary)); }
+.dark { --stage: color-mix(in srgb, var(--color-bg-secondary) 80%, var(--color-bg-primary)); }
 
-  --glass-bg-1-hover: color-mix(in oklch, var(--color-text-primary) 8%, transparent);
-  --glass-bg-2-hover: color-mix(in oklch, var(--color-text-primary) 2%, transparent);
-  --glass-border-hover: color-mix(in oklch, var(--color-text-primary) 20%, transparent);
-  --glass-shadow-hover: color-mix(in oklch, var(--color-bg-primary) 70%, transparent);
-  --glass-highlight-hover: color-mix(in oklch, var(--color-text-primary) 20%, transparent);
-}
+@layer components {
+  .page {
+    width: 100%;
+    max-width: 72rem;
+    padding: 3rem 1.25rem 6rem;
+  }
+  @media (min-width: 40rem) { .page { padding-inline: 2rem; } }
+  @media (min-width: 48rem) { .page { padding: 5rem 3.5rem 8rem; } }
 
-.glass-pill {
-  background: linear-gradient(145deg, var(--glass-bg-1) 0%, var(--glass-bg-2) 100%);
-  box-shadow:
-      0 10px 30px -10px var(--glass-shadow),
-      inset 0 1px 1px var(--glass-highlight),
-      inset 0 -1px 2px var(--glass-inset-shadow);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.glass-pill:hover {
-  background: linear-gradient(145deg, var(--glass-bg-1-hover) 0%, var(--glass-bg-2-hover) 100%);
-  border-color: var(--glass-border-hover);
-  box-shadow:
-      0 20px 40px -10px var(--glass-shadow-hover),
-      inset 0 1px 1px var(--glass-highlight-hover);
-  color: var(--color-text-primary);
-}
+  .stage {
+    background: var(--stage);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-lg);
+  }
 
-/* Slow-drifting sheen so the glass reads as liquid, not just static frosting. */
-@keyframes glass-sheen {
-  0%, 100% { background-position: 20% 20%; }
-  50% { background-position: 80% 80%; }
-}
-.glass-sheen {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(circle at 50% 50%, color-mix(in oklch, var(--color-text-primary) 12%, transparent) 0%, transparent 55%);
-  background-size: 200% 200%;
-  animation: glass-sheen 6s ease-in-out infinite;
-  opacity: 0.5;
-}
-
-/* ---- Background Aesthetics ---- */
-.bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(143, 149, 163, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(143, 149, 163, 0.05) 1px, transparent 1px);
-  mask-image: radial-gradient(circle at 50% 30%, black 60%, transparent 100%);
-  -webkit-mask-image: radial-gradient(circle at 50% 30%, black 60%, transparent 100%);
+  .doc-table {
+    width: 100%;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    color: var(--color-text-secondary);
+  }
+  .doc-table th {
+    padding: 0 1.5rem 0.75rem 0;
+    text-align: left;
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+  .doc-table td {
+    padding: 0.875rem 1.5rem 0.875rem 0;
+    vertical-align: top;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+  /* Rows that hold a swatch or a bar next to one line of text. */
+  .doc-table-swatches td {
+    padding-block: 0.625rem;
+    vertical-align: middle;
+  }
 }
 
 @keyframes fadeInSlideUp {
@@ -385,8 +374,6 @@ body {
   --color-code-block-bg: var(--color-bg-secondary);
   --color-code-block-text: var(--color-text-primary);
 
-  /* Grid & Glow Overrides */
-  --color-grid-opacity: rgba(255, 255, 255, 0.03);
 
   /* Elevation overrides — a plain black shadow is nearly invisible against
      a near-black surface (rgba(0,0,0,a) over #0a0b0d ≈ #0a0b0d regardless
@@ -398,11 +385,6 @@ body {
   --shadow-elevation-high: 0 0 0 1px rgba(255,255,255,0.10), 0px 12px 32px -4px rgba(0,0,0,0.55);
 }
 
-.dark .bg-grid-pattern {
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-}
 
 /* ---- Custom Scrollbars ---- */
 ::-webkit-scrollbar {

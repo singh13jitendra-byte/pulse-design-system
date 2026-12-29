@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { SegmentedControl } from "@/components/SegmentedControl";
 import { CodeBlock } from "@/components/CodeBlock";
+import { PropsTable } from "@/components/PropsTable";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
 import { Playground } from "@/components/Playground";
 
@@ -27,7 +28,7 @@ export default function SegmentedControlPage() {
   }, []);
 
   return (
-    <div className="px-5 py-12 sm:px-8 md:px-16">
+    <div className="page">
       <ComponentHeader slug="segmented-control" />
 
       <Playground
@@ -53,11 +54,11 @@ export default function SegmentedControlPage() {
         ]}
       />
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Basic
         </h2>
-        <div className="rounded-lg border p-6" style={{ borderColor: "var(--color-border-default)" }}>
+        <div className="stage p-6 sm:p-10">
           <SegmentedControl
             options={[
               { label: "List", value: "list" },
@@ -70,11 +71,11 @@ export default function SegmentedControlPage() {
         </div>
       </section>
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Sizes
         </h2>
-        <div className="rounded-lg border p-6 flex flex-col gap-6" style={{ borderColor: "var(--color-border-default)" }}>
+        <div className="stage p-6 sm:p-10 flex flex-col items-start gap-6">
           <SegmentedControl
             options={[
               { label: "24h", value: "24h" },
@@ -98,11 +99,11 @@ export default function SegmentedControlPage() {
         </div>
       </section>
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Two segments
         </h2>
-        <div className="rounded-lg border p-6" style={{ borderColor: "var(--color-border-default)" }}>
+        <div className="stage p-6 sm:p-10">
           <SegmentedControl
             options={[
               { label: "Grid", value: "a" },
@@ -114,11 +115,11 @@ export default function SegmentedControlPage() {
         </div>
       </section>
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Disabled Segment
         </h2>
-        <div className="rounded-lg border p-6" style={{ borderColor: "var(--color-border-default)" }}>
+        <div className="stage p-6 sm:p-10">
           <SegmentedControl
             options={[
               { label: "List", value: "list" },
@@ -129,37 +130,16 @@ export default function SegmentedControlPage() {
             onChange={setWithDisabled}
           />
         </div>
-        <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
+        <p className="mt-4 max-w-2xl text-body" style={{ color: "var(--color-text-secondary)" }}>
           Timeline is disabled here (e.g. a plan-gated view) — Arrow key navigation skips over it.
         </p>
       </section>
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-body">
-            <thead>
-              <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Type</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Default</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              {props.map((p) => (
-                <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <PropsTable props={props} />
       </section>
 
       <AccessibilitySection slug="segmented-control" />

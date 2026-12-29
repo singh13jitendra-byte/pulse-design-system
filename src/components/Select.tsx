@@ -59,7 +59,7 @@ export function Select({
       {label && (
         <label
           htmlFor={selectId}
-          className="text-label uppercase"
+          className="text-body font-medium"
           style={{ color: "var(--color-text-primary)" }}
         >
           {label}

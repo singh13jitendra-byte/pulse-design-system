@@ -1,30 +1,26 @@
+import type { ReactNode } from "react";
+
 export default function PageHeader({
-  eyebrow,
   title,
   description,
+  children,
 }: {
-  eyebrow?: string;
   title: string;
   description?: string;
+  /** Links that belong with the title. */
+  children?: ReactNode;
 }) {
   return (
-    <div className="mb-10 max-w-2xl animate-fade-in-slide-up">
-      {eyebrow && (
-        <p
-          className="mb-2 text-label uppercase"
-          style={{ color: "var(--color-text-accent)" }}
-        >
-          {eyebrow}
-        </p>
-      )}
+    <header className="mb-14 max-w-2xl animate-fade-in-slide-up">
       <h1 className="font-display text-h1" style={{ color: "var(--color-text-primary)" }}>
         {title}
       </h1>
       {description && (
-        <p className="mt-3 text-body-lg" style={{ color: "var(--color-text-secondary)" }}>
+        <p className="mt-4 text-lead text-pretty" style={{ color: "var(--color-text-secondary)" }}>
           {description}
         </p>
       )}
-    </div>
+      {children && <div className="mt-6">{children}</div>}
+    </header>
   );
 }

@@ -18,18 +18,18 @@ const cards = [
 
 export default function FoundationsIndex() {
   return (
-    <div className="px-5 py-12 sm:px-8 md:px-16">
+    <div className="page">
       <PageHeader
-        eyebrow="Foundations"
         title="Foundations"
         description="The primitive and semantic tokens every component in this system is built from."
-      />
-      <p className="-mt-5 mb-10 text-body-lg font-semibold" style={{ color: "var(--color-text-accent)" }}>
+      >
+      <p className="text-body-lg font-medium" style={{ color: "var(--color-text-accent)" }}>
         <Link href="/foundations/how-it-works" className="rounded underline decoration-1 underline-offset-4 hover:decoration-2">
           Start here: how Pulse works
         </Link>
       </p>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      </PageHeader>
+      <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {cards.map((c) => (
           <FoundationCard key={c.href} href={c.href} title={c.title} desc={c.desc} variant={c.icon} />
         ))}

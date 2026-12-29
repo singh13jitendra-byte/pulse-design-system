@@ -48,9 +48,9 @@ export function OnThisPage() {
   if (entries.length < 3) return null;
 
   return (
-    <nav aria-label="On this page" className="sticky top-24 hidden max-h-[calc(100vh-7rem)] w-52 shrink-0 self-start overflow-y-auto py-1 pr-6 xl:block">
-      <p className="mb-2 text-body-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>On this page</p>
-      <ul className="border-l" style={{ borderColor: "var(--color-border-default)" }}>
+    <nav aria-label="On this page" className="sticky top-0 hidden max-h-screen w-52 shrink-0 self-start overflow-y-auto pb-8 pr-6 pt-[5.75rem] xl:block">
+      <p className="mb-3 text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>On this page</p>
+      <ul className="border-l" style={{ borderColor: "var(--color-border-subtle)" }}>
         {entries.map((e) => {
           const active = e.id === current;
           return (
@@ -58,7 +58,7 @@ export function OnThisPage() {
               <a
                 href={`#${e.id}`}
                 aria-current={active ? "location" : undefined}
-                className={`-ml-px block border-l-2 py-1 pl-3 text-body-sm hover:underline ${active ? "font-semibold" : ""}`}
+                className={`-ml-px block border-l-2 py-1.5 pl-4 text-body hover:text-[var(--color-text-primary)] ${active ? "font-medium" : ""}`}
                 style={{
                   borderColor: active ? "var(--color-text-accent)" : "transparent",
                   color: active ? "var(--color-text-primary)" : "var(--color-text-muted)",

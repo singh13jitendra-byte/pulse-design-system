@@ -9,9 +9,8 @@ export const metadata: Metadata = {
 
 export default function RadiusPage() {
   return (
-    <div className="px-5 py-12 sm:px-8 md:px-16">
+    <div className="page">
       <PageHeader
-        eyebrow="Foundations"
         title="Corner Radius"
         description="A small, consistent set of rounding values used across every component — from sharp corners to fully circular elements like avatars and badges."
       />

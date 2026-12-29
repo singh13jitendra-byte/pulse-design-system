@@ -24,12 +24,11 @@ function Heading({ children }: { children: ReactNode }) {
 export function ComponentHeader({ slug }: { slug: string }) {
   const doc = componentDocs[slug];
   const title = components.find((c) => c.href === `/components/${slug}`)?.title ?? slug;
-  const linkClass = "inline-block rounded py-1 underline decoration-1 underline-offset-4 hover:decoration-2";
+  const linkClass = "inline-block rounded py-1 underline decoration-1 underline-offset-4 hover:text-[var(--color-text-accent)]";
 
   return (
-    <div className="mb-10">
-      <PageHeader title={title} description={doc.summary} />
-      <p className="-mt-5 flex flex-wrap gap-x-6 text-body font-semibold" style={{ color: "var(--color-text-accent)" }}>
+    <PageHeader title={title} description={doc.summary}>
+      <p className="flex flex-wrap gap-x-6 text-body font-medium" style={{ color: "var(--color-text-secondary)" }}>
         <a className={linkClass} href={`/storybook/index.html?path=/story/${doc.story}`}>Open in Storybook</a>
         {doc.files.map((file) => (
           <a key={file} className={linkClass} href={`${SOURCE}/${file}.tsx`}>
@@ -37,7 +36,7 @@ export function ComponentHeader({ slug }: { slug: string }) {
           </a>
         ))}
       </p>
-    </div>
+    </PageHeader>
   );
 }
 
@@ -59,9 +58,9 @@ export function AccessibilitySection({ slug }: { slug: string }) {
     <section className="mb-14">
       <Heading>Accessibility</Heading>
       {doc.keyboard.length > 0 ? (
-        <dl className="mb-8 border-t" style={{ borderColor: "var(--color-border-default)" }}>
+        <dl className="mb-10 border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
           {doc.keyboard.map((row) => (
-            <div key={row.does} className="grid gap-x-6 gap-y-1 border-b py-3 sm:grid-cols-[12rem_minmax(0,1fr)]" style={{ borderColor: "var(--color-border-subtle)" }}>
+            <div key={row.does} className="grid gap-x-6 gap-y-1 border-b py-4 sm:grid-cols-[12rem_minmax(0,1fr)]" style={{ borderColor: "var(--color-border-subtle)" }}>
               <dt className="flex flex-wrap items-center gap-1.5">
                 {row.keys.map((key) => (
                   <kbd
@@ -80,7 +79,7 @@ export function AccessibilitySection({ slug }: { slug: string }) {
       ) : (
         <p className="mb-8 text-body" style={{ color: "var(--color-text-secondary)" }}>It is not interactive, so it never receives keyboard focus.</p>
       )}
-      <div className="grid gap-8 sm:grid-cols-2">
+      <div className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
         <List title="Pulse does this for you" items={doc.builtIn} />
         <List title="You still need to" items={doc.yours} />
       </div>
@@ -98,18 +97,18 @@ export function TokensUsed({ slug }: { slug: string }) {
       <p className="-mt-3 mb-5 max-w-2xl text-body" style={{ color: "var(--color-text-secondary)" }}>
         Change one of these and every place that uses this component changes with it. Select a token to copy it.
       </p>
-      <ul className="grid gap-x-8 sm:grid-cols-2">
+      <ul className="grid gap-x-12 sm:grid-cols-2">
         {names.map((name) => {
           const { value } = token(name);
           return (
             <li key={name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-              <CopyValue value={`var(${name})`} label={name} dense className="flex w-full items-center gap-3 py-2">
+              <CopyValue value={`var(${name})`} label={name} dense className="flex w-full items-center gap-3 py-2.5">
                 {name.startsWith("--color") && (
                   <span className="h-5 w-5 shrink-0 rounded-sm border" style={{ backgroundColor: `var(${name})`, borderColor: "var(--color-border-default)" }} />
                 )}
-                <span className="min-w-0 flex-1 break-words text-left font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{name.slice(2)}</span>
+                <span className="min-w-0 flex-1 break-words text-left font-mono text-code" style={{ color: "var(--color-text-primary)" }}>{name.slice(2)}</span>
                 {!name.startsWith("--shadow") && (
-                  <span className="shrink-0 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{value}</span>
+                  <span className="shrink-0 font-mono text-code" style={{ color: "var(--color-text-muted)" }}>{value}</span>
                 )}
               </CopyValue>
             </li>

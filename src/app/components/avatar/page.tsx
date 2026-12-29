@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Avatar } from "@/components/Avatar";
 import { CodeBlock } from "@/components/CodeBlock";
+import { PropsTable } from "@/components/PropsTable";
+import { Specimen, Specimens } from "@/components/Specimen";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
 import { Playground } from "@/components/Playground";
 
@@ -32,7 +34,7 @@ export default function AvatarPage() {
   }, []);
 
   return (
-    <div className="px-5 py-12 sm:px-8 md:px-16">
+    <div className="page">
       <ComponentHeader slug="avatar" />
 
       <Playground
@@ -61,47 +63,31 @@ export default function AvatarPage() {
         ]}
       />
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Modes
         </h2>
-        <div className="flex flex-col gap-8">
-          <div className="flex items-center gap-8 border-b py-6" style={{ borderColor: "var(--color-border-subtle)" }}>
-            <div className="w-48 shrink-0">
-              <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Image</p>
-              <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>Renders when `src` is provided.</p>
-            </div>
-            <Avatar src={demoImageSrc} name="Jitendra Singh" size="lg" />
-          </div>
-          <div className="flex items-center gap-8 border-b py-6" style={{ borderColor: "var(--color-border-subtle)" }}>
-            <div className="w-48 shrink-0">
-              <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Initials</p>
-              <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>Fallback when `name` is set but `src` isn&apos;t — first + last initials.</p>
-            </div>
-            <Avatar name="Jitendra Singh" size="lg" />
-          </div>
-          <div className="flex items-center gap-8 border-b py-6" style={{ borderColor: "var(--color-border-subtle)" }}>
-            <div className="w-48 shrink-0">
-              <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Icon</p>
-              <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>Fallback when neither `src` nor `name` is set.</p>
-            </div>
-            <Avatar size="lg" />
-          </div>
-          <div className="flex items-center gap-8 py-6">
-            <div className="w-48 shrink-0">
-              <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>Broken image</p>
-              <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-muted)" }}>An unreachable `src` falls back to initials (or the icon) instead of a broken-image glyph.</p>
-            </div>
-            <Avatar src="https://example.invalid/does-not-exist.png" name="Jitendra Singh" size="lg" />
-          </div>
-        </div>
+        <Specimens>
+          <Specimen name="Image" desc={<>Renders when <code className="font-mono">src</code> is provided.</>}>
+              <Avatar src={demoImageSrc} name="Jitendra Singh" size="lg" />
+            </Specimen>
+          <Specimen name="Initials" desc={<>Fallback when <code className="font-mono">name</code> is set but <code className="font-mono">src</code> isn&apos;t — first + last initials.</>}>
+              <Avatar name="Jitendra Singh" size="lg" />
+            </Specimen>
+          <Specimen name="Icon" desc={<>Fallback when neither <code className="font-mono">src</code> nor <code className="font-mono">name</code> is set.</>}>
+              <Avatar size="lg" />
+            </Specimen>
+          <Specimen name="Broken image" desc={<>An unreachable <code className="font-mono">src</code> falls back to initials (or the icon) instead of a broken-image glyph.</>}>
+              <Avatar src="https://example.invalid/does-not-exist.png" name="Jitendra Singh" size="lg" />
+            </Specimen>
+        </Specimens>
       </section>
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Sizes
         </h2>
-        <div className="rounded-lg border p-6" style={{ borderColor: "var(--color-border-default)" }}>
+        <div className="stage p-6 sm:p-10">
           <div className="flex items-end gap-6">
             {sizes.map((s) => (
               <div key={s} className="flex flex-col items-center gap-2">
@@ -113,11 +99,11 @@ export default function AvatarPage() {
         </div>
       </section>
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Status
         </h2>
-        <div className="rounded-lg border p-6" style={{ borderColor: "var(--color-border-default)" }}>
+        <div className="stage p-6 sm:p-10">
           <div className="flex items-center gap-8">
             {statuses.map((s) => (
               <div key={s} className="flex flex-col items-center gap-2">
@@ -129,32 +115,11 @@ export default function AvatarPage() {
         </div>
       </section>
 
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-body">
-            <thead>
-              <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Type</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Default</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              {props.map((p) => (
-                <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <PropsTable props={props} />
       </section>
 
       <AccessibilitySection slug="avatar" />

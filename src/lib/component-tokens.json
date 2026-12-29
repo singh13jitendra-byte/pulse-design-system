@@ -61,7 +61,7 @@
     "--color-text-muted",
     "--color-text-primary",
     "--color-text-secondary",
-    "--text-label"
+    "--text-body"
   ],
   "button": [
     "--color-action-danger",
@@ -119,8 +119,7 @@
     "--color-text-primary",
     "--radius-md",
     "--text-body",
-    "--text-body-sm",
-    "--text-label"
+    "--text-body-sm"
   ],
   "modal": [
     "--color-bg-primary",
@@ -152,8 +151,7 @@
     "--color-text-primary",
     "--radius-md",
     "--text-body",
-    "--text-body-sm",
-    "--text-label"
+    "--text-body-sm"
   ],
   "switch": [
     "--color-action-primary",

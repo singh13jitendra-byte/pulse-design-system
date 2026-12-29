@@ -26,7 +26,7 @@ export function ShadowScale() {
   }, []);
 
   return (
-    <div className="grid gap-10 sm:grid-cols-3">
+    <div className="stage grid gap-10 p-6 sm:grid-cols-3 sm:p-10">
       {levels.map((l) => (
         <CopyValue key={l.name} value={computed[l.token] || l.shadow} label={l.token} className="flex flex-col items-center gap-4 py-8">
           <div
@@ -34,8 +34,8 @@ export function ShadowScale() {
             style={{ boxShadow: l.shadow, backgroundColor: "var(--color-bg-primary)" }}
           />
           <div className="text-center">
-            <p className="text-body font-semibold" style={{ color: "var(--color-text-primary)" }}>{l.name}</p>
-            <p className="mt-1 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{l.desc}</p>
+            <p className="text-body-lg font-semibold" style={{ color: "var(--color-text-primary)" }}>{l.name}</p>
+            <p className="mt-1 text-body" style={{ color: "var(--color-text-secondary)" }}>{l.desc}</p>
             <p className="mt-1 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{l.token}</p>
             <p className="mt-1 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{computed[l.token] || l.shadow}</p>
           </div>

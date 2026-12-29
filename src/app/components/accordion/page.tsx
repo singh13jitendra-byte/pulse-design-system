@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { AccessibilitySection, ComponentHeader, TokensUsed } from "@/components/ComponentDocs";
 import { Accordion, type AccordionItem } from "@/components/Accordion";
 import { CodeBlock } from "@/components/CodeBlock";
+import { PropsTable } from "@/components/PropsTable";
 import { UsageGuidelines } from "@/components/UsageGuidelines";
 import { Playground } from "@/components/Playground";
 
@@ -52,7 +53,7 @@ export default function AccordionPage() {
   }, []);
 
   return (
-    <div className="px-5 py-12 sm:px-8 md:px-16">
+    <div className="page">
       <ComponentHeader slug="accordion" />
 
       <Playground
@@ -77,75 +78,54 @@ export default function AccordionPage() {
       />
 
       {/* Accordion Single Open */}
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Single Item Open (Default)
         </h2>
-        <div className="max-w-2xl">
+        <div className="stage p-6 sm:p-10 [&>*]:mx-auto [&>*]:max-w-xl">
           <Accordion items={basicItems} />
         </div>
       </section>
 
       {/* Accordion Multiple Open */}
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Allow Multiple Open
         </h2>
-        <div className="max-w-2xl">
+        <div className="stage p-6 sm:p-10 [&>*]:mx-auto [&>*]:max-w-xl">
           <Accordion items={basicItems} allowMultiple />
         </div>
       </section>
 
       {/* Pre-expanded Item */}
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Pre-expanded via defaultOpenIds
         </h2>
-        <div className="max-w-2xl">
+        <div className="stage p-6 sm:p-10 [&>*]:mx-auto [&>*]:max-w-xl">
           <Accordion items={basicItems} defaultOpenIds={["cancel"]} />
         </div>
-        <p className="mt-3 text-body-sm" style={{ color: "var(--color-text-muted)" }}>
+        <p className="mt-4 max-w-2xl text-body" style={{ color: "var(--color-text-secondary)" }}>
           The &quot;Can I cancel...&quot; item starts open, without needing controlled state — useful for surfacing the one FAQ most relevant to how the user got here.
         </p>
       </section>
 
       {/* Disabled Accordion Item */}
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Disabled Items
         </h2>
-        <div className="max-w-2xl">
+        <div className="stage p-6 sm:p-10 [&>*]:mx-auto [&>*]:max-w-xl">
           <Accordion items={mixedItems} />
         </div>
       </section>
 
       {/* Props Table */}
-      <section className="mb-14">
+      <section className="mb-20">
         <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
           Props
         </h2>
-        <div tabIndex={0} role="region" aria-label="Table, scrolls sideways" className="overflow-x-auto rounded-lg border" style={{ borderColor: "var(--color-border-default)" }}>
-          <table className="w-full text-body">
-            <thead>
-              <tr style={{ backgroundColor: "var(--color-bg-tertiary)" }}>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Prop</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Type</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Default</th>
-                <th className="px-4 py-2 text-left font-semibold" style={{ color: "var(--color-text-primary)" }}>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              {props.map((p) => (
-                <tr key={p.name} className="border-t" style={{ borderColor: "var(--color-border-subtle)" }}>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-primary)" }}>{p.name}</td>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.type}</td>
-                  <td className="px-4 py-2 font-mono text-body-sm" style={{ color: "var(--color-text-muted)" }}>{p.default}</td>
-                  <td className="px-4 py-2 text-body-sm" style={{ color: "var(--color-text-secondary)" }}>{p.desc}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <PropsTable props={props} />
       </section>
 
       <AccessibilitySection slug="accordion" />

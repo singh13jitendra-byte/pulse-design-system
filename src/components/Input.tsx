@@ -45,7 +45,7 @@ export function Input({
       {label && (
         <label
           htmlFor={inputId}
-          className="text-label uppercase"
+          className="text-body font-medium"
           style={{ color: "var(--color-text-primary)" }}
         >
           {label}

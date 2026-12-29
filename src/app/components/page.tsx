@@ -10,17 +10,17 @@ export const metadata: Metadata = {
 
 export default function ComponentsIndex() {
   return (
-    <div className="px-5 py-12 sm:px-8 md:px-16">
+    <div className="page">
       <PageHeader
         title="Components"
         description="19 components, grouped by the job they do. Open one to try it."
       />
       {componentGroups.map((group) => (
-        <section key={group} className="mb-14 last:mb-0">
+        <section key={group} className="mb-20 last:mb-0">
           <h2 className="mb-6 font-display text-h2" style={{ color: "var(--color-text-primary)" }}>
             {group}
           </h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {components
               .filter((c) => c.group === group)
               .map((c) => (
