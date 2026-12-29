@@ -14,7 +14,7 @@ export function FoundationIcon({ variant }: { variant: FoundationIconVariant }) 
         <div className="flex h-full w-full items-end overflow-hidden" aria-hidden="true">
           {ramp.map((step, i) => (
             // Taller than the tile, so the hover lift never shows a gap.
-            <div key={step} data-shape={i} className="-mb-4 flex-1" style={{ height: `${50 + i * 11}%`, backgroundColor: `var(--color-primary-${step})` }} />
+            <div key={step} data-shape={i} className="-mb-4 flex-1" style={{ height: `${36 + i * 11}%`, backgroundColor: `var(--color-primary-${step})` }} />
           ))}
         </div>
       );
